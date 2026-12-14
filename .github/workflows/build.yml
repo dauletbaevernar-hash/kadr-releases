@@ -1,0 +1,109 @@
+# Builds Kadr for Apple Silicon Macs from the closed source repository and
+# publishes it here, where Kadr's built-in updater looks for new versions.
+# Started by hand: Actions > "Build and publish" > Run workflow.
+#
+# Needs one secret in this repository: KADR_SOURCE_TOKEN, a fine-grained
+# GitHub token with read-only "Contents" access to dauletbaevernar-hash/kadr.
+# This repository is public, so its Actions minutes are free; the source code
+# itself is never uploaded here, only the finished .dmg.
+name: Build and publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag or commit of kadr to build"
+        default: main
+      notes:
+        description: "What's new (shown in the update window)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency: publish
+
+jobs:
+  macos-arm64:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - name: Code of this repository (for latest.json)
+        uses: actions/checkout@v4
+        with:
+          path: releases
+      - name: Kadr source
+        uses: actions/checkout@v4
+        with:
+          repository: dauletbaevernar-hash/kadr
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.KADR_SOURCE_TOKEN }}
+          path: src
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src
+      - name: Cached LGPL FFmpeg
+        id: ffcache
+        uses: actions/cache@v4
+        with:
+          path: ~/ffmpeg-lgpl
+          key: ffmpeg-lgpl-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/packaging/macos/build-ffmpeg.sh') }}
+      - name: Build LGPL FFmpeg
+        if: steps.ffcache.outputs.cache-hit != 'true'
+        timeout-minutes: 40
+        working-directory: src
+        run: bash packaging/macos/build-ffmpeg.sh "$HOME/ffmpeg-lgpl"
+      - name: Build Kadr
+        working-directory: src
+        run: |
+          brew install libvpx opus lame dav1d >/dev/null
+          cargo build --release --workspace --locked
+      - name: Test with the bundled FFmpeg
+        working-directory: src
+        timeout-minutes: 30
+        run: |
+          F="$HOME/ffmpeg-lgpl/bin/ffmpeg"
+          KADR_FFMPEG="$F" KADR_FFPROBE="$HOME/ffmpeg-lgpl/bin/ffprobe" \
+            cargo test --release --workspace --locked < /dev/null
+      - name: Kadr.app and disk image
+        working-directory: src
+        run: |
+          VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          export FFMPEG_BUILD="$HOME/ffmpeg-lgpl"
+          export FFMPEG="$FFMPEG_BUILD/bin/ffmpeg" FFPROBE="$FFMPEG_BUILD/bin/ffprobe"
+          bash packaging/macos/make-app.sh target/release "$GITHUB_WORKSPACE/out" "Kadr-$VERSION-macos-arm64"
+          hdiutil attach "$GITHUB_WORKSPACE/out/Kadr-$VERSION-macos-arm64.dmg" -mountpoint /tmp/kadr-dmg -nobrowse
+          codesign --verify --deep --strict /tmp/kadr-dmg/Kadr.app
+          # The bundled FFmpeg must work with Homebrew out of the way.
+          BREW="$(brew --prefix)"; sudo mv "$BREW" "$BREW-hidden"
+          env -i /tmp/kadr-dmg/Kadr.app/Contents/MacOS/ffmpeg -hide_banner -L | grep -q "Lesser General Public License"
+          sudo mv "$BREW-hidden" "$BREW"
+          hdiutil detach /tmp/kadr-dmg
+      - name: Publish release and latest.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          DMG="out/Kadr-$VERSION-macos-arm64.dmg"
+          SHA="$(shasum -a 256 "$DMG" | cut -d' ' -f1)"
+          SIZE="$(stat -f%z "$DMG")"
+          [ -n "$NOTES" ] || NOTES="Kadr $VERSION"
+          if gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v$VERSION is already published; raise the version in kadr's Cargo.toml first." >&2
+            exit 1
+          fi
+          gh release create "v$VERSION" "$DMG" -R "$GITHUB_REPOSITORY" --title "Kadr $VERSION" --notes "$NOTES"
+          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/$(basename "$DMG")"
+          cd releases
+          jq -n --arg v "$VERSION" --arg n "$NOTES" --arg u "$URL" --arg s "$SHA" --argjson z "$SIZE" \
+            '{version: $v, notes: $n, assets: {"macos-arm64": {url: $u, size: $z, sha256: $s}}}' > latest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest.json
+          git commit -m "Kadr $VERSION"
+          git push
