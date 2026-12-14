@@ -88,7 +88,7 @@ jobs:
           F="$HOME/ffmpeg-lgpl/bin/ffmpeg"
           KADR_FFMPEG="$F" KADR_FFPROBE="$HOME/ffmpeg-lgpl/bin/ffprobe" \
           KADR_WHISPER_MODEL="$HOME/whisper-models/ggml-base.bin" KADR_SPEECH_SAMPLE="$RUNNER_TEMP/hello.aiff" \
-            cargo test --release --workspace --locked < /dev/null
+            cargo test --release --workspace --locked --no-fail-fast < /dev/null
           KADR_FFMPEG="$F" KADR_WHISPER_MODEL="$HOME/whisper-models/ggml-base.bin" KADR_SPEECH_SAMPLE="$RUNNER_TEMP/hello.aiff" \
             cargo test --release -p kadr-media --locked --lib recognises_a_sample -- --nocapture < /dev/null
       - name: Kadr.app and disk image
@@ -163,7 +163,7 @@ jobs:
         run: |
           export LIBCLANG_PATH="C:/Program Files/LLVM/bin"
           KADR_FFMPEG="$FFDIR\bin\ffmpeg.exe" KADR_FFPROBE="$FFDIR\bin\ffprobe.exe" \
-            cargo test --release --workspace --locked < /dev/null
+            cargo test --release --workspace --locked --no-fail-fast < /dev/null
       - name: Kadr folder and zip
         working-directory: src
         shell: bash
