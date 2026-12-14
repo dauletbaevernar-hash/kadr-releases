@@ -1,11 +1,12 @@
-# Builds Kadr for Apple Silicon Macs from the closed source repository and
-# publishes it here, where Kadr's built-in updater looks for new versions.
+# Builds Kadr for Apple Silicon Macs and for Windows from the closed source
+# repository and publishes it here, where Kadr's built-in updater looks for
+# new versions.
 # Started by hand: Actions > "Build and publish" > Run workflow.
 #
 # Needs one secret in this repository: KADR_SOURCE_TOKEN, a fine-grained
 # GitHub token with read-only "Contents" access to dauletbaevernar-hash/kadr.
 # This repository is public, so its Actions minutes are free; the source code
-# itself is never uploaded here, only the finished .dmg.
+# itself is never uploaded here, only the finished .dmg and .zip.
 name: Build and publish
 
 on:
@@ -21,6 +22,11 @@ on:
         description: "Publish the release (off: only build and test)"
         type: boolean
         default: true
+      platforms:
+        description: "Which systems to build"
+        type: choice
+        options: [all, macos, windows]
+        default: all
 
 permissions:
   contents: write
@@ -29,15 +35,12 @@ concurrency: publish
 
 jobs:
   macos-arm64:
+    if: inputs.platforms != 'windows'
     runs-on: macos-latest
     timeout-minutes: 120
     env:
       CARGO_TERM_COLOR: always
     steps:
-      - name: Code of this repository (for latest.json)
-        uses: actions/checkout@v4
-        with:
-          path: releases
       - name: Kadr source
         uses: actions/checkout@v4
         with:
@@ -103,25 +106,131 @@ jobs:
           env -i /tmp/kadr-dmg/Kadr.app/Contents/MacOS/ffmpeg -hide_banner -L | grep -q "Lesser General Public License"
           sudo mv "$BREW-hidden" "$BREW"
           hdiutil detach /tmp/kadr-dmg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64
+          path: out/Kadr-*-macos-arm64.dmg
+          if-no-files-found: error
+          retention-days: 7
+
+  windows-x64:
+    if: inputs.platforms != 'macos'
+    runs-on: windows-latest
+    timeout-minutes: 150
+    env:
+      CARGO_TERM_COLOR: always
+      FFDIR: C:\ffmpeg-lgpl
+    steps:
+      - name: Kadr source
+        uses: actions/checkout@v4
+        with:
+          repository: dauletbaevernar-hash/kadr
+          ref: ${{ inputs.ref }}
+          token: ${{ secrets.KADR_SOURCE_TOKEN }}
+          path: src
+          persist-credentials: false
+      - name: Cached LGPL FFmpeg
+        id: ffcache
+        uses: actions/cache@v4
+        with:
+          path: C:\ffmpeg-lgpl
+          key: ffmpeg-lgpl-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/packaging/windows/build-ffmpeg.sh') }}
+      - uses: msys2/setup-msys2@v2
+        if: steps.ffcache.outputs.cache-hit != 'true'
+        with:
+          msystem: UCRT64
+          update: true
+      - name: Build LGPL FFmpeg
+        if: steps.ffcache.outputs.cache-hit != 'true'
+        timeout-minutes: 75
+        shell: msys2 {0}
+        working-directory: src
+        run: bash packaging/windows/build-ffmpeg.sh /c/ffmpeg-lgpl
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src
+      - name: Build Kadr
+        working-directory: src
+        shell: bash
+        run: |
+          export LIBCLANG_PATH="C:/Program Files/LLVM/bin"
+          cargo build --release --workspace --locked
+      - name: Test with the bundled FFmpeg
+        working-directory: src
+        shell: bash
+        timeout-minutes: 30
+        run: |
+          export LIBCLANG_PATH="C:/Program Files/LLVM/bin"
+          KADR_FFMPEG="$FFDIR\bin\ffmpeg.exe" KADR_FFPROBE="$FFDIR\bin\ffprobe.exe" \
+            cargo test --release --workspace --locked < /dev/null
+      - name: Kadr folder and zip
+        working-directory: src
+        shell: bash
+        run: |
+          VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          bash packaging/windows/make-zip.sh target/release /c/ffmpeg-lgpl "$(cygpath -u "$GITHUB_WORKSPACE")/out" "Kadr-$VERSION-windows-x64"
+      - name: Check the zip on its own
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem out\Kadr-*-windows-x64.zip | Select-Object -First 1
+          Expand-Archive $zip.FullName -DestinationPath $env:RUNNER_TEMP\check -Force
+          $k = "$env:RUNNER_TEMP\check\Kadr"
+          foreach ($f in 'kadr.exe','kadr-mcp.exe','ffmpeg.exe','ffprobe.exe') { if (-not (Test-Path "$k\$f")) { throw "$f is missing" } }
+          $env:PATH = "C:\Windows\System32;C:\Windows"
+          $lic = & "$k\ffmpeg.exe" -hide_banner -L 2>&1 | Out-String
+          if ($lic -notmatch 'Lesser General Public License') { throw "bundled FFmpeg is not LGPL" }
+          & "$k\ffmpeg.exe" -hide_banner -encoders | Select-String '_mf|nvenc|amf|qsv'
+          $req = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' + "`n" + '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' + "`n"
+          $out = $req | & "$k\kadr-mcp.exe" 2>$null | Out-String
+          if ($out -notmatch '"tools"') { throw "kadr-mcp.exe did not list its tools: $out" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: out/Kadr-*-windows-x64.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [macos-arm64, windows-x64]
+    if: ${{ always() && inputs.publish && (needs.macos-arm64.result == 'success' || needs.windows-x64.result == 'success') && needs.macos-arm64.result != 'failure' && needs.windows-x64.result != 'failure' && needs.macos-arm64.result != 'cancelled' && needs.windows-x64.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code of this repository (for latest.json)
+        uses: actions/checkout@v4
+        with:
+          path: releases
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
       - name: Publish release and latest.json
-        if: inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
           NOTES: ${{ inputs.notes }}
         run: |
-          DMG="out/Kadr-$VERSION-macos-arm64.dmg"
-          SHA="$(shasum -a 256 "$DMG" | cut -d' ' -f1)"
-          SIZE="$(stat -f%z "$DMG")"
+          ls -l out
+          FIRST="$(ls out | head -1)"
+          VERSION="$(sed -n 's/^Kadr-\(.*\)-\(macos\|windows\)-.*$/\1/p' <<<"$FIRST")"
+          [ -n "$VERSION" ] || { echo "no version in $FIRST" >&2; exit 1; }
           [ -n "$NOTES" ] || NOTES="Kadr $VERSION"
           if gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "v$VERSION is already published; raise the version in kadr's Cargo.toml first." >&2
             exit 1
           fi
-          gh release create "v$VERSION" "$DMG" -R "$GITHUB_REPOSITORY" --title "Kadr $VERSION" --notes "$NOTES"
-          URL="https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/$(basename "$DMG")"
+          gh release create "v$VERSION" out/* -R "$GITHUB_REPOSITORY" --title "Kadr $VERSION" --notes "$NOTES"
+          ASSETS='{}'
+          for f in out/*; do
+            name="$(basename "$f")"
+            key="$(sed -n 's/^Kadr-.*-\(\(macos\|windows\)-[a-z0-9]*\)\..*$/\1/p' <<<"$name")"
+            URL="https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/$name"
+            SHA="$(sha256sum "$f" | cut -d' ' -f1)"
+            SIZE="$(stat -c%s "$f")"
+            ASSETS="$(jq --arg k "$key" --arg u "$URL" --arg s "$SHA" --argjson z "$SIZE" '. + {($k): {url: $u, size: $z, sha256: $s}}' <<<"$ASSETS")"
+          done
           cd releases
-          jq -n --arg v "$VERSION" --arg n "$NOTES" --arg u "$URL" --arg s "$SHA" --argjson z "$SIZE" \
-            '{version: $v, notes: $n, assets: {"macos-arm64": {url: $u, size: $z, sha256: $s}}}' > latest.json
+          jq -n --arg v "$VERSION" --arg n "$NOTES" --argjson a "$ASSETS" '{version: $v, notes: $n, assets: $a}' > latest.json
+          cat latest.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add latest.json
