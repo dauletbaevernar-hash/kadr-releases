@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "notes": "Первая версия с обновлением внутри приложения.",
+  "assets": {
+    "macos-arm64": {
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.2.0/Kadr-0.2.0-macos-arm64.dmg",
+      "size": 49493041,
+      "sha256": "378adb37530706324409b813145a323283739bf30bd9d2b72d8e5b6c53c0e1c1"
+    }
+  }
+}
