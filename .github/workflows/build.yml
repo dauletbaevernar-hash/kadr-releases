@@ -17,6 +17,10 @@ on:
       notes:
         description: "What's new (shown in the update window)"
         default: ""
+      publish:
+        description: "Publish the release (off: only build and test)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -62,13 +66,28 @@ jobs:
         run: |
           brew install libvpx opus lame dav1d >/dev/null
           cargo build --release --workspace --locked
+      - name: Cached speech model for the test
+        id: asrcache
+        uses: actions/cache@v4
+        with:
+          path: ~/whisper-models
+          key: whisper-ggml-base-v1
+      - name: Speech model and a spoken sample
+        run: |
+          mkdir -p ~/whisper-models
+          [ -s ~/whisper-models/ggml-base.bin ] || curl -L --fail --retry 3 -o ~/whisper-models/ggml-base.bin \
+            https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
+          say -o "$RUNNER_TEMP/hello.aiff" "Hello world. This is a test of speech recognition."
       - name: Test with the bundled FFmpeg
         working-directory: src
         timeout-minutes: 30
         run: |
           F="$HOME/ffmpeg-lgpl/bin/ffmpeg"
           KADR_FFMPEG="$F" KADR_FFPROBE="$HOME/ffmpeg-lgpl/bin/ffprobe" \
+          KADR_WHISPER_MODEL="$HOME/whisper-models/ggml-base.bin" KADR_SPEECH_SAMPLE="$RUNNER_TEMP/hello.aiff" \
             cargo test --release --workspace --locked < /dev/null
+          KADR_FFMPEG="$F" KADR_WHISPER_MODEL="$HOME/whisper-models/ggml-base.bin" KADR_SPEECH_SAMPLE="$RUNNER_TEMP/hello.aiff" \
+            cargo test --release -p kadr-media --locked --lib recognises_a_sample -- --nocapture < /dev/null
       - name: Kadr.app and disk image
         working-directory: src
         run: |
@@ -85,6 +104,7 @@ jobs:
           sudo mv "$BREW-hidden" "$BREW"
           hdiutil detach /tmp/kadr-dmg
       - name: Publish release and latest.json
+        if: inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
           NOTES: ${{ inputs.notes }}
