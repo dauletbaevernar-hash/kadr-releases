@@ -1,16 +1,16 @@
 {
-  "version": "0.8.2",
-  "notes": "Дизайн: окна ИИ, клавиш и обновления в одном стиле с экспортом; выбранные варианты подсвечены мягче; кривые скорости с картинкой; новая плитка импорта; на маленьком экране видны все дорожки; меню с клавишами справа; на Windows подписи Ctrl и Shift; громкость в процентах; подсказки поверх картинки плеера.",
+  "version": "0.8.3",
+  "notes": "Название проекта меняется нажатием на него вверху. В интерфейсе «курсор» вместо «плейхед». Тонкие ползунки, аккуратнее длина проекта, карточки главного экрана на всю ширину, читаемые вкладки библиотеки, настройки клипа открываются сверху.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.2/Kadr-0.8.2-macos-arm64.dmg",
-      "size": 52655246,
-      "sha256": "b44a958d6fd38edcc4309bb16e030cfd53099e0a9ff8d976da0b7bb11e53abb8"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.3/Kadr-0.8.3-macos-arm64.dmg",
+      "size": 52713916,
+      "sha256": "665e2a17cc79b3c4ebbc529918610ebbfcf14a3958b3902bc632593bec1d7153"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.2/Kadr-0.8.2-windows-x64.zip",
-      "size": 56044398,
-      "sha256": "e529c76bc87b89d9f4aa4b9b50dab2514c11268106076f4bd79e8a28a7f0c8fb"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.3/Kadr-0.8.3-windows-x64.zip",
+      "size": 56048560,
+      "sha256": "6ae5ec900c961986c1772966a5641a9e62cf410d380615ebc0e461245548243b"
     }
   }
 }
