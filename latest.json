@@ -1,17 +1,17 @@
 {
-  "version": "0.9.6",
-  "notes": "Kadr 0.9.6\n\n- Export queue: add several files with their own settings and export them one after another\n- Frame rate choice on the export screen: 23.976 to 60 fps, GIF 10 to 30\n- Colour labels on clips and media files; select clips by label, filter media by label\n- Folders in the media panel: drag files in and out, rename, delete\n- Remove a file from the project (with its clips, after a question)\n- New transition \"Snake\": the next clip comes in band by band in a zigzag\n- An empty track goes away by itself (one Ctrl+Z brings it back; switch in Settings)\n- Timeline zoom reaches whole hours: Fit shows a long video without scrolling\n- The window always stays dark, whatever theme the system uses\n- MCP: label_set, folder_add, folder_rename, folder_remove, media_move, media_remove; fps in export",
+  "version": "0.9.7",
+  "notes": "Kadr 0.9.7\n- Speech recognition no longer closes Kadr: it runs on its own, a broken model file is deleted and downloaded again. Windows builds now run it on any PC from the last ten years.\n- Update button next to \"AI over MCP\": one press downloads the new version and restarts Kadr. Kadr checks for updates every 30 minutes and shows a small notice while you work.\n- Click empty space between clips and press Delete: the clips on the right close the gap.\n- Drag a track header up or down to change the layer order.\n- Let a clip or a new file go above or below all tracks: it lands on a new track there.\n- Drag on empty timeline space to move the playhead. Shift + drag, or a drag from under the tracks, picks clips with a frame.\n- The track name column stays solid: clips no longer slide under it.\n- Anonymous crash and error reports, under the same switch as the usage counts in Settings.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.6/Kadr-0.9.6-macos-arm64.dmg",
-      "size": 56349771,
-      "sha256": "f7f82ca183cb5c5e629d60e8df643eb01cb67b3e618b1b7ff3eff3ab1e119e69"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.7/Kadr-0.9.7-macos-arm64.dmg",
+      "size": 56416327,
+      "sha256": "b8001c564e9b73497d497da9608cd0cf21ee916631c13ac3d654397ca8eb3120"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.6/Kadr-0.9.6-windows-x64.zip",
-      "size": 59497686,
-      "sha256": "189034d40a82dc25301c661ff49e7a17da42efae1daac34fe3e6c547a8d4f0b9"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.7/Kadr-0.9.7-windows-x64.zip",
+      "size": 59455265,
+      "sha256": "54e13548d47daf290e6af8f64a03ce7197902d5753c0902c401b039ece62007f"
     }
   },
-  "notes_ru": "Kadr 0.9.6\n\n- Очередь экспорта: добавьте несколько файлов со своими настройками, и они выведутся один за другим\n- Выбор частоты кадров в экспорте: от 23,976 до 60 к/с, для GIF от 10 до 30\n- Цветные метки для клипов и файлов: выделение клипов по метке, фильтр в медиа\n- Папки в медиа: перетаскивание файлов, переименование, удаление\n- Удаление файла из проекта (вместе с клипами, после вопроса)\n- Новый переход «Змейка»: следующий клип появляется полосами зигзагом\n- Пустая дорожка исчезает сама (Ctrl+Z возвращает; переключатель в настройках)\n- Масштаб таймлайна до часов: «Вместить» показывает длинное видео целиком\n- Окно всегда тёмное, какая бы тема ни стояла в системе\n- MCP: label_set, folder_add, folder_rename, folder_remove, media_move, media_remove; fps в экспорте"
+  "notes_ru": "Kadr 0.9.7\n- Распознавание речи больше не закрывает Kadr: оно работает отдельно, а повреждённый файл модели удаляется и скачивается заново. В версии для Windows распознавание теперь работает на любом компьютере последних десяти лет.\n- Кнопка обновления рядом с «ИИ через MCP»: одно нажатие скачивает новую версию и перезапускает Kadr. Kadr проверяет обновления каждые 30 минут и показывает небольшое уведомление прямо во время работы.\n- Нажмите на пустое место между клипами и Delete: клипы справа сдвинутся и закроют промежуток.\n- Перетащите заголовок дорожки вверх или вниз, чтобы поменять слои местами.\n- Отпустите клип или новый файл над всеми дорожками или под ними: он ляжет на новую дорожку.\n- Протягивание мышью по пустому месту таймлайна двигает линию воспроизведения. С Shift или от пустого места под дорожками выделяются клипы рамкой.\n- Колонка с названиями дорожек теперь неподвижная, клипы не заходят под неё.\n- Анонимные отчёты о сбоях и ошибках, под тем же выключателем, что и счётчик использования в настройках."
 }
