@@ -1,16 +1,16 @@
 {
-  "version": "0.8.3",
-  "notes": "Название проекта меняется нажатием на него вверху. В интерфейсе «курсор» вместо «плейхед». Тонкие ползунки, аккуратнее длина проекта, карточки главного экрана на всю ширину, читаемые вкладки библиотеки, настройки клипа открываются сверху.",
+  "version": "0.8.4",
+  "notes": "Установщик для Windows: Kadr-0.8.4-windows-x64-setup.exe ставит Kadr без прав администратора и добавляет его в меню «Пуск». Список шрифтов стал выше и сам прокручивается в вид. Кнопки «Скопировать» показывают подтверждение.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.3/Kadr-0.8.3-macos-arm64.dmg",
-      "size": 52713916,
-      "sha256": "665e2a17cc79b3c4ebbc529918610ebbfcf14a3958b3902bc632593bec1d7153"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.4/Kadr-0.8.4-macos-arm64.dmg",
+      "size": 52705599,
+      "sha256": "233bd8067be8eecf9177e34d5f6337f9ee8545033031366a4067a0ec24de4eaf"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.3/Kadr-0.8.3-windows-x64.zip",
-      "size": 56048560,
-      "sha256": "6ae5ec900c961986c1772966a5641a9e62cf410d380615ebc0e461245548243b"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.4/Kadr-0.8.4-windows-x64.zip",
+      "size": 56049990,
+      "sha256": "88aff856948417ba8c58f5fe4088ec43c9edf4866fbdfd881b587da3607f022a"
     }
   }
 }
