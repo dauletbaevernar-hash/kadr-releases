@@ -1,17 +1,17 @@
 {
-  "version": "0.9.5",
-  "notes": "Kadr 0.9.5\n\n- Audio crossfades between clips: click the + on a cut in an audio track, pick the curve (even, linear, fast) and the length, or put the same crossfade on every cut of the track. Video transitions can fade the sound too.\n- Five-band parametric equaliser for a clip (Audio tab) and for a whole track (track volume popup): drag points on the curve, wheel for width, ten presets such as Clear voice, Podcast and Music under voice.\n- MCP: audio_crossfade, audio_crossfades_track and eq_set.\n- Layout polish: track buttons line up in columns, slider rows share one grid, the export window fits short screens, start screen format tiles fill the width, Escape closes popups first.",
+  "version": "0.9.6",
+  "notes": "Kadr 0.9.6\n\n- Export queue: add several files with their own settings and export them one after another\n- Frame rate choice on the export screen: 23.976 to 60 fps, GIF 10 to 30\n- Colour labels on clips and media files; select clips by label, filter media by label\n- Folders in the media panel: drag files in and out, rename, delete\n- Remove a file from the project (with its clips, after a question)\n- New transition \"Snake\": the next clip comes in band by band in a zigzag\n- An empty track goes away by itself (one Ctrl+Z brings it back; switch in Settings)\n- Timeline zoom reaches whole hours: Fit shows a long video without scrolling\n- The window always stays dark, whatever theme the system uses\n- MCP: label_set, folder_add, folder_rename, folder_remove, media_move, media_remove; fps in export",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.5/Kadr-0.9.5-macos-arm64.dmg",
-      "size": 56231371,
-      "sha256": "736c49e700b783385c6ee53ae7706ee385b1ed57212e7380ce2590eae0f0458c"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.6/Kadr-0.9.6-macos-arm64.dmg",
+      "size": 56349771,
+      "sha256": "f7f82ca183cb5c5e629d60e8df643eb01cb67b3e618b1b7ff3eff3ab1e119e69"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.5/Kadr-0.9.5-windows-x64.zip",
-      "size": 59370007,
-      "sha256": "c55a478fedf0e0f6cd5f49d6e3b91fc76cb57409e5b2d2154ded45c1dda7dc13"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.6/Kadr-0.9.6-windows-x64.zip",
+      "size": 59497686,
+      "sha256": "189034d40a82dc25301c661ff49e7a17da42efae1daac34fe3e6c547a8d4f0b9"
     }
   },
-  "notes_ru": "Kadr 0.9.5\n\n- Звуковые переходы между клипами: нажмите + на склейке звуковой дорожки, выберите кривую (ровный, линейный, резкий) и длину или поставьте тот же переход на все склейки дорожки. Видеопереходы тоже могут плавно смешивать звук.\n- Пятиполосный эквалайзер для клипа (вкладка «Звук») и для всей дорожки (окно громкости дорожки): тяните точки на кривой, колесо меняет ширину, десять готовых настроек вроде «Чистый голос», «Подкаст» и «Музыка под голос».\n- MCP: audio_crossfade, audio_crossfades_track и eq_set.\n- Полировка: кнопки дорожек стоят в одних колонках, ползунки в одной сетке, окно экспорта помещается на небольшом экране, плитки форматов на главном экране заполняют ширину, Esc сначала закрывает всплывающие окна."
+  "notes_ru": "Kadr 0.9.6\n\n- Очередь экспорта: добавьте несколько файлов со своими настройками, и они выведутся один за другим\n- Выбор частоты кадров в экспорте: от 23,976 до 60 к/с, для GIF от 10 до 30\n- Цветные метки для клипов и файлов: выделение клипов по метке, фильтр в медиа\n- Папки в медиа: перетаскивание файлов, переименование, удаление\n- Удаление файла из проекта (вместе с клипами, после вопроса)\n- Новый переход «Змейка»: следующий клип появляется полосами зигзагом\n- Пустая дорожка исчезает сама (Ctrl+Z возвращает; переключатель в настройках)\n- Масштаб таймлайна до часов: «Вместить» показывает длинное видео целиком\n- Окно всегда тёмное, какая бы тема ни стояла в системе\n- MCP: label_set, folder_add, folder_rename, folder_remove, media_move, media_remove; fps в экспорте"
 }
