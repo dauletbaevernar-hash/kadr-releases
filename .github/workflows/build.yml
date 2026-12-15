@@ -132,6 +132,10 @@ jobs:
       # EU projects: set the variable KADR_POSTHOG_HOST to https://eu.i.posthog.com
       KADR_POSTHOG_HOST: ${{ vars.KADR_POSTHOG_HOST }}
       FFDIR: C:\ffmpeg-lgpl
+      # Speech recognition (whisper.cpp) for any x64 PC from the last decade
+      # (AVX2), not tuned to this build machine: tuned code uses AVX-512 and
+      # crashes on most home computers.
+      GGML_NATIVE: "OFF"
     steps:
       - name: Kadr source
         uses: actions/checkout@v4
@@ -162,6 +166,8 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src
+          # A new key whenever the whisper.cpp build flags change.
+          key: portable-cpu-v1
       - name: Build Kadr
         working-directory: src
         shell: bash
