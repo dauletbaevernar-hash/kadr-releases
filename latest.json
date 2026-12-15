@@ -1,17 +1,17 @@
 {
-  "version": "0.9.7",
-  "notes": "Kadr 0.9.7\n- Speech recognition no longer closes Kadr: it runs on its own, a broken model file is deleted and downloaded again. Windows builds now run it on any PC from the last ten years.\n- Update button next to \"AI over MCP\": one press downloads the new version and restarts Kadr. Kadr checks for updates every 30 minutes and shows a small notice while you work.\n- Click empty space between clips and press Delete: the clips on the right close the gap.\n- Drag a track header up or down to change the layer order.\n- Let a clip or a new file go above or below all tracks: it lands on a new track there.\n- Drag on empty timeline space to move the playhead. Shift + drag, or a drag from under the tracks, picks clips with a frame.\n- The track name column stays solid: clips no longer slide under it.\n- Anonymous crash and error reports, under the same switch as the usage counts in Settings.",
+  "version": "0.9.8",
+  "notes": "Kadr 0.9.8\n- New Kadr logo and app icon in the Dock, on the taskbar and in the installer.\n- The home screen shows the new Kadr wordmark.\n- The update window button always says \"Restart and update\".",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.7/Kadr-0.9.7-macos-arm64.dmg",
-      "size": 56416327,
-      "sha256": "b8001c564e9b73497d497da9608cd0cf21ee916631c13ac3d654397ca8eb3120"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.8/Kadr-0.9.8-macos-arm64.dmg",
+      "size": 55773088,
+      "sha256": "148806307f790eed48a4ae2424ceea3bd67572a1c39909b7d061367439d98ecb"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.7/Kadr-0.9.7-windows-x64.zip",
-      "size": 59455265,
-      "sha256": "54e13548d47daf290e6af8f64a03ce7197902d5753c0902c401b039ece62007f"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.8/Kadr-0.9.8-windows-x64.zip",
+      "size": 59274313,
+      "sha256": "8f7dba988d65fbf2362d21e24d873aabb682ca49f31179c13d0c8c3e54b5c0f4"
     }
   },
-  "notes_ru": "Kadr 0.9.7\n- Распознавание речи больше не закрывает Kadr: оно работает отдельно, а повреждённый файл модели удаляется и скачивается заново. В версии для Windows распознавание теперь работает на любом компьютере последних десяти лет.\n- Кнопка обновления рядом с «ИИ через MCP»: одно нажатие скачивает новую версию и перезапускает Kadr. Kadr проверяет обновления каждые 30 минут и показывает небольшое уведомление прямо во время работы.\n- Нажмите на пустое место между клипами и Delete: клипы справа сдвинутся и закроют промежуток.\n- Перетащите заголовок дорожки вверх или вниз, чтобы поменять слои местами.\n- Отпустите клип или новый файл над всеми дорожками или под ними: он ляжет на новую дорожку.\n- Протягивание мышью по пустому месту таймлайна двигает линию воспроизведения. С Shift или от пустого места под дорожками выделяются клипы рамкой.\n- Колонка с названиями дорожек теперь неподвижная, клипы не заходят под неё.\n- Анонимные отчёты о сбоях и ошибках, под тем же выключателем, что и счётчик использования в настройках."
+  "notes_ru": "Kadr 0.9.8\n- Новый логотип и иконка Kadr в Dock, на панели задач и в установщике.\n- На главном экране новый логотип Kadr.\n- В окне обновления кнопка всегда называется «Перезапустить и обновить»."
 }
