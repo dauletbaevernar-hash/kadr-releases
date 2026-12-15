@@ -17,7 +17,10 @@ on:
         description: "Branch, tag or commit of kadr to build"
         default: main
       notes:
-        description: "What's new (shown in the update window)"
+        description: "What's new in English (release page, and the update window in English)"
+        default: ""
+      notes_ru:
+        description: "What's new in Russian (update window in Russian; optional)"
         default: ""
       publish:
         description: "Publish the release (off: only build and test)"
@@ -239,6 +242,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NOTES: ${{ inputs.notes }}
+          NOTES_RU: ${{ inputs.notes_ru }}
         run: |
           ls -l out
           FIRST="$(ls out | head -1)"
@@ -262,7 +266,7 @@ jobs:
             ASSETS="$(jq --arg k "$key" --arg u "$URL" --arg s "$SHA" --argjson z "$SIZE" '. + {($k): {url: $u, size: $z, sha256: $s}}' <<<"$ASSETS")"
           done
           cd releases
-          jq -n --arg v "$VERSION" --arg n "$NOTES" --argjson a "$ASSETS" '{version: $v, notes: $n, assets: $a}' > latest.json
+          jq -n --arg v "$VERSION" --arg n "$NOTES" --arg r "$NOTES_RU" --argjson a "$ASSETS" '{version: $v, notes: $n, assets: $a} + (if $r == "" then {} else {notes_ru: $r} end)' > latest.json
           cat latest.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
