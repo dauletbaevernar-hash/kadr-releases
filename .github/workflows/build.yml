@@ -184,10 +184,32 @@ jobs:
           $req = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' + "`n" + '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' + "`n"
           $out = $req | & "$k\kadr-mcp.exe" 2>$null | Out-String
           if ($out -notmatch '"tools"') { throw "kadr-mcp.exe did not list its tools: $out" }
+      - name: Installer
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem out\Kadr-*-windows-x64.zip | Select-Object -First 1
+          $ver = $zip.Name -replace '^Kadr-(.*)-windows-x64\.zip$', '$1'
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          if (-not (Test-Path $iscc)) { throw "Inno Setup is missing" }
+          & $iscc /Qp "/DAppVersion=$ver" "/DSrcDir=$env:RUNNER_TEMP\check\Kadr" "/DOutDir=$env:GITHUB_WORKSPACE\out" src\packaging\windows\kadr.iss
+          if ($LASTEXITCODE -ne 0) { throw "the installer was not built" }
+          $setup = Get-ChildItem out\Kadr-*-windows-x64-setup.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+          $app = "$env:LOCALAPPDATA\Programs\Kadr"
+          foreach ($f in 'kadr.exe', 'kadr-mcp.exe', 'ffmpeg.exe', 'ffprobe.exe', 'unins000.exe') { if (-not (Test-Path "$app\$f")) { throw "$f was not installed" } }
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Kadr.lnk")) { throw "no Start menu shortcut" }
+          Start-Process "$app\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+          # The uninstaller hands over to a copy of itself, so wait for it.
+          for ($i = 0; $i -lt 60 -and (Test-Path "$app\kadr.exe"); $i++) { Start-Sleep -Seconds 1 }
+          if (Test-Path "$app\kadr.exe") { throw "uninstall left kadr.exe" }
+          Get-ChildItem out
       - uses: actions/upload-artifact@v4
         with:
           name: windows-x64
-          path: out/Kadr-*-windows-x64.zip
+          path: |
+            out/Kadr-*-windows-x64.zip
+            out/Kadr-*-windows-x64-setup.exe
           if-no-files-found: error
           retention-days: 7
 
@@ -223,6 +245,8 @@ jobs:
           for f in out/*; do
             name="$(basename "$f")"
             key="$(sed -n 's/^Kadr-.*-\(\(macos\|windows\)-[a-z0-9]*\)\..*$/\1/p' <<<"$name")"
+            # The installer is for first installs; updates use the zip.
+            [ -n "$key" ] || continue
             URL="https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/$name"
             SHA="$(sha256sum "$f" | cut -d' ' -f1)"
             SIZE="$(stat -c%s "$f")"
