@@ -1,16 +1,17 @@
 {
-  "version": "0.8.5",
-  "notes": "Шрифты с компьютера, громкость дорожки во всплывающем окне, переходы видны на дорожке и настраиваются по клику, цвет по HEX с палитрой, пипеткой и недавними цветами, кнопка «Растянуть» на весь кадр, выделение нескольких клипов (Shift, Ctrl или рамкой) и перенос вместе, меню в Windows, нарисованные иконки и ровные поля ввода.",
+  "version": "0.9.0",
+  "notes": "A new design in the manner of Framer: a blue accent instead of yellow, a new icon, Lucide icons, large previews of text styles, animations and captions. The AI window connects Claude Desktop, Claude Code, Cursor, VS Code and Windsurf in one click. A Home button, Settings on the home screen with the language as a list, every colour by HEX. Timeline: select all, copy, cut, paste and duplicate with Ctrl, a selection frame from empty space and below the tracks, and a new track when you drag a clip above the top one. Anonymous usage counts, which can be switched off in Settings.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.5/Kadr-0.8.5-macos-arm64.dmg",
-      "size": 52820961,
-      "sha256": "43bdd57497b7fed8b4d52b0aca4d993e756c9702c89306c8a2a7fca2c4911ca3"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.0/Kadr-0.9.0-macos-arm64.dmg",
+      "size": 52643870,
+      "sha256": "cef76e0f10532be029e425c6f79924b402bc55ab96d4a5a017315195b4a77fa4"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.5/Kadr-0.8.5-windows-x64.zip",
-      "size": 56183333,
-      "sha256": "f97dfaade9eaaa00a741f935c0cb22595b088579bdc157d41078ad1e6370b831"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.0/Kadr-0.9.0-windows-x64.zip",
+      "size": 56363405,
+      "sha256": "71142511f112e0762f6731aff4ca612a7798c3d72ef3f4cb22f00e7136242341"
     }
-  }
+  },
+  "notes_ru": "Новый дизайн в стиле Framer: синий цвет вместо жёлтого, новая иконка, иконки Lucide, крупные превью стилей текста, анимаций и субтитров. Окно ИИ подключает Claude Desktop, Claude Code, Cursor, VS Code и Windsurf в один клик. Кнопка «Главный экран», настройки на стартовом экране с языком списком, любой цвет по HEX. Таймлайн: выделить всё, копировать, вырезать, вставить и дублировать через Ctrl, рамка выделения с пустого места и под дорожками, новая дорожка, если перетащить клип выше верхней. Анонимная статистика, её можно отключить в настройках."
 }
