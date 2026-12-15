@@ -3,6 +3,7 @@
 # new versions.
 # Started by hand: Actions > "Build and publish" > Run workflow.
 #
+# Optional secret KADR_POSTHOG_KEY: PostHog project key for anonymous usage counts.
 # Needs one secret in this repository: KADR_SOURCE_TOKEN, a fine-grained
 # GitHub token with read-only "Contents" access to dauletbaevernar-hash/kadr.
 # This repository is public, so its Actions minutes are free; the source code
@@ -40,6 +41,10 @@ jobs:
     timeout-minutes: 120
     env:
       CARGO_TERM_COLOR: always
+      # Optional: anonymous usage counts in PostHog. Empty = the app sends nothing.
+      KADR_POSTHOG_KEY: ${{ secrets.KADR_POSTHOG_KEY }}
+      # EU projects: set the variable KADR_POSTHOG_HOST to https://eu.i.posthog.com
+      KADR_POSTHOG_HOST: ${{ vars.KADR_POSTHOG_HOST }}
     steps:
       - name: Kadr source
         uses: actions/checkout@v4
@@ -119,6 +124,10 @@ jobs:
     timeout-minutes: 150
     env:
       CARGO_TERM_COLOR: always
+      # Optional: anonymous usage counts in PostHog. Empty = the app sends nothing.
+      KADR_POSTHOG_KEY: ${{ secrets.KADR_POSTHOG_KEY }}
+      # EU projects: set the variable KADR_POSTHOG_HOST to https://eu.i.posthog.com
+      KADR_POSTHOG_HOST: ${{ vars.KADR_POSTHOG_HOST }}
       FFDIR: C:\ffmpeg-lgpl
     steps:
       - name: Kadr source
