@@ -1,17 +1,17 @@
 {
-  "version": "0.9.1",
-  "notes": "Kadr 0.9.1\n- Drag files straight from Finder or Explorer: video, sound, pictures, SVG, subtitles, LUTs, fonts, folders and Kadr projects\n- Pick several tracks with Ctrl or Shift, delete them with the bin or Del\n- New track header icons\n- Corner radius for clips and text boxes\n- Quick guides: clip edges and centre stick to the frame and other clips\n- Canvas zoom (Ctrl or Cmd + wheel, pinch), Fit, Fill, 100%\n- Preview quality: Full, 1/2, 1/4\n- Frame snapshot button and a snapshot folder in Settings\n- Thumbnails for pictures, backups for unsaved projects, track mattes",
+  "version": "0.9.2",
+  "notes": "Kadr 0.9.2\n- The interface uses your system font (San Francisco on Mac, Segoe UI on Windows); a new icon set throughout.\n- 16 new text styles in three groups and 9 new caption looks, modern and minimal ones included; \"Change all captions at once\" in the inspector.\n- Changing the resolution keeps text, captions and objects in place.\n- Settings pages: undo steps, interface size, backups, graphics card and processor, interface font.\n- Canvas: zoom to the pointer, corner resize from the opposite corner (Alt from the centre), new icons and tooltips.\n- New film looks and working black-and-white filters; sharper library thumbnails.\n- Volume line with fades right on a clip; tracks named V1, A1.\n- Project summary when nothing is selected; captions can be saved as .srt.\n- Backups at the bottom of the home screen; the update window shows on the home screen.\n- For AI: every edit answers with what changed and what was removed.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.1/Kadr-0.9.1-macos-arm64.dmg",
-      "size": 55747479,
-      "sha256": "f4943b332c97c98f379ef41cbf51a0e0352fae90cabe919290e11a66bb22c2d7"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.2/Kadr-0.9.2-macos-arm64.dmg",
+      "size": 55888336,
+      "sha256": "db4304090b2483292cb9be2f0d648e61850d108ba18fc6e3230b7b6a9a46f9ba"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.1/Kadr-0.9.1-windows-x64.zip",
-      "size": 58913729,
-      "sha256": "1184795204e8f9616059cf9a2bbe70fd5935019687235ac7d3e1e90b628ef83d"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.2/Kadr-0.9.2-windows-x64.zip",
+      "size": 59022805,
+      "sha256": "18200e4e7c09249ca8cfa3b626cd685c65b48e3fba65a7cc621aeb10d938046f"
     }
   },
-  "notes_ru": "Kadr 0.9.1\n- Файлы можно перетаскивать прямо из Finder или Проводника: видео, звук, картинки, SVG, субтитры, LUT, шрифты, папки и проекты Kadr\n- Несколько дорожек выбираются с Ctrl или Shift и удаляются корзиной или Del\n- Новые значки в заголовках дорожек\n- Скругление углов у клипов и плашки текста\n- Быстрые направляющие: края и центр клипа прилипают к кадру и другим клипам\n- Зум холста (Ctrl или Cmd с колёсиком, щипок), «Вписать», «Заполнить», 100%\n- Качество просмотра: полное, 1/2, 1/4\n- Кнопка снимка кадра и папка для снимков в настройках\n- Миниатюры картинок, резервные копии несохранённых проектов, маски дорожек"
+  "notes_ru": "Kadr 0.9.2\n- Интерфейс на системном шрифте (San Francisco на Mac, Segoe UI на Windows), новые иконки везде.\n- 16 новых стилей текста в трёх группах и 9 новых стилей субтитров, в том числе современные и минималистичные; галочка «Менять все субтитры сразу».\n- При смене разрешения текст, субтитры и объекты остаются на месте.\n- Настройки по разделам: шаги отмены, размер интерфейса, резервные копии, видеокарта и процессор, шрифт интерфейса.\n- Холст: зум к курсору, растягивание от противоположного угла (с Alt от центра), новые иконки и подсказки.\n- Новые плёночные фильтры, Ч/Б и Нуар работают; чёткие миниатюры в библиотеке.\n- Линия громкости с затуханиями прямо на клипе; дорожки называются V1, A1.\n- Сводка проекта, когда ничего не выделено; субтитры можно сохранить в .srt.\n- Резервные копии внизу главного экрана; окно обновления видно на главном экране.\n- Для ИИ: каждая правка сообщает, что ещё изменилось и что удалено."
 }
