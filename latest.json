@@ -1,17 +1,17 @@
 {
-  "version": "0.9.0",
-  "notes": "A new design in the manner of Framer: a blue accent instead of yellow, a new icon, Lucide icons, large previews of text styles, animations and captions. The AI window connects Claude Desktop, Claude Code, Cursor, VS Code and Windsurf in one click. A Home button, Settings on the home screen with the language as a list, every colour by HEX. Timeline: select all, copy, cut, paste and duplicate with Ctrl, a selection frame from empty space and below the tracks, and a new track when you drag a clip above the top one. Anonymous usage counts, which can be switched off in Settings.",
+  "version": "0.9.1",
+  "notes": "Kadr 0.9.1\n- Drag files straight from Finder or Explorer: video, sound, pictures, SVG, subtitles, LUTs, fonts, folders and Kadr projects\n- Pick several tracks with Ctrl or Shift, delete them with the bin or Del\n- New track header icons\n- Corner radius for clips and text boxes\n- Quick guides: clip edges and centre stick to the frame and other clips\n- Canvas zoom (Ctrl or Cmd + wheel, pinch), Fit, Fill, 100%\n- Preview quality: Full, 1/2, 1/4\n- Frame snapshot button and a snapshot folder in Settings\n- Thumbnails for pictures, backups for unsaved projects, track mattes",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.0/Kadr-0.9.0-macos-arm64.dmg",
-      "size": 52643870,
-      "sha256": "cef76e0f10532be029e425c6f79924b402bc55ab96d4a5a017315195b4a77fa4"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.1/Kadr-0.9.1-macos-arm64.dmg",
+      "size": 55747479,
+      "sha256": "f4943b332c97c98f379ef41cbf51a0e0352fae90cabe919290e11a66bb22c2d7"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.0/Kadr-0.9.0-windows-x64.zip",
-      "size": 56363405,
-      "sha256": "71142511f112e0762f6731aff4ca612a7798c3d72ef3f4cb22f00e7136242341"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.1/Kadr-0.9.1-windows-x64.zip",
+      "size": 58913729,
+      "sha256": "1184795204e8f9616059cf9a2bbe70fd5935019687235ac7d3e1e90b628ef83d"
     }
   },
-  "notes_ru": "Новый дизайн в стиле Framer: синий цвет вместо жёлтого, новая иконка, иконки Lucide, крупные превью стилей текста, анимаций и субтитров. Окно ИИ подключает Claude Desktop, Claude Code, Cursor, VS Code и Windsurf в один клик. Кнопка «Главный экран», настройки на стартовом экране с языком списком, любой цвет по HEX. Таймлайн: выделить всё, копировать, вырезать, вставить и дублировать через Ctrl, рамка выделения с пустого места и под дорожками, новая дорожка, если перетащить клип выше верхней. Анонимная статистика, её можно отключить в настройках."
+  "notes_ru": "Kadr 0.9.1\n- Файлы можно перетаскивать прямо из Finder или Проводника: видео, звук, картинки, SVG, субтитры, LUT, шрифты, папки и проекты Kadr\n- Несколько дорожек выбираются с Ctrl или Shift и удаляются корзиной или Del\n- Новые значки в заголовках дорожек\n- Скругление углов у клипов и плашки текста\n- Быстрые направляющие: края и центр клипа прилипают к кадру и другим клипам\n- Зум холста (Ctrl или Cmd с колёсиком, щипок), «Вписать», «Заполнить», 100%\n- Качество просмотра: полное, 1/2, 1/4\n- Кнопка снимка кадра и папка для снимков в настройках\n- Миниатюры картинок, резервные копии несохранённых проектов, маски дорожек"
 }
