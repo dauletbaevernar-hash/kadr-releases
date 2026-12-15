@@ -1,16 +1,16 @@
 {
-  "version": "0.8.4",
-  "notes": "Установщик для Windows: Kadr-0.8.4-windows-x64-setup.exe ставит Kadr без прав администратора и добавляет его в меню «Пуск». Список шрифтов стал выше и сам прокручивается в вид. Кнопки «Скопировать» показывают подтверждение.",
+  "version": "0.8.5",
+  "notes": "Шрифты с компьютера, громкость дорожки во всплывающем окне, переходы видны на дорожке и настраиваются по клику, цвет по HEX с палитрой, пипеткой и недавними цветами, кнопка «Растянуть» на весь кадр, выделение нескольких клипов (Shift, Ctrl или рамкой) и перенос вместе, меню в Windows, нарисованные иконки и ровные поля ввода.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.4/Kadr-0.8.4-macos-arm64.dmg",
-      "size": 52705599,
-      "sha256": "233bd8067be8eecf9177e34d5f6337f9ee8545033031366a4067a0ec24de4eaf"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.5/Kadr-0.8.5-macos-arm64.dmg",
+      "size": 52820961,
+      "sha256": "43bdd57497b7fed8b4d52b0aca4d993e756c9702c89306c8a2a7fca2c4911ca3"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.4/Kadr-0.8.4-windows-x64.zip",
-      "size": 56049990,
-      "sha256": "88aff856948417ba8c58f5fe4088ec43c9edf4866fbdfd881b587da3607f022a"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.8.5/Kadr-0.8.5-windows-x64.zip",
+      "size": 56183333,
+      "sha256": "f97dfaade9eaaa00a741f935c0cb22595b088579bdc157d41078ad1e6370b831"
     }
   }
 }
