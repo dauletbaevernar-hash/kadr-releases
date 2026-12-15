@@ -1,17 +1,12 @@
 {
-  "version": "0.9.8",
-  "notes": "Kadr 0.9.8\n- New Kadr logo and app icon in the Dock, on the taskbar and in the installer.\n- The home screen shows the new Kadr wordmark.\n- The update window button always says \"Restart and update\".",
+  "version": "0.9.9",
+  "notes": "Kadr 0.9.9\n- Masks: add a rectangle, ellipse, line or band in the Video tab, then move, resize and rotate it with the mouse right on the player. Invert, soft edge and keyframes.\n- Crop with the mouse: a crop button on the player. The whole picture shows while you crop, drag the frame's sides and corners, pick a shape (1:1, 9:16 and more), then Done or Enter.\n- 5 new transitions: Light swipe, Light leak, Liquid, Liquid rise, Liquid drop (39 in total).\n- Extend music to the end of the video: the track continues seamlessly from a similar moment, cut on the beat, no AI.\n- The player can open in its own window, for example on a second monitor.\n- Vertical flip next to the horizontal one.\n- Sliders show the result on the picture while you drag them.\n- On the timeline the mouse wheel scrolls time, Shift + wheel scrolls tracks; the time ruler stays on top.\n- A click on a track header selects all its clips.\n- The Color tab shows only for videos and pictures.\n- Faster speech recognition; helper processes close together with the app.\n- Better snapping to markers, update progress on the home screen, MCP window cards aligned.\n- The app starts in English, the window opens in the centre of the screen.\n- The macOS disk image shows the install steps on its background.",
   "assets": {
-    "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.8/Kadr-0.9.8-macos-arm64.dmg",
-      "size": 55773088,
-      "sha256": "148806307f790eed48a4ae2424ceea3bd67572a1c39909b7d061367439d98ecb"
-    },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.8/Kadr-0.9.8-windows-x64.zip",
-      "size": 59274313,
-      "sha256": "8f7dba988d65fbf2362d21e24d873aabb682ca49f31179c13d0c8c3e54b5c0f4"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.9/Kadr-0.9.9-windows-x64.zip",
+      "size": 59405020,
+      "sha256": "c743e803bb8bb9385cf64b708438c4db6c3002a0c068bf6a9c43b95e4ab00acd"
     }
   },
-  "notes_ru": "Kadr 0.9.8\n- Новый логотип и иконка Kadr в Dock, на панели задач и в установщике.\n- На главном экране новый логотип Kadr.\n- В окне обновления кнопка всегда называется «Перезапустить и обновить»."
+  "notes_ru": "Kadr 0.9.9\n- Маски: на вкладке «Видео» добавьте прямоугольник, эллипс, линию или полосу, затем двигайте, меняйте размер и поворачивайте маску мышью прямо на плеере. «Наоборот», мягкий край и ключи.\n- Кадрирование мышью: кнопка на плеере. Пока вы кадрируете, видна вся картинка; тяните края и углы рамки, выберите пропорции (1:1, 9:16 и другие), затем «Готово» или Enter.\n- 5 новых переходов: «Световой взмах», «Блики света», «Жидкость», «Прилив», «Капля» (всего 39).\n- Продлить музыку до конца видео: трек продолжается бесшовно с похожего места, склейка по такту, без ИИ.\n- Плеер можно открыть в отдельном окне, например на втором мониторе.\n- Вертикальное отражение рядом с горизонтальным.\n- Ползунки показывают результат в кадре, пока вы их тянете.\n- На дорожках колесо мыши двигает время, Shift с колесом двигает дорожки; линейка времени всегда сверху.\n- Клик по заголовку дорожки выделяет все её клипы.\n- Вкладка «Цвет» есть только у видео и картинок.\n- Распознавание речи быстрее; фоновые процессы закрываются вместе с приложением.\n- Лучше прилипание к маркерам, прогресс обновления на главном экране, ровные карточки в окне MCP.\n- Приложение запускается на английском, окно открывается по центру экрана.\n- Образ .dmg для macOS показывает шаги установки на фоне."
 }
