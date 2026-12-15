@@ -1,17 +1,17 @@
 {
-  "version": "0.9.3",
-  "notes": "Kadr 0.9.3\n\n- Scopes under the player: waveform, RGB parade, vectorscope, histogram\n- Colour curves on the Color tab: master, R, G, B and saturation by hue\n- Text animation by parts: letters, words or lines move in turn, with order, delay and a reveal from under the line (Animation tab, \"By parts\")\n- 10 new effects: VHS, light leak, duotone, halftone, sketch, scanlines, thermal, emboss, fisheye, twirl\n- 10 new transitions: push up and down, doors, shutters, box, circle in, unfold, bounce slide, rotate, shake\n- Clips on the timeline have a name strip on top with frames under it\n- Fixes: caption list rows keep one width and the delete button stays visible; layer buttons use the same icons; GPU drawing is set only in app settings",
+  "version": "0.9.4",
+  "notes": "Kadr 0.9.4\n\n- Roll, slide and slip tools on the timeline toolbar (keys R, U, Y): move the cut between two clips, slide a clip between its neighbours, or show another part of the footage in the same place. The video length stays the same.\n- Source monitor: open a file from Media or Audio (corner button or right click), mark in (I) and out (O), then Insert (,) or Overwrite (.) at the playhead. Insert cuts the clip under the playhead and moves the rest right; Overwrite covers what is there.\n- Alignment: a Centre button for both axes, and with several clips picked you can line them up to the frame, the selection box or the key clip.\n- MCP: new tools clip_roll and clip_slide; clip_insert takes mode overwrite.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.3/Kadr-0.9.3-macos-arm64.dmg",
-      "size": 55999153,
-      "sha256": "6edafed46e548b4d71300eac6ae814e35cd7cbed347cbc21b69b358a9c589a78"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.4/Kadr-0.9.4-macos-arm64.dmg",
+      "size": 56093441,
+      "sha256": "aa0425380cc3c5da0a481d32b941430ce6b312f9d220fd15662b150e1b30f39e"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.3/Kadr-0.9.3-windows-x64.zip",
-      "size": 59169378,
-      "sha256": "3dfed67986de2ed7d0c554de0f0519eea7cd9b89ff11478fe83f416490ce41fa"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.4/Kadr-0.9.4-windows-x64.zip",
+      "size": 59249297,
+      "sha256": "c4b22eb69bc5b1f66d2aa6475496694444e8f007d75bde428e46790d2dc0ad4e"
     }
   },
-  "notes_ru": "Kadr 0.9.3\n\n- Скоупы под плеером: вейвформ, RGB, вектороскоп, гистограмма\n- Цветовые кривые на вкладке «Цвет»: общая, R, G, B и насыщенность по тону\n- Анимация текста по частям: буквы, слова или строки движутся по очереди, с порядком, задержкой и выездом из-под строки (вкладка «Анимация», режим «По частям»)\n- 10 новых эффектов: кассета, засветка, дуотон, комикс, карандаш, монитор, тепловизор, рельеф, линза, воронка\n- 10 новых переходов: толчок вверх и вниз, двери, створки, квадрат, круг внутрь, раскрытие, сдвиг с отскоком, поворот, тряска\n- Клипы на дорожке: сверху полоска с названием, под ней кадры\n- Исправления: строки субтитров одной ширины и корзина не пропадает; кнопки слоёв с иконками в общем стиле; отрисовка на видеокарте только в настройках приложения"
+  "notes_ru": "Kadr 0.9.4\n\n- Инструменты на панели дорожки: сдвиг стыка (R), скольжение клипа между соседями (U) и сдвиг кадра внутри клипа (Y). Длина ролика не меняется.\n- Монитор исходника: откройте файл из «Медиа» или «Аудио» (кнопка в углу или правый клик), отметьте вход (I) и выход (O), затем «Вставить» (,) или «Заменить» (.) у курсора. Вставка разрезает клип у курсора и сдвигает остальное вправо, замена ложится поверх.\n- Выравнивание: кнопка «По центру» сразу по обеим осям, а при нескольких выделенных клипах можно выравнивать по кадру, по выделению или по ключевому клипу.\n- MCP: новые инструменты clip_roll и clip_slide, у clip_insert есть режим overwrite."
 }
