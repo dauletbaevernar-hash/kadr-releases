@@ -255,12 +255,27 @@ jobs:
           VERSION="$(sed -n 's/^Kadr-\(.*\)-\(macos\|windows\)-.*$/\1/p' <<<"$FIRST")"
           [ -n "$VERSION" ] || { echo "no version in $FIRST" >&2; exit 1; }
           [ -n "$NOTES" ] || NOTES="Kadr $VERSION"
-          if gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "v$VERSION is already published; raise the version in kadr's Cargo.toml first." >&2
-            exit 1
-          fi
-          gh release create "v$VERSION" out/* -R "$GITHUB_REPOSITORY" --title "Kadr $VERSION" --notes "$NOTES"
           ASSETS='{}'
+          if gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # Same version already out: only add the files of a platform that was missing
+            # (for example a macOS runner that never started). Never replace existing files.
+            HAVE="$(gh release view "v$VERSION" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
+            for f in out/*; do
+              if grep -qxF "$(basename "$f")" <<<"$HAVE"; then
+                echo "$(basename "$f") is already in v$VERSION; raise the version in kadr's Cargo.toml first." >&2
+                exit 1
+              fi
+            done
+            OLD_VERSION="$(jq -r .version releases/latest.json 2>/dev/null || true)"
+            if [ "$OLD_VERSION" = "$VERSION" ]; then
+              ASSETS="$(jq '.assets // {}' releases/latest.json)"
+              NOTES="$(jq -r .notes releases/latest.json)"
+              NOTES_RU="$(jq -r '.notes_ru // ""' releases/latest.json)"
+            fi
+            gh release upload "v$VERSION" out/* -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "v$VERSION" out/* -R "$GITHUB_REPOSITORY" --title "Kadr $VERSION" --notes "$NOTES"
+          fi
           for f in out/*; do
             name="$(basename "$f")"
             key="$(sed -n 's/^Kadr-.*-\(\(macos\|windows\)-[a-z0-9]*\)\..*$/\1/p' <<<"$name")"
