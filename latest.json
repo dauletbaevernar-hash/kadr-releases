@@ -1,17 +1,17 @@
 {
-  "version": "0.9.12",
-  "notes": "Pen masks like in After Effects: draw a shape around an object right on the player, soften its edge, and animate it with keyframes.\nAuto reframe: turn a video into 9:16 (or another shape) with the frame following the subject. Kadr can find the subject itself, or follow whatever is in the centre at the playhead. Also over MCP with reframe.\n92 effects, 56 transitions and 48 filters: 20 new effects (ripple, kaleidoscope, tilt shift, night vision, CRT, neon edges, spin blur, chromatic aberration, little planet, rain and more), 17 new transitions (blinds, clock, diamond, tiles, flip, flash zoom and more) and new Portrait, Places and Mood filter sections.\nHover over an effect, filter or transition to preview it on your own clip.\nColour match: make one clip's colours match another's.\nSpeed up to 100x, and smooth slow motion with in-between frames.\nExport to WebM (VP9 or AV1), M4A and OGG.",
+  "version": "0.9.13",
+  "notes": "- Person mask: Kadr finds the people in a clip by itself on every frame (a small model, about 25 MB, downloads once). One click blurs the background, removes it, keeps colour only on the person or puts text behind the person. Video tab, Masks, Person. Also over MCP (person_mask).\n- 3D camera tracking: Kadr works out how the camera moved and lets you place text, shapes or media on a surface in the shot. Video tab, 3D tracking.\n- Hold Alt (Option on Mac) while dragging clips on the timeline to drop copies.\n- Fixed: the empty timeline of a new project was shifted and its label cut off.\n- Fixed: the picture froze while a reversed clip played.\n- Fixed: a group with a short clip would not snap flush against its neighbour.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.12/Kadr-0.9.12-macos-arm64.dmg",
-      "size": 54695038,
-      "sha256": "a4f55978c8d27e956387e3410af0a5a05612ac95a691176246da1a664887486d"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.13/Kadr-0.9.13-macos-arm64.dmg",
+      "size": 69134409,
+      "sha256": "0b2a159c2fa04b6045c2eca1a844e3df7e97fab715d4d5ec8d0eb6fa406bb36e"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.12/Kadr-0.9.12-windows-x64.zip",
-      "size": 63632181,
-      "sha256": "564befcf3c67071be378a7852047c1e24772ba129f49dd5dc19111b7a6038c6d"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.13/Kadr-0.9.13-windows-x64.zip",
+      "size": 78223627,
+      "sha256": "43179c6443b4e8af70386bc2c6675b6fe6fed794c53fb9d3db0aab049923aa3a"
     }
   },
-  "notes_ru": "Маски пером как в After Effects: обведите объект прямо на плеере, смягчите край и анимируйте маску по ключам.\nАвтокадрирование: видео превращается в 9:16 (или другую форму), кадр ведёт объект. Kadr может найти объект сам или следить за тем, что сейчас в центре кадра. Также через MCP командой reframe.\n92 эффекта, 56 переходов и 48 фильтров: 20 новых эффектов (рябь на воде, калейдоскоп, миниатюра, ночное видение, кинескоп, неоновые контуры, размытие вращением, хроматическая аберрация, маленькая планета, дождь и другие), 17 новых переходов (жалюзи, часы, ромб, плитки, переворот, вспышка с зумом и другие) и новые разделы фильтров «Портрет», «Места» и «Настроение».\nНаведите на эффект, фильтр или переход, чтобы увидеть его на своём клипе.\nПодбор цвета: цвета одного клипа подстраиваются под другой.\nСкорость до 100× и плавное замедление с промежуточными кадрами.\nЭкспорт в WebM (VP9 или AV1), M4A и OGG."
+  "notes_ru": "- Маска «Человек»: Kadr сам находит людей в клипе на каждом кадре (небольшая модель, около 25 МБ, скачивается один раз). Одним нажатием можно размыть фон, убрать его, оставить цвет только на человеке или поставить текст за человеком. Вкладка Видео, Маски, Человек. Есть и в MCP (person_mask).\n- 3D-трекинг камеры: Kadr вычисляет движение камеры, и на поверхность в кадре можно поставить текст, фигуру или медиа. Вкладка Видео, 3D-трекинг.\n- Перетаскивание клипов с зажатым Alt (Option на Mac) оставляет копии.\n- Исправлено: пустая дорожка нового проекта была сдвинута, подпись обрезалась.\n- Исправлено: при реверсе картинка подвисала.\n- Исправлено: группа с коротким клипом не вставала вплотную к соседу."
 }
