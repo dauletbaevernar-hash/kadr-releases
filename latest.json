@@ -1,17 +1,17 @@
 {
-  "version": "0.9.11",
-  "notes": "Keyframes on every effect setting: a key button next to each one, keys show up in keyframe mode on the timeline and can be moved or deleted.\nExport the timeline as XML (Premiere Pro, DaVinci Resolve, Final Cut Pro) and EDL from the File menu, and over MCP with export_timeline. Cuts, dissolves and clip speed carry over. Titles, shapes and other clips without a media file are left out, because these formats cannot hold them; the app tells you how many.\nCustom keyboard shortcuts: open Keyboard shortcuts, click a key and press a new one. Reset one action or all of them. System keys such as Ctrl+Z stay fixed, and a key taken from another action is shown.\nThe Esc key now closes the shortcuts and MCP windows.",
+  "version": "0.9.12",
+  "notes": "Pen masks like in After Effects: draw a shape around an object right on the player, soften its edge, and animate it with keyframes.\nAuto reframe: turn a video into 9:16 (or another shape) with the frame following the subject. Kadr can find the subject itself, or follow whatever is in the centre at the playhead. Also over MCP with reframe.\n92 effects, 56 transitions and 48 filters: 20 new effects (ripple, kaleidoscope, tilt shift, night vision, CRT, neon edges, spin blur, chromatic aberration, little planet, rain and more), 17 new transitions (blinds, clock, diamond, tiles, flip, flash zoom and more) and new Portrait, Places and Mood filter sections.\nHover over an effect, filter or transition to preview it on your own clip.\nColour match: make one clip's colours match another's.\nSpeed up to 100x, and smooth slow motion with in-between frames.\nExport to WebM (VP9 or AV1), M4A and OGG.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.11/Kadr-0.9.11-macos-arm64.dmg",
-      "size": 52680162,
-      "sha256": "7eef356ad19494b44c4b2be4f6a2f74da26091e4c2d8ebbe573512680769f162"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.12/Kadr-0.9.12-macos-arm64.dmg",
+      "size": 54695038,
+      "sha256": "a4f55978c8d27e956387e3410af0a5a05612ac95a691176246da1a664887486d"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.11/Kadr-0.9.11-windows-x64.zip",
-      "size": 59731409,
-      "sha256": "9c5d384fb852d7da5969e2d81a79de1a1a86ef7d6a859c38af6f669c8771308d"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.12/Kadr-0.9.12-windows-x64.zip",
+      "size": 63632181,
+      "sha256": "564befcf3c67071be378a7852047c1e24772ba129f49dd5dc19111b7a6038c6d"
     }
   },
-  "notes_ru": "Ключи у каждой настройки эффекта: кнопка ключа рядом с каждой, ключи видны в режиме ключей на дорожке, их можно двигать и удалять.\nЭкспорт таймлайна в XML (Premiere Pro, DaVinci Resolve, Final Cut Pro) и EDL из меню «Файл», а также через MCP командой export_timeline. Переносятся склейки, растворения и скорость клипов. Титры, фигуры и другие клипы без медиафайла не попадают в экспорт, потому что эти форматы их не хранят; приложение пишет, сколько их пропущено.\nСвои горячие клавиши: откройте «Горячие клавиши», нажмите на клавишу действия и затем новую. Можно сбросить одно действие или все сразу. Системные сочетания вроде Ctrl+Z не меняются, а если клавиша занята другим действием, это видно.\nКлавиша Esc теперь закрывает окна горячих клавиш и MCP."
+  "notes_ru": "Маски пером как в After Effects: обведите объект прямо на плеере, смягчите край и анимируйте маску по ключам.\nАвтокадрирование: видео превращается в 9:16 (или другую форму), кадр ведёт объект. Kadr может найти объект сам или следить за тем, что сейчас в центре кадра. Также через MCP командой reframe.\n92 эффекта, 56 переходов и 48 фильтров: 20 новых эффектов (рябь на воде, калейдоскоп, миниатюра, ночное видение, кинескоп, неоновые контуры, размытие вращением, хроматическая аберрация, маленькая планета, дождь и другие), 17 новых переходов (жалюзи, часы, ромб, плитки, переворот, вспышка с зумом и другие) и новые разделы фильтров «Портрет», «Места» и «Настроение».\nНаведите на эффект, фильтр или переход, чтобы увидеть его на своём клипе.\nПодбор цвета: цвета одного клипа подстраиваются под другой.\nСкорость до 100× и плавное замедление с промежуточными кадрами.\nЭкспорт в WebM (VP9 или AV1), M4A и OGG."
 }
