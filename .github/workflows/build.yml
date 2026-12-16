@@ -75,7 +75,7 @@ jobs:
       - name: Build Kadr
         working-directory: src
         run: |
-          brew install libvpx opus lame dav1d >/dev/null
+          brew install libvpx opus lame dav1d libvorbis svt-av1 >/dev/null
           cargo build --release --workspace --locked
       - name: Cached speech model for the test
         id: asrcache
