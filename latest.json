@@ -1,17 +1,17 @@
 {
-  "version": "0.9.13",
-  "notes": "- Person mask: Kadr finds the people in a clip by itself on every frame (a small model, about 25 MB, downloads once). One click blurs the background, removes it, keeps colour only on the person or puts text behind the person. Video tab, Masks, Person. Also over MCP (person_mask).\n- 3D camera tracking: Kadr works out how the camera moved and lets you place text, shapes or media on a surface in the shot. Video tab, 3D tracking.\n- Hold Alt (Option on Mac) while dragging clips on the timeline to drop copies.\n- Fixed: the empty timeline of a new project was shifted and its label cut off.\n- Fixed: the picture froze while a reversed clip played.\n- Fixed: a group with a short clip would not snap flush against its neighbour.",
+  "version": "0.9.14",
+  "notes": "- 3D tracking: a picture placed on a building side now hides behind the building when the camera goes around it (\"Front side only\" and the new invisible \"Wall\" layer). Surfaces are placed much more accurately.\n- Person mask: finds whole bodies, including the back and arms, and people far from the camera. Someone briefly hidden behind a pole keeps the mask; poles and other objects are no longer taken for a person. The first use downloads about 10 MB more (35 MB in total); earlier analyses are redone once.\n- Changing the project size or frame shape (for example 16:9 to 9:16) no longer moves masks and tracked 3D layers off the video.\n- In a vertical frame, text behind a person and objects placed on surfaces get a normal size.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.13/Kadr-0.9.13-macos-arm64.dmg",
-      "size": 69134409,
-      "sha256": "0b2a159c2fa04b6045c2eca1a844e3df7e97fab715d4d5ec8d0eb6fa406bb36e"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.14/Kadr-0.9.14-macos-arm64.dmg",
+      "size": 69237835,
+      "sha256": "e25bf702ee0fe8e087b70c6d3c5e79afcb4dec3f9306608cf0c1799c4fcf43dd"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.13/Kadr-0.9.13-windows-x64.zip",
-      "size": 78223627,
-      "sha256": "43179c6443b4e8af70386bc2c6675b6fe6fed794c53fb9d3db0aab049923aa3a"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.14/Kadr-0.9.14-windows-x64.zip",
+      "size": 78325393,
+      "sha256": "ef49b3b010fd4ec69d096b4137938a17f211b7d24ef6faa238149d0e63e29165"
     }
   },
-  "notes_ru": "- Маска «Человек»: Kadr сам находит людей в клипе на каждом кадре (небольшая модель, около 25 МБ, скачивается один раз). Одним нажатием можно размыть фон, убрать его, оставить цвет только на человеке или поставить текст за человеком. Вкладка Видео, Маски, Человек. Есть и в MCP (person_mask).\n- 3D-трекинг камеры: Kadr вычисляет движение камеры, и на поверхность в кадре можно поставить текст, фигуру или медиа. Вкладка Видео, 3D-трекинг.\n- Перетаскивание клипов с зажатым Alt (Option на Mac) оставляет копии.\n- Исправлено: пустая дорожка нового проекта была сдвинута, подпись обрезалась.\n- Исправлено: при реверсе картинка подвисала.\n- Исправлено: группа с коротким клипом не вставала вплотную к соседу."
+  "notes_ru": "- 3D-трекинг: картинка на стене здания теперь прячется за него, когда камера облетает здание («Видно только спереди» и новый невидимый слой «Стена»). Поверхности находятся намного точнее.\n- Маска по человеку: находит всё тело, включая спину и руки, и людей далеко от камеры. Если человек на секунду зашёл за столб, маска на нём остаётся, а столбы и другие предметы больше не принимаются за человека. При первом использовании докачивается ещё около 10 МБ (всего 35 МБ), старые разборы один раз пересчитываются.\n- При смене размера проекта или формата кадра (например, 16:9 на 9:16) маски и 3D-слои из трекинга больше не уезжают с видео.\n- В вертикальном кадре текст за человеком и объекты на поверхностях получают нормальный размер."
 }
