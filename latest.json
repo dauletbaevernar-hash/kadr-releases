@@ -1,17 +1,17 @@
 {
-  "version": "0.9.10",
-  "notes": "23 new effects in sections: Distort (wave warp, turbulence, spherize, corner pin, offset, magnify), Stylize (find edges, threshold, solarize, strobe, rough edges, bevel), Color and keying (leave color, change color, channel mixer, luma key), Time (echo, choppy frames), Generate (lens flare, gradient, timecode, clip name). All of them work over MCP.\nEffect colors are set with a HEX field.\nKeyframe mode on the timeline: a lane for each property, drag keys to move them, Delete removes them.\nFaster player and export: finished layers are reused between frames, faster blur, transitions are prepared ahead, dissolve and dip run on the graphics card.\nSmoother audio crossfades and long audio playback.\nWindows 11: the window title bar matches the app.\nCursors, track layout on short rows, volume step of 1, drop files straight onto a track, quality and aspect menus as icons.",
+  "version": "0.9.11",
+  "notes": "Keyframes on every effect setting: a key button next to each one, keys show up in keyframe mode on the timeline and can be moved or deleted.\nExport the timeline as XML (Premiere Pro, DaVinci Resolve, Final Cut Pro) and EDL from the File menu, and over MCP with export_timeline. Cuts, dissolves and clip speed carry over. Titles, shapes and other clips without a media file are left out, because these formats cannot hold them; the app tells you how many.\nCustom keyboard shortcuts: open Keyboard shortcuts, click a key and press a new one. Reset one action or all of them. System keys such as Ctrl+Z stay fixed, and a key taken from another action is shown.\nThe Esc key now closes the shortcuts and MCP windows.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.10/Kadr-0.9.10-macos-arm64.dmg",
-      "size": 52576895,
-      "sha256": "87562200b29a2066c02ebd9be0ccb36564297c697e08b2b715d17d001dff4be7"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.11/Kadr-0.9.11-macos-arm64.dmg",
+      "size": 52680162,
+      "sha256": "7eef356ad19494b44c4b2be4f6a2f74da26091e4c2d8ebbe573512680769f162"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.10/Kadr-0.9.10-windows-x64.zip",
-      "size": 59644105,
-      "sha256": "03634955b5f014f42c46b010a06b3c7e4c3196eec15b8a6e2098f5ff3fd169b7"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.11/Kadr-0.9.11-windows-x64.zip",
+      "size": 59731409,
+      "sha256": "9c5d384fb852d7da5969e2d81a79de1a1a86ef7d6a859c38af6f669c8771308d"
     }
   },
-  "notes_ru": "23 новых эффекта по разделам: Искажение (волна, турбулентность, сфера, угловое закрепление, смещение, лупа), Стилизация (контуры, порог, соляризация, стробоскоп, рваные края, фаска), Цвет и ключ (оставить цвет, замена цвета, микшер каналов, ключ по яркости), Время (эхо, рывки кадров), Генерация (блик, градиент, таймкод, имя клипа). Все работают через MCP.\nЦвета эффектов задаются полем HEX.\nРежим ключей на дорожке: отдельная полоса для каждого свойства, ключи можно двигать мышью и удалять клавишей Delete.\nБыстрее плеер и экспорт: готовые слои переиспользуются между кадрами, быстрее размытие, переходы готовятся заранее, растворение и затемнение считает видеокарта.\nПлавнее кроссфейды и воспроизведение длинного звука.\nWindows 11: заголовок окна в цвет приложения.\nКурсоры, раскладка низких дорожек, громкость с шагом 1, перетаскивание файлов прямо на дорожку, меню качества и пропорций иконками."
+  "notes_ru": "Ключи у каждой настройки эффекта: кнопка ключа рядом с каждой, ключи видны в режиме ключей на дорожке, их можно двигать и удалять.\nЭкспорт таймлайна в XML (Premiere Pro, DaVinci Resolve, Final Cut Pro) и EDL из меню «Файл», а также через MCP командой export_timeline. Переносятся склейки, растворения и скорость клипов. Титры, фигуры и другие клипы без медиафайла не попадают в экспорт, потому что эти форматы их не хранят; приложение пишет, сколько их пропущено.\nСвои горячие клавиши: откройте «Горячие клавиши», нажмите на клавишу действия и затем новую. Можно сбросить одно действие или все сразу. Системные сочетания вроде Ctrl+Z не меняются, а если клавиша занята другим действием, это видно.\nКлавиша Esc теперь закрывает окна горячих клавиш и MCP."
 }
