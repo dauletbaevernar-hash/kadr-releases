@@ -1,17 +1,17 @@
 {
-  "version": "0.9.16",
-  "notes": "Player fix: smooth playback again, also on clips with a person mask.\n\n- Background pre-render no longer starts the search for people and runs on its own share of the cores, so the player keeps its CPU.\n- Ready-frame lookup is computed once per project change instead of on every frame.\n- The player uses a saved frame only when loading it is faster than drawing it live.",
+  "version": "0.9.17",
+  "notes": "Shortcuts no longer act behind open windows or on the start screen. Kadr settings now open from the editor with Ctrl/Cmd+Comma. A background job that fails now says so, and jobs stop when you switch projects. Export no longer hangs if its worker stops. Translations are complete and checked by tests. New tracks never repeat a number. Updates install only when the release carries a checksum. Export remembers your last choices. Core fixes: stricter checks on MCP command fields, project integrity checks, correct length for speed ramps, more reliable unsaved-changes tracking, an undo memory cap for large projects, and EDL/XML export now lists what it leaves out.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.16/Kadr-0.9.16-macos-arm64.dmg",
-      "size": 70265974,
-      "sha256": "d5d43d6d7b3f6aa628f68de119c91ee43bd69ec8638dcd366f125160b0d750eb"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.17/Kadr-0.9.17-macos-arm64.dmg",
+      "size": 70564312,
+      "sha256": "b8b6e7c5709d7b592cd0a36decc6020fe9f95be84a7f0099800ddb1eb024d09f"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.16/Kadr-0.9.16-windows-x64.zip",
-      "size": 79481341,
-      "sha256": "900a224bfa44d4a1b0a7a381427c3d312278f40d3f836b28a013e04f4cdc5a18"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.17/Kadr-0.9.17-windows-x64.zip",
+      "size": 79809903,
+      "sha256": "c3a8206545bdf71d03750e57e4b8bbe8709923439f2827aed5467b4cdfdc4a4d"
     }
   },
-  "notes_ru": "Исправлен плеер: воспроизведение снова плавное, в том числе на клипах с маской «Человек».\n\n- Фоновый пред-рендер больше не запускает поиск людей и работает на своей части ядер, плеер не ждёт его.\n- Поиск готовых кадров считается один раз на изменение проекта, а не на каждом кадре.\n- Плеер берёт готовый кадр, только когда это быстрее, чем нарисовать его заново."
+  "notes_ru": "Горячие клавиши больше не срабатывают под открытыми окнами и на стартовом экране. Настройки Kadr открываются из редактора по Ctrl/Cmd+запятая. Фоновая задача, которая сломалась, теперь сообщает об этом, а при смене проекта задачи останавливаются. Экспорт больше не зависает, если его процесс прервался. Переводы дополнены и проверяются тестами. Номера новых дорожек больше не повторяются. Обновление ставится только при наличии контрольной суммы. Экспорт запоминает последний выбор. Исправления ядра: строгая проверка полей команд MCP, проверка целостности проекта, правильная длина при плавном изменении скорости, надёжнее отметка несохранённых изменений, ограничение памяти отмены для больших проектов, экспорт EDL/XML сообщает, что в него не попало."
 }
