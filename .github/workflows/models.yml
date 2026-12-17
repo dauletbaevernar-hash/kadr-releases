@@ -1,0 +1,77 @@
+name: Build models
+
+# Converts open-licence (Apache-2.0) models to ONNX for Kadr and publishes them
+# on the "models" release, where Kadr downloads them on first use.
+#   EdgeTAM (Meta, facebookresearch/EdgeTAM): click an object, follow it through a video.
+#   RF-DETR-Seg (Roboflow, roboflow/rf-detr): finds people and objects with masks.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "upload to the models release (false = test run)"
+        default: "true"
+
+permissions:
+  contents: write
+
+env:
+  EDGETAM_COMMIT: 7711e012a30a2402c4eaab637bdb00a521302c91
+  EDGETAM_CKPT_SHA256: ed2d4850b8792c239689b043c47046ec239b6e808a3d9b6ae676c803fd8780df
+
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          set -euo pipefail
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.15.0 torchvision
+          pip install -q rfdetr==1.13.2 onnx==1.23.2 onnxscript==0.7.2 onnxruntime timm==1.0.32 hydra-core==1.3.8 iopath pillow
+      - name: EdgeTAM
+        run: |
+          set -euo pipefail
+          git clone -q https://github.com/facebookresearch/EdgeTAM.git edgetam
+          git -C edgetam checkout -q "$EDGETAM_COMMIT"
+          echo "$EDGETAM_CKPT_SHA256  edgetam/checkpoints/edgetam.pt" | sha256sum -c -
+          mkdir -p out dist
+          python scripts/models/export_edgetam.py "$PWD/edgetam" "$PWD/edgetam/checkpoints/edgetam.pt" out/edgetam
+          for p in enc dec mem fuse; do cp "out/edgetam/$p.onnx" "dist/edgetam-$p.onnx"; done
+          cp edgetam/LICENSE dist/EdgeTAM-LICENSE.txt
+      - name: RF-DETR-Seg
+        run: |
+          set -euo pipefail
+          mkdir -p rf && cd rf
+          python ../scripts/models/export_rfdetr.py n ../out/rfdetr
+          python ../scripts/models/export_rfdetr.py s ../out/rfdetr
+          cd ..
+          cp out/rfdetr/rfdetr-seg-nano.onnx out/rfdetr/rfdetr-seg-small.onnx dist/
+          curl -fsSL -o dist/RF-DETR-LICENSE.txt https://raw.githubusercontent.com/roboflow/rf-detr/v1.13.2/LICENSE || curl -fsSL -o dist/RF-DETR-LICENSE.txt https://raw.githubusercontent.com/roboflow/rf-detr/main/LICENSE
+      - name: Check
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import glob, numpy as np, onnxruntime as ort
+          for f in sorted(glob.glob("dist/*.onnx")):
+              s = ort.InferenceSession(f)
+              feed = {i.name: np.full([d if isinstance(d, int) else 1 for d in i.shape], 0.5, np.float32) for i in s.get_inputs()}
+              out = s.run(None, feed)
+              assert all(np.isfinite(o).all() for o in out), f
+              print(f, [o.shape for o in out])
+          PY
+          cd dist && sha256sum * > SHA256SUMS && cat SHA256SUMS && ls -la
+      - name: Publish
+        if: inputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view models >/dev/null 2>&1; then
+            gh release create models --prerelease --latest=false --title "Models" \
+              --notes "Open-licence models that Kadr downloads on first use, converted to ONNX by the Build models workflow from the original weights. EdgeTAM (Apache-2.0, Meta): follows a clicked object through a video. RF-DETR-Seg (Apache-2.0, Roboflow): finds people and objects with masks. Licence texts are attached."
+          fi
+          gh release upload models dist/* --clobber
