@@ -1,17 +1,17 @@
 {
-  "version": "0.9.15",
-  "notes": "- Built-in library: a new Library tab with 8 templates (lower third, subscribe, intro, countdown, quote, highlight, chapter, end screen) that fit 16:9, 9:16 and 1:1, plus 30 stickers, 14 sound effects and 4 seamless music loops. All of it is made by Kadr itself, nothing to download.\n- Puppet tool: put up to 8 pins on a picture or text and drag one on the player to bend the layer.\n- Several timelines in one project: tabs above the tracks; add, rename, remove, or put one timeline inside another.\n- J/K/L shuttle, safe zones for TikTok, Reels and Shorts, relink missing files, pre-render of heavy parts and background render when idle.\n- Faster: colour, blur, glow, vignette and shape masks run on the graphics card; builds are tuned for Apple M1 and newer and for modern Windows PCs.\n- Masks: colour fill, copy and paste masks, easier moving. Text behind a person also hides behind objects in front of them. Objects can follow a tracked hand.\n- AI over MCP: library_list, library_add, sequence_* tools, mask_fill_set, masks_copy.",
+  "version": "0.9.16",
+  "notes": "Player fix: smooth playback again, also on clips with a person mask.\n\n- Background pre-render no longer starts the search for people and runs on its own share of the cores, so the player keeps its CPU.\n- Ready-frame lookup is computed once per project change instead of on every frame.\n- The player uses a saved frame only when loading it is faster than drawing it live.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.15/Kadr-0.9.15-macos-arm64.dmg",
-      "size": 70233180,
-      "sha256": "18906bf0a00a3e35e0abc7d50e5b59adbef37ccdf279a58644b3c43ec48f0cb3"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.16/Kadr-0.9.16-macos-arm64.dmg",
+      "size": 70265974,
+      "sha256": "d5d43d6d7b3f6aa628f68de119c91ee43bd69ec8638dcd366f125160b0d750eb"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.15/Kadr-0.9.15-windows-x64.zip",
-      "size": 79450883,
-      "sha256": "dbb3ec1e56e44faa89c03cd2ae78fba9750a315f6ca2d48a3a5d44b974331894"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.16/Kadr-0.9.16-windows-x64.zip",
+      "size": 79481341,
+      "sha256": "900a224bfa44d4a1b0a7a381427c3d312278f40d3f836b28a013e04f4cdc5a18"
     }
   },
-  "notes_ru": "- Встроенная библиотека: новая вкладка «Библиотека» с 8 шаблонами (плашка с именем, «Подпишись», интро, обратный отсчёт, цитата, выделение, глава, конечная заставка) под 16:9, 9:16 и 1:1, а также 30 стикеров, 14 звуков и 4 музыкальные петли. Всё создаётся самим Kadr, скачивать ничего не нужно.\n- Марионетка: до 8 булавок на картинке или тексте, тяните булавку в плеере, и слой изгибается.\n- Несколько таймлайнов в одном проекте: вкладки над дорожками; добавить, переименовать, удалить или вставить один таймлайн в другой.\n- J/K/L, безопасные зоны для TikTok, Reels и Shorts, перепривязка пропавших файлов, пред-рендер тяжёлых мест и фоновый рендер в простое.\n- Быстрее: цвет, размытие, свечение, виньетка и маски-фигуры считаются на видеокарте; сборки заточены под Apple M1 и новее и под современные Windows.\n- Маски: заливка цветом, копирование и вставка масок, удобное перемещение. Текст за человеком прячется и за предметами перед ним. Объект может следовать за рукой.\n- ИИ через MCP: library_list, library_add, инструменты sequence_*, mask_fill_set, masks_copy."
+  "notes_ru": "Исправлен плеер: воспроизведение снова плавное, в том числе на клипах с маской «Человек».\n\n- Фоновый пред-рендер больше не запускает поиск людей и работает на своей части ядер, плеер не ждёт его.\n- Поиск готовых кадров считается один раз на изменение проекта, а не на каждом кадре.\n- Плеер берёт готовый кадр, только когда это быстрее, чем нарисовать его заново."
 }
