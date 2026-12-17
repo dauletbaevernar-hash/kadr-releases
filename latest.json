@@ -1,17 +1,17 @@
 {
-  "version": "0.9.18",
-  "notes": "- Follow an object with a click: pick it on the player and Kadr tracks it through the shot, with progress and a stop button.\n- Person mask: crisper edges.\n- Person mask: new option \"Everyone in the frame\" also takes small people far away (downloads one more 123 MB model the first time it is turned on).\n- Player: masks on several clips no longer make it stall.\n- MCP: motion_track follows an object by default; person_mask, mask_add and mask_set take an everyone flag.",
+  "version": "0.9.19",
+  "notes": "- Pick a point: press \"Pick a point\" and click the video, and any layer (text, sticker, shape, another video) or mask follows that spot through the whole clip, before and after the playhead.\n- Tracked points are kept on the video, so other layers can be attached to the same point.\n- Faster timeline and player after tracking: keyframes are drawn only where you can see them, so the lag after tracking is gone.\n- Player: picture keeps going smoothly through quiet parts of the sound and no longer shows an older frame after an edit; sound no longer restarts on unrelated edits.\n- 3D text: the selection box sits where the text is drawn, and it is no longer cut off when the canvas is zoomed out.\n- MCP: tracked point tools (set, remove, follow).",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.18/Kadr-0.9.18-macos-arm64.dmg",
-      "size": 72866560,
-      "sha256": "37f532318750c22350057c7fc8fcf891840768ecba6cb21a7f8420031cff1f2f"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.19/Kadr-0.9.19-macos-arm64.dmg",
+      "size": 73004407,
+      "sha256": "e158d682e0fd792d8b1091697735379008fd012f312946e1e46bb2819a9fc808"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.18/Kadr-0.9.18-windows-x64.zip",
-      "size": 81047243,
-      "sha256": "7a4b979c957f85d8e1486ecbe3a3754454a173476aa738281a4a8861f8d9a019"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.19/Kadr-0.9.19-windows-x64.zip",
+      "size": 81141748,
+      "sha256": "978b4412cae40af31c15c89a87e0c5291d3d370bda15cd0faa8db446abd17936"
     }
   },
-  "notes_ru": "- Слежение за объектом по клику: выберите его в плеере, и Kadr ведёт его по всему кадру, с полосой хода и кнопкой остановки.\n- Маска по человеку: более чёткие края.\n- Маска по человеку: новый переключатель «Все люди в кадре» берёт и маленьких людей вдали (при первом включении скачивается ещё одна модель на 123 МБ).\n- Плеер больше не подвисает, когда маски стоят на нескольких клипах.\n- MCP: motion_track по умолчанию следит за объектом; person_mask, mask_add и mask_set понимают флаг everyone."
+  "notes_ru": "- «Указать точку»: нажмите кнопку и кликните по видео, и любой слой (текст, стикер, фигура, другое видео) или маска поедет за этим местом по всему клипу, до курсора и после.\n- Точки трекинга сохраняются в видео, к той же точке можно привязать и другие слои.\n- Дорожка и плеер быстрее после трекинга: ключи рисуются только там, где их видно, и подлагивания после трекинга больше нет.\n- Плеер: картинка идёт плавно и в тихих местах звука, после правки не показывает старый кадр; звук не перезапускается от правок, которые его не касаются.\n- 3D-текст: рамка выделения стоит там, где текст, и не обрезается при отдалении холста.\n- MCP: инструменты точек трекинга (поставить, убрать, привязать)."
 }
