@@ -18,6 +18,67 @@ After that, updates install from inside the app.
 
 You can also skip installing: download `Kadr-…-windows-x64.zip`, unzip it and open `kadr.exe`. Either way, updates install from inside the app.
 
+## How it works
+
+```mermaid
+flowchart TB
+    user(["Person"])
+    ai(["AI app: Claude, Cursor, VS Code..."])
+
+    subgraph app["kadr window (kadr-app, egui + wgpu)"]
+        ui["Library, player, inspector, timeline"]
+        play["Player: GPU preview, frame cache, pre-render"]
+        side["Updater, crash reports, MCP setup"]
+    end
+
+    subgraph mcp["kadr-mcp (MCP server over stdio)"]
+        tools["Tools: edit, render_frame, analysis, export"]
+        guides["Editing guides as resources"]
+    end
+
+    subgraph core["kadr-core (no UI, no media)"]
+        session["EditSession: batch of Commands, one undo step"]
+        model["Project model: tracks, clips, keyframes, effects, masks"]
+        extra["Expressions, templates, timelines, EDL and XML export"]
+    end
+
+    render["kadr-render: compositor (layers, effects, masks, text, transitions, CPU + GPU)"]
+    media["kadr-media: FFmpeg decode and encode, audio mix, analysis, tracking, speech, person masks"]
+    file[("my.kadr.json")]
+    ffmpeg[["FFmpeg and ffprobe (bundled, LGPL)"]]
+
+    user --> ui
+    ai <-->|"JSON-RPC"| tools
+    ui -->|"Command"| session
+    tools -->|"Command"| session
+    session --> model
+    model <-->|"save and load"| file
+    file -.->|"window and server follow the same file"| app
+    file -.-> mcp
+    model --> render
+    play --> render
+    tools -->|"render_frame"| render
+    render --> media
+    media --> ffmpeg
+    play -->|"sound"| media
+```
+
+Every change, from a mouse drag or from the AI, is a `Command` that goes through `EditSession`. So the window and the AI can do the same things and share undo. The same compositor draws the player and the export, so the file matches what you saw.
+
+How a frame reaches the screen and the export file:
+
+```mermaid
+flowchart LR
+    src["Video, pictures, text, stickers"] --> dec["Decode (FFmpeg, hardware when there is one)"]
+    dec --> fx["Effects, masks, keys (GPU first, CPU when needed)"]
+    fx --> comp["Layers stacked: blend modes, mattes, 3D camera, transitions"]
+    comp --> view["Player in the window"]
+    comp --> enc["Encoder: VideoToolbox, NVENC, AMF, Quick Sync, Media Foundation or software"]
+    aud["Audio: volume, EQ, crossfades, ducking"] --> enc
+    enc --> out[("MP4, MOV, WebM, GIF...")]
+```
+
+
 ## Usage statistics
 
 Builds made with a PostHog key send anonymous counts: a random install number, the Kadr version, the system and the interface language. No names, files or projects. It can be switched off in Kadr's Settings.
