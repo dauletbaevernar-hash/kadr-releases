@@ -1,0 +1,38 @@
+name: Fetch model weights
+
+# Downloads open-licence (Apache-2.0) model checkpoints for conversion to
+# ONNX. Kept as a short-lived run artifact only; nothing is published.
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "space-separated name=url=md5 entries"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download
+        env:
+          FILES: ${{ inputs.files }}
+        run: |
+          set -euo pipefail
+          mkdir -p w
+          for e in $FILES; do
+            name="${e%%=*}"; rest="${e#*=}"; url="${rest%=*}"; md5="${rest##*=}"
+            case "$url" in https://repo.roboflow.com/*) ;; *) echo "refused $url"; exit 1;; esac
+            case "$name" in */*|..*) echo "bad name"; exit 1;; esac
+            curl -fsSL --retry 3 -o "w/$name" "$url"
+            echo "$md5  w/$name" | md5sum -c -
+          done
+          ls -la w
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weights
+          path: w
+          retention-days: 1
