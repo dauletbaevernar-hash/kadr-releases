@@ -50,7 +50,7 @@ jobs:
           python ../scripts/models/export_rfdetr.py s ../out/rfdetr
           cd ..
           cp out/rfdetr/rfdetr-seg-nano.onnx out/rfdetr/rfdetr-seg-small.onnx dist/
-          curl -fsSL -o dist/RF-DETR-LICENSE.txt https://raw.githubusercontent.com/roboflow/rf-detr/v1.13.2/LICENSE || curl -fsSL -o dist/RF-DETR-LICENSE.txt https://raw.githubusercontent.com/roboflow/rf-detr/main/LICENSE
+          cp "$(python -c 'import importlib.metadata as m; print([str(f.locate()) for f in m.files("rfdetr") if f.name == "LICENSE"][0])')" dist/RF-DETR-LICENSE.txt
       - name: Check
         run: |
           set -euo pipefail
