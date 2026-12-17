@@ -1,17 +1,17 @@
 {
-  "version": "0.9.14",
-  "notes": "- 3D tracking: a picture placed on a building side now hides behind the building when the camera goes around it (\"Front side only\" and the new invisible \"Wall\" layer). Surfaces are placed much more accurately.\n- Person mask: finds whole bodies, including the back and arms, and people far from the camera. Someone briefly hidden behind a pole keeps the mask; poles and other objects are no longer taken for a person. The first use downloads about 10 MB more (35 MB in total); earlier analyses are redone once.\n- Changing the project size or frame shape (for example 16:9 to 9:16) no longer moves masks and tracked 3D layers off the video.\n- In a vertical frame, text behind a person and objects placed on surfaces get a normal size.",
+  "version": "0.9.15",
+  "notes": "- Built-in library: a new Library tab with 8 templates (lower third, subscribe, intro, countdown, quote, highlight, chapter, end screen) that fit 16:9, 9:16 and 1:1, plus 30 stickers, 14 sound effects and 4 seamless music loops. All of it is made by Kadr itself, nothing to download.\n- Puppet tool: put up to 8 pins on a picture or text and drag one on the player to bend the layer.\n- Several timelines in one project: tabs above the tracks; add, rename, remove, or put one timeline inside another.\n- J/K/L shuttle, safe zones for TikTok, Reels and Shorts, relink missing files, pre-render of heavy parts and background render when idle.\n- Faster: colour, blur, glow, vignette and shape masks run on the graphics card; builds are tuned for Apple M1 and newer and for modern Windows PCs.\n- Masks: colour fill, copy and paste masks, easier moving. Text behind a person also hides behind objects in front of them. Objects can follow a tracked hand.\n- AI over MCP: library_list, library_add, sequence_* tools, mask_fill_set, masks_copy.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.14/Kadr-0.9.14-macos-arm64.dmg",
-      "size": 69237835,
-      "sha256": "e25bf702ee0fe8e087b70c6d3c5e79afcb4dec3f9306608cf0c1799c4fcf43dd"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.15/Kadr-0.9.15-macos-arm64.dmg",
+      "size": 70233180,
+      "sha256": "18906bf0a00a3e35e0abc7d50e5b59adbef37ccdf279a58644b3c43ec48f0cb3"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.14/Kadr-0.9.14-windows-x64.zip",
-      "size": 78325393,
-      "sha256": "ef49b3b010fd4ec69d096b4137938a17f211b7d24ef6faa238149d0e63e29165"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.15/Kadr-0.9.15-windows-x64.zip",
+      "size": 79450883,
+      "sha256": "dbb3ec1e56e44faa89c03cd2ae78fba9750a315f6ca2d48a3a5d44b974331894"
     }
   },
-  "notes_ru": "- 3D-трекинг: картинка на стене здания теперь прячется за него, когда камера облетает здание («Видно только спереди» и новый невидимый слой «Стена»). Поверхности находятся намного точнее.\n- Маска по человеку: находит всё тело, включая спину и руки, и людей далеко от камеры. Если человек на секунду зашёл за столб, маска на нём остаётся, а столбы и другие предметы больше не принимаются за человека. При первом использовании докачивается ещё около 10 МБ (всего 35 МБ), старые разборы один раз пересчитываются.\n- При смене размера проекта или формата кадра (например, 16:9 на 9:16) маски и 3D-слои из трекинга больше не уезжают с видео.\n- В вертикальном кадре текст за человеком и объекты на поверхностях получают нормальный размер."
+  "notes_ru": "- Встроенная библиотека: новая вкладка «Библиотека» с 8 шаблонами (плашка с именем, «Подпишись», интро, обратный отсчёт, цитата, выделение, глава, конечная заставка) под 16:9, 9:16 и 1:1, а также 30 стикеров, 14 звуков и 4 музыкальные петли. Всё создаётся самим Kadr, скачивать ничего не нужно.\n- Марионетка: до 8 булавок на картинке или тексте, тяните булавку в плеере, и слой изгибается.\n- Несколько таймлайнов в одном проекте: вкладки над дорожками; добавить, переименовать, удалить или вставить один таймлайн в другой.\n- J/K/L, безопасные зоны для TikTok, Reels и Shorts, перепривязка пропавших файлов, пред-рендер тяжёлых мест и фоновый рендер в простое.\n- Быстрее: цвет, размытие, свечение, виньетка и маски-фигуры считаются на видеокарте; сборки заточены под Apple M1 и новее и под современные Windows.\n- Маски: заливка цветом, копирование и вставка масок, удобное перемещение. Текст за человеком прячется и за предметами перед ним. Объект может следовать за рукой.\n- ИИ через MCP: library_list, library_add, инструменты sequence_*, mask_fill_set, masks_copy."
 }
