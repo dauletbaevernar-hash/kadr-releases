@@ -1,17 +1,17 @@
 {
-  "version": "0.9.22",
-  "notes": "Kadr 0.9.22\n\n- Text on a building stays in place as the camera circles it: 3D tracking finds new points where the picture has none. Older projects: press Retrack in 3D tracking.\n- Smooth backwards playback with J (about 45 ms a frame instead of 766).\n- Playback no longer stutters with text behind a person: the person mask is prepared at the player's size with faster filters (2-7 ms a frame instead of 60-100), same edge quality.\n- Playback keeps going when the player changes its picture size.",
+  "version": "0.9.23",
+  "notes": "Kadr 0.9.23\n\n- Blend modes for every layer, layer styles (shadow, glow, stroke, bevel) and shape layers.\n- 3D lights with shadows and depth of field for the 3D camera.\n- New effects, Lottie animations and expressions with a wider set of functions.\n- Sound: loudness meter in LUFS, normalise to a target, audio tools and a mixer with buses, sends, pan and automation.\n- Trim monitor: roll, ripple and slip trims with dynamic J/K/L.\n- Import EDL, FCP 7 XML, FCPXML and OTIO timelines; export FCPXML and OTIO.\n- Markers with length and notes, CSV and YouTube chapter export; WebVTT and SCC captions.\n- Export DNxHR HQ in .mov and .mxf, ProRes in .mxf, PNG and OpenEXR frame sequences with a transparent background option.\n- New app icon with the standard rounding for Mac and Windows.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.22/Kadr-0.9.22-macos-arm64.dmg",
-      "size": 73133534,
-      "sha256": "130cd2d51d132e66a9150b67c617850ca8afa867cc93085c320a5e419835026a"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.23/Kadr-0.9.23-macos-arm64.dmg",
+      "size": 75977420,
+      "sha256": "74aa7134d5eb05b8cd1357cc484cea7d3450844539065ce1c507758a0c381128"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.22/Kadr-0.9.22-windows-x64.zip",
-      "size": 81252919,
-      "sha256": "0d99ee31adc7ddb5fb045b78a4f95c7412ed95a43f185adf25abba2001420056"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.23/Kadr-0.9.23-windows-x64.zip",
+      "size": 83365451,
+      "sha256": "4036ab3b3bcf48eb1baacdaa033032431f47bf7de7e8261a8306d8a270e2b1af"
     }
   },
-  "notes_ru": "Kadr 0.9.22\n\n- Текст на здании держится на месте, когда камера облетает его: 3D-трекинг находит новые точки там, где их не было. В старых проектах нажмите «Пересчитать» в 3D-трекинге.\n- Плавное воспроизведение назад по J (около 45 мс на кадр вместо 766).\n- Воспроизведение не подвисает с текстом за человеком: маска человека готовится в размере плеера и быстрее (2–7 мс на кадр вместо 60–100), края того же качества.\n- Воспроизведение не останавливается, когда плеер меняет размер картинки."
+  "notes_ru": "Kadr 0.9.23\n\n- Режимы наложения для любого слоя, стили слоя (тень, свечение, обводка, фаска) и слои-фигуры.\n- 3D-свет с тенями и глубина резкости для 3D-камеры.\n- Новые эффекты, анимации Lottie и выражения с большим набором функций.\n- Звук: измерение громкости в LUFS, выравнивание до цели, звуковые инструменты и микшер с шинами, посылами, панорамой и автоматизацией.\n- Монитор подрезки: стык, подрезка со сдвигом и сдвиг содержимого с динамической J/K/L.\n- Импорт таймлайнов EDL, FCP 7 XML, FCPXML и OTIO; экспорт FCPXML и OTIO.\n- Маркеры с длительностью и заметками, экспорт в CSV и главы YouTube; субтитры WebVTT и SCC.\n- Экспорт DNxHR HQ в .mov и .mxf, ProRes в .mxf, кадры PNG и OpenEXR с прозрачным фоном.\n- Новая иконка со стандартным скруглением для Mac и Windows."
 }
