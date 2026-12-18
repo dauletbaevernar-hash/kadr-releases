@@ -1,17 +1,17 @@
 {
-  "version": "0.9.21",
-  "notes": "Timeline scrolling as in CapCut: mouse wheel moves through tracks, Alt/Option + wheel moves along time, Ctrl/Cmd + wheel zooms at the cursor, middle-button drag moves the view, two-finger trackpad scroll with axis lock and pinch zoom. Person search is about 3 times faster, and the frame under the playhead is analysed first, so its mask shows within seconds.",
+  "version": "0.9.22",
+  "notes": "Kadr 0.9.22\n\n- Text on a building stays in place as the camera circles it: 3D tracking finds new points where the picture has none. Older projects: press Retrack in 3D tracking.\n- Smooth backwards playback with J (about 45 ms a frame instead of 766).\n- Playback no longer stutters with text behind a person: the person mask is prepared at the player's size with faster filters (2-7 ms a frame instead of 60-100), same edge quality.\n- Playback keeps going when the player changes its picture size.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.21/Kadr-0.9.21-macos-arm64.dmg",
-      "size": 73094776,
-      "sha256": "c40bd9ea61b7b43bdde28446e78d1e9e6f5faf595830af12a3b3e8acbb545f60"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.22/Kadr-0.9.22-macos-arm64.dmg",
+      "size": 73133534,
+      "sha256": "130cd2d51d132e66a9150b67c617850ca8afa867cc93085c320a5e419835026a"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.21/Kadr-0.9.21-windows-x64.zip",
-      "size": 81236822,
-      "sha256": "5b4f4b4611b46b69830c519be3e7bb88a81aedafbf9f0f6b6592db314214a99b"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.22/Kadr-0.9.22-windows-x64.zip",
+      "size": 81252919,
+      "sha256": "0d99ee31adc7ddb5fb045b78a4f95c7412ed95a43f185adf25abba2001420056"
     }
   },
-  "notes_ru": "Прокрутка дорожки как в CapCut: колесо мыши по дорожкам, Alt/Option + колесо по времени, Ctrl/Cmd + колесо масштаб под курсором, средняя кнопка тянет вид, трекпад двумя пальцами с фиксацией направления и щипком. Поиск людей примерно в 3 раза быстрее, кадр под курсором анализируется первым, поэтому маска на нём появляется за секунды."
+  "notes_ru": "Kadr 0.9.22\n\n- Текст на здании держится на месте, когда камера облетает его: 3D-трекинг находит новые точки там, где их не было. В старых проектах нажмите «Пересчитать» в 3D-трекинге.\n- Плавное воспроизведение назад по J (около 45 мс на кадр вместо 766).\n- Воспроизведение не подвисает с текстом за человеком: маска человека готовится в размере плеера и быстрее (2–7 мс на кадр вместо 60–100), края того же качества.\n- Воспроизведение не останавливается, когда плеер меняет размер картинки."
 }
