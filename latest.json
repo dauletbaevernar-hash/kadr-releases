@@ -1,17 +1,17 @@
 {
-  "version": "0.9.20",
-  "notes": "- 3D camera tracking: estimates lens distortion, so text placed on a building stays on the facade through a whole fly-around; walls facing the camera are preferred at corners.\n- J now plays the video backwards (J/K/L shuttle shows frames, not only moves the playhead).\n- Text: letter spacing and line spacing sliders under Outline, with live preview; MCP text_spacing tool.\n- Sound library rebuilt: 24 sounds, 20 new layered stereo ones: four whooshes (regular, fast, deep, zoom), swipe, reverse swell, riser, downlifter, sub drop, impact, hit, glitch, tape stop, scratch, sparkle and reworked UI sounds. Old sound files are replaced automatically.",
+  "version": "0.9.21",
+  "notes": "Timeline scrolling as in CapCut: mouse wheel moves through tracks, Alt/Option + wheel moves along time, Ctrl/Cmd + wheel zooms at the cursor, middle-button drag moves the view, two-finger trackpad scroll with axis lock and pinch zoom. Person search is about 3 times faster, and the frame under the playhead is analysed first, so its mask shows within seconds.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.20/Kadr-0.9.20-macos-arm64.dmg",
-      "size": 73065818,
-      "sha256": "da6fc9aa83772b7c5d1caea1a7c1c3b054faadcaca38d2b710987c8a9ac2e734"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.21/Kadr-0.9.21-macos-arm64.dmg",
+      "size": 73094776,
+      "sha256": "c40bd9ea61b7b43bdde28446e78d1e9e6f5faf595830af12a3b3e8acbb545f60"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.20/Kadr-0.9.20-windows-x64.zip",
-      "size": 81177065,
-      "sha256": "3b136b663ec626e4ccdee2438f2d6ba611fe75ecd5323f6601f98e1c6ee1c196"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.21/Kadr-0.9.21-windows-x64.zip",
+      "size": 81236822,
+      "sha256": "5b4f4b4611b46b69830c519be3e7bb88a81aedafbf9f0f6b6592db314214a99b"
     }
   },
-  "notes_ru": "- 3D-трекинг камеры учитывает искажения объектива: текст на здании держится на фасаде весь облёт; у угла здания выбирается стена, повёрнутая к камере.\n- J проигрывает видео назад: при J/K/L видно кадры, а не только движение курсора.\n- Текст: ползунки «Между буквами» и «Между строками» под «Обводкой», изменения видно сразу; инструмент MCP text_spacing.\n- Новая библиотека звуков: 24 звука, из них 20 новых, в стерео и из нескольких слоёв: четыре свиста (обычный, быстрый, глубокий, с приближением), смахивание, обратный свист, нарастание, спад, саб-дроп, удар, резкий удар, глитч, остановка плёнки, скретч, блеск и переделанные звуки интерфейса. Старые файлы звуков заменятся сами."
+  "notes_ru": "Прокрутка дорожки как в CapCut: колесо мыши по дорожкам, Alt/Option + колесо по времени, Ctrl/Cmd + колесо масштаб под курсором, средняя кнопка тянет вид, трекпад двумя пальцами с фиксацией направления и щипком. Поиск людей примерно в 3 раза быстрее, кадр под курсором анализируется первым, поэтому маска на нём появляется за секунды."
 }
