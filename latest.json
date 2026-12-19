@@ -1,17 +1,17 @@
 {
-  "version": "0.9.26",
-  "notes": "New clips are levelled: a clip added from the media panel (or by the AI over MCP) gets a volume that plays near -14 LUFS. Loud videos get quieter, quiet ones up to 6 dB louder. Settings > General can turn it off.\nProjects save as .kadr (older .kadr.json files still open), and a double-click on a .kadr file opens it in Kadr on Windows and macOS.\nConnect AI: the apps' own icons, Claude Desktop from the Microsoft Store is now found and connected, Claude Code shows as connected when it is.\nLong file names in Media are shortened in the middle, with the full name in the tip. A file imported twice is listed once.\nAnimation tiles redrawn as outlines in a frame, moving on hover.",
+  "version": "0.9.27",
+  "notes": "Kadr 0.9.27\n\n- AI steps: every edit Claude makes over MCP glows on the timeline, and the AI steps list lets you undo any one of them.\n- Editing recipes: 14 ready-made instructions (reel from a long video, podcast with captions, interview clips, video essay and more), available as prompts in Claude and in the MCP window with a Copy prompt button.\n- Frame notes: pin a note to a frame or an area of it in the player; Claude reads open notes over MCP, fixes them and marks them done.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.26/Kadr-0.9.26-macos-arm64.dmg",
-      "size": 65904829,
-      "sha256": "bf3d80781985f5fc66eb7eba869bdde4ee3ddb34d0630cf085972ad1c330e7df"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.27/Kadr-0.9.27-macos-arm64.dmg",
+      "size": 66043300,
+      "sha256": "625d468d6cc151c27db9f75723dfc549552727a3465ab10c56d8f0e828c46301"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.26/Kadr-0.9.26-windows-x64.zip",
-      "size": 71014566,
-      "sha256": "2d94613d48710c145cd868037841eff5f39028be6f8ccf2be74e8f61446595c9"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.27/Kadr-0.9.27-windows-x64.zip",
+      "size": 71125097,
+      "sha256": "2f054ff8502ebc9faa28a74ea331f50b17a18c7eb98476f8f0df8652005c6709"
     }
   },
-  "notes_ru": "Выравнивание громкости: клип из медиа (или добавленный ИИ через MCP) сразу получает громкость около -14 LUFS. Громкие ролики становятся тише, тихие громче до 6 дБ. Выключается в настройках.\nПроекты сохраняются как .kadr (старые .kadr.json открываются), двойной щелчок по .kadr открывает его в Kadr на Windows и macOS.\nПодключение ИИ: настоящие иконки программ, Claude Desktop из Microsoft Store теперь находится и подключается, Claude Code показывается подключённым.\nДлинные имена файлов в медиа сокращаются посередине, полное имя в подсказке. Файл, импортированный дважды, показывается один раз.\nИконки анимаций нарисованы контуром в рамке и двигаются при наведении."
+  "notes_ru": "Kadr 0.9.27\n\n- Шаги ИИ: каждая правка Claude через MCP подсвечивается на таймлайне, а в списке «Шаги ИИ» любую из них можно отменить отдельно.\n- Рецепты монтажа: 14 готовых инструкций (рилс из длинного видео, подкаст с субтитрами, нарезка из интервью, видеоэссе и другие) в Claude и в окне MCP с кнопкой «Скопировать запрос».\n- Комментарии к кадру: поставьте заметку на кадр или его часть в плеере; Claude читает открытые заметки через MCP, исправляет и отмечает выполненными."
 }
