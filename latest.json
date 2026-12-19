@@ -1,17 +1,17 @@
 {
-  "version": "0.9.23",
-  "notes": "Kadr 0.9.23\n\n- Blend modes for every layer, layer styles (shadow, glow, stroke, bevel) and shape layers.\n- 3D lights with shadows and depth of field for the 3D camera.\n- New effects, Lottie animations and expressions with a wider set of functions.\n- Sound: loudness meter in LUFS, normalise to a target, audio tools and a mixer with buses, sends, pan and automation.\n- Trim monitor: roll, ripple and slip trims with dynamic J/K/L.\n- Import EDL, FCP 7 XML, FCPXML and OTIO timelines; export FCPXML and OTIO.\n- Markers with length and notes, CSV and YouTube chapter export; WebVTT and SCC captions.\n- Export DNxHR HQ in .mov and .mxf, ProRes in .mxf, PNG and OpenEXR frame sequences with a transparent background option.\n- New app icon with the standard rounding for Mac and Windows.",
+  "version": "0.9.24",
+  "notes": "Kadr 0.9.24\n\n- Video is decoded inside Kadr with the bundled FFmpeg libraries: the first frame after a jump on the timeline shows in about 37 ms instead of 158, Full HD plays about 40% faster, frames are the same as before.\n- AAF export for Avid Media Composer, Pro Tools, Premiere Pro and DaVinci Resolve (File menu and MCP): cuts linked to the media files; transitions become cuts, speed changes are not carried over.\n- Cyrillic captions in SCC are spelled in Latin letters instead of question marks (SCC has no Cyrillic).\n- Kadr opens with the window and panel sizes it was closed with.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.23/Kadr-0.9.23-macos-arm64.dmg",
-      "size": 75977420,
-      "sha256": "74aa7134d5eb05b8cd1357cc484cea7d3450844539065ce1c507758a0c381128"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.24/Kadr-0.9.24-macos-arm64.dmg",
+      "size": 65792101,
+      "sha256": "2e80860a9904e12ef7e350547dc2ef1894cf1011ec51d8909af9c22c0e2f61f4"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.23/Kadr-0.9.23-windows-x64.zip",
-      "size": 83365451,
-      "sha256": "4036ab3b3bcf48eb1baacdaa033032431f47bf7de7e8261a8306d8a270e2b1af"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.24/Kadr-0.9.24-windows-x64.zip",
+      "size": 70960769,
+      "sha256": "ff592c51dfb574eb89317326b00c23fae1eeb9d13a63e4e1df005f7e574d9e6e"
     }
   },
-  "notes_ru": "Kadr 0.9.23\n\n- Режимы наложения для любого слоя, стили слоя (тень, свечение, обводка, фаска) и слои-фигуры.\n- 3D-свет с тенями и глубина резкости для 3D-камеры.\n- Новые эффекты, анимации Lottie и выражения с большим набором функций.\n- Звук: измерение громкости в LUFS, выравнивание до цели, звуковые инструменты и микшер с шинами, посылами, панорамой и автоматизацией.\n- Монитор подрезки: стык, подрезка со сдвигом и сдвиг содержимого с динамической J/K/L.\n- Импорт таймлайнов EDL, FCP 7 XML, FCPXML и OTIO; экспорт FCPXML и OTIO.\n- Маркеры с длительностью и заметками, экспорт в CSV и главы YouTube; субтитры WebVTT и SCC.\n- Экспорт DNxHR HQ в .mov и .mxf, ProRes в .mxf, кадры PNG и OpenEXR с прозрачным фоном.\n- Новая иконка со стандартным скруглением для Mac и Windows."
+  "notes_ru": "Kadr 0.9.24\n\n- Видео декодируется внутри Kadr библиотеками FFmpeg, которые идут с ним: первый кадр после прыжка по таймлайну появляется примерно за 37 мс вместо 158, Full HD играет примерно на 40% быстрее, кадры те же.\n- Экспорт AAF для Avid Media Composer, Pro Tools, Premiere Pro и DaVinci Resolve (меню «Файл» и MCP): склейки со ссылками на файлы; переходы становятся склейками, изменения скорости не переносятся.\n- Кириллица в субтитрах SCC пишется латиницей, а не вопросами (в SCC нет кириллицы).\n- Kadr открывается с теми размерами окна и панелей, с которыми его закрыли."
 }
