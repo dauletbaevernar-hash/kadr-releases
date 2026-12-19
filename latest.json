@@ -1,17 +1,17 @@
 {
-  "version": "0.9.24",
-  "notes": "Kadr 0.9.24\n\n- Video is decoded inside Kadr with the bundled FFmpeg libraries: the first frame after a jump on the timeline shows in about 37 ms instead of 158, Full HD plays about 40% faster, frames are the same as before.\n- AAF export for Avid Media Composer, Pro Tools, Premiere Pro and DaVinci Resolve (File menu and MCP): cuts linked to the media files; transitions become cuts, speed changes are not carried over.\n- Cyrillic captions in SCC are spelled in Latin letters instead of question marks (SCC has no Cyrillic).\n- Kadr opens with the window and panel sizes it was closed with.",
+  "version": "0.9.25",
+  "notes": "New look: neutral greys, thin borders on buttons and fields, a light Export button, outlined format tiles and a new-project card in the same style.\nAsks once whether to send anonymous usage statistics and crash reports; nothing is sent until you answer. You can change it in Settings.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.24/Kadr-0.9.24-macos-arm64.dmg",
-      "size": 65792101,
-      "sha256": "2e80860a9904e12ef7e350547dc2ef1894cf1011ec51d8909af9c22c0e2f61f4"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.25/Kadr-0.9.25-macos-arm64.dmg",
+      "size": 65801853,
+      "sha256": "8ff112e03909585eb49cb1dafe364227ee1d831e86670a7f164a46d26a069efd"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.24/Kadr-0.9.24-windows-x64.zip",
-      "size": 70960769,
-      "sha256": "ff592c51dfb574eb89317326b00c23fae1eeb9d13a63e4e1df005f7e574d9e6e"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.25/Kadr-0.9.25-windows-x64.zip",
+      "size": 70958364,
+      "sha256": "3e66ade2e0d3953bee4973e6361246dbeef50cff6d838bc31ef18514d780a573"
     }
   },
-  "notes_ru": "Kadr 0.9.24\n\n- Видео декодируется внутри Kadr библиотеками FFmpeg, которые идут с ним: первый кадр после прыжка по таймлайну появляется примерно за 37 мс вместо 158, Full HD играет примерно на 40% быстрее, кадры те же.\n- Экспорт AAF для Avid Media Composer, Pro Tools, Premiere Pro и DaVinci Resolve (меню «Файл» и MCP): склейки со ссылками на файлы; переходы становятся склейками, изменения скорости не переносятся.\n- Кириллица в субтитрах SCC пишется латиницей, а не вопросами (в SCC нет кириллицы).\n- Kadr открывается с теми размерами окна и панелей, с которыми его закрыли."
+  "notes_ru": "Новый вид: серые тона, тонкие рамки у кнопок и полей, светлая кнопка «Экспорт», плитки форматов и карточка нового проекта в том же стиле.\nПри первом запуске Kadr один раз спрашивает, отправлять ли анонимную статистику и отчёты о сбоях; до ответа ничего не уходит. Изменить можно в настройках."
 }
