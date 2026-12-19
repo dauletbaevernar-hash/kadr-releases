@@ -76,6 +76,8 @@ jobs:
         working-directory: src
         run: |
           brew install libvpx opus lame dav1d libvorbis svt-av1 >/dev/null
+          # FFmpeg's headers, so Kadr can decode inside the app with the bundled libraries.
+          export KADR_FFMPEG_DIR="$HOME/ffmpeg-lgpl"
           cargo build --release --workspace --locked
       - name: Cached speech model for the test
         id: asrcache
@@ -94,6 +96,7 @@ jobs:
         timeout-minutes: 30
         run: |
           F="$HOME/ffmpeg-lgpl/bin/ffmpeg"
+          export KADR_FFMPEG_DIR="$HOME/ffmpeg-lgpl"
           KADR_FFMPEG="$F" KADR_FFPROBE="$HOME/ffmpeg-lgpl/bin/ffprobe" \
           KADR_WHISPER_MODEL="$HOME/whisper-models/ggml-base.bin" KADR_SPEECH_SAMPLE="$RUNNER_TEMP/hello.aiff" \
             cargo test --release --workspace --locked --no-fail-fast < /dev/null
@@ -112,6 +115,8 @@ jobs:
           # The bundled FFmpeg must work with Homebrew out of the way.
           BREW="$(brew --prefix)"; sudo mv "$BREW" "$BREW-hidden"
           env -i /tmp/kadr-dmg/Kadr.app/Contents/MacOS/ffmpeg -hide_banner -L | grep -q "Lesser General Public License"
+          # Kadr decodes inside the app with these libraries.
+          ls /tmp/kadr-dmg/Kadr.app/Contents/Frameworks/libavcodec.*.dylib /tmp/kadr-dmg/Kadr.app/Contents/Frameworks/libswscale.*.dylib
           sudo mv "$BREW-hidden" "$BREW"
           hdiutil detach /tmp/kadr-dmg
       - uses: actions/upload-artifact@v4
@@ -132,6 +137,8 @@ jobs:
       # EU projects: set the variable KADR_POSTHOG_HOST to https://eu.i.posthog.com
       KADR_POSTHOG_HOST: ${{ vars.KADR_POSTHOG_HOST }}
       FFDIR: C:\ffmpeg-lgpl
+      # FFmpeg's headers, so Kadr can decode inside the app with the bundled DLLs.
+      KADR_FFMPEG_DIR: C:\ffmpeg-lgpl
       # Speech recognition (whisper.cpp) for any x64 PC from the last decade
       # (AVX2), not tuned to this build machine: tuned code uses AVX-512 and
       # crashes on most home computers.
@@ -195,6 +202,8 @@ jobs:
           Expand-Archive $zip.FullName -DestinationPath $env:RUNNER_TEMP\check -Force
           $k = "$env:RUNNER_TEMP\check\Kadr"
           foreach ($f in 'kadr.exe','kadr-mcp.exe','ffmpeg.exe','ffprobe.exe') { if (-not (Test-Path "$k\$f")) { throw "$f is missing" } }
+          # Kadr decodes inside the app with these DLLs.
+          foreach ($f in 'avcodec-*.dll','avformat-*.dll','avutil-*.dll','swscale-*.dll') { if (-not (Get-ChildItem "$k\$f" -ErrorAction SilentlyContinue)) { throw "$f is missing" } }
           $env:PATH = "C:\Windows\System32;C:\Windows"
           $lic = & "$k\ffmpeg.exe" -hide_banner -L 2>&1 | Out-String
           if ($lic -notmatch 'Lesser General Public License') { throw "bundled FFmpeg is not LGPL" }
