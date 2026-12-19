@@ -1,17 +1,17 @@
 {
-  "version": "0.9.25",
-  "notes": "New look: neutral greys, thin borders on buttons and fields, a light Export button, outlined format tiles and a new-project card in the same style.\nAsks once whether to send anonymous usage statistics and crash reports; nothing is sent until you answer. You can change it in Settings.",
+  "version": "0.9.26",
+  "notes": "New clips are levelled: a clip added from the media panel (or by the AI over MCP) gets a volume that plays near -14 LUFS. Loud videos get quieter, quiet ones up to 6 dB louder. Settings > General can turn it off.\nProjects save as .kadr (older .kadr.json files still open), and a double-click on a .kadr file opens it in Kadr on Windows and macOS.\nConnect AI: the apps' own icons, Claude Desktop from the Microsoft Store is now found and connected, Claude Code shows as connected when it is.\nLong file names in Media are shortened in the middle, with the full name in the tip. A file imported twice is listed once.\nAnimation tiles redrawn as outlines in a frame, moving on hover.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.25/Kadr-0.9.25-macos-arm64.dmg",
-      "size": 65801853,
-      "sha256": "8ff112e03909585eb49cb1dafe364227ee1d831e86670a7f164a46d26a069efd"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.26/Kadr-0.9.26-macos-arm64.dmg",
+      "size": 65904829,
+      "sha256": "bf3d80781985f5fc66eb7eba869bdde4ee3ddb34d0630cf085972ad1c330e7df"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.25/Kadr-0.9.25-windows-x64.zip",
-      "size": 70958364,
-      "sha256": "3e66ade2e0d3953bee4973e6361246dbeef50cff6d838bc31ef18514d780a573"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.26/Kadr-0.9.26-windows-x64.zip",
+      "size": 71014566,
+      "sha256": "2d94613d48710c145cd868037841eff5f39028be6f8ccf2be74e8f61446595c9"
     }
   },
-  "notes_ru": "Новый вид: серые тона, тонкие рамки у кнопок и полей, светлая кнопка «Экспорт», плитки форматов и карточка нового проекта в том же стиле.\nПри первом запуске Kadr один раз спрашивает, отправлять ли анонимную статистику и отчёты о сбоях; до ответа ничего не уходит. Изменить можно в настройках."
+  "notes_ru": "Выравнивание громкости: клип из медиа (или добавленный ИИ через MCP) сразу получает громкость около -14 LUFS. Громкие ролики становятся тише, тихие громче до 6 дБ. Выключается в настройках.\nПроекты сохраняются как .kadr (старые .kadr.json открываются), двойной щелчок по .kadr открывает его в Kadr на Windows и macOS.\nПодключение ИИ: настоящие иконки программ, Claude Desktop из Microsoft Store теперь находится и подключается, Claude Code показывается подключённым.\nДлинные имена файлов в медиа сокращаются посередине, полное имя в подсказке. Файл, импортированный дважды, показывается один раз.\nИконки анимаций нарисованы контуром в рамке и двигаются при наведении."
 }
