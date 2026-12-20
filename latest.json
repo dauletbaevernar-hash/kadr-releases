@@ -1,17 +1,17 @@
 {
-  "version": "0.9.27",
-  "notes": "Kadr 0.9.27\n\n- AI steps: every edit Claude makes over MCP glows on the timeline, and the AI steps list lets you undo any one of them.\n- Editing recipes: 14 ready-made instructions (reel from a long video, podcast with captions, interview clips, video essay and more), available as prompts in Claude and in the MCP window with a Copy prompt button.\n- Frame notes: pin a note to a frame or an area of it in the player; Claude reads open notes over MCP, fixes them and marks them done.",
+  "version": "0.9.28",
+  "notes": "Kadr 0.9.28\n\n- Connect Claude Desktop in one click: the Connect button in the MCP window adds Kadr to Claude's settings, restarts Claude Desktop (Claude Code is left alone) and waits until Claude actually starts Kadr.\n- The Claude Desktop card says working only once Claude has started Kadr.\n- If Claude doesn't start Kadr within a minute, the window shows the error lines from Claude's log for Kadr, with buttons to open or copy them.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.27/Kadr-0.9.27-macos-arm64.dmg",
-      "size": 66043300,
-      "sha256": "625d468d6cc151c27db9f75723dfc549552727a3465ab10c56d8f0e828c46301"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.28/Kadr-0.9.28-macos-arm64.dmg",
+      "size": 66052801,
+      "sha256": "9a34058b18cb5926234af23ceee2f7a8b344210637163533efb8eb4b45add266"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.27/Kadr-0.9.27-windows-x64.zip",
-      "size": 71125097,
-      "sha256": "2f054ff8502ebc9faa28a74ea331f50b17a18c7eb98476f8f0df8652005c6709"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.28/Kadr-0.9.28-windows-x64.zip",
+      "size": 71155909,
+      "sha256": "668a04ee2b945309460fbd2e83c55f6df0ed947e20beab19e4a779e13083faf0"
     }
   },
-  "notes_ru": "Kadr 0.9.27\n\n- Шаги ИИ: каждая правка Claude через MCP подсвечивается на таймлайне, а в списке «Шаги ИИ» любую из них можно отменить отдельно.\n- Рецепты монтажа: 14 готовых инструкций (рилс из длинного видео, подкаст с субтитрами, нарезка из интервью, видеоэссе и другие) в Claude и в окне MCP с кнопкой «Скопировать запрос».\n- Комментарии к кадру: поставьте заметку на кадр или его часть в плеере; Claude читает открытые заметки через MCP, исправляет и отмечает выполненными."
+  "notes_ru": "Kadr 0.9.28\n\n- Подключение к Claude Desktop в одну кнопку: «Подключить» в окне MCP записывает Kadr в настройки Claude, перезапускает Claude Desktop (Claude Code не трогается) и ждёт, пока Claude запустит Kadr.\n- Карточка Claude Desktop пишет «работает», только когда Claude действительно запустил Kadr.\n- Если за минуту не вышло, окно показывает строки с ошибкой из журнала Claude и даёт открыть или скопировать их."
 }
