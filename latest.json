@@ -1,17 +1,17 @@
 {
-  "version": "0.9.28",
-  "notes": "Kadr 0.9.28\n\n- Connect Claude Desktop in one click: the Connect button in the MCP window adds Kadr to Claude's settings, restarts Claude Desktop (Claude Code is left alone) and waits until Claude actually starts Kadr.\n- The Claude Desktop card says working only once Claude has started Kadr.\n- If Claude doesn't start Kadr within a minute, the window shows the error lines from Claude's log for Kadr, with buttons to open or copy them.",
+  "version": "0.9.29",
+  "notes": "Kadr 0.9.29\n\n- Claude Desktop from the Microsoft Store: Kadr now sees when Claude starts it. Windows keeps that app's notes in its own package folder, so the MCP window kept saying Claude wasn't restarted.\n- Kadr also checks Claude's own log for Kadr to confirm the connection.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.28/Kadr-0.9.28-macos-arm64.dmg",
-      "size": 66052801,
-      "sha256": "9a34058b18cb5926234af23ceee2f7a8b344210637163533efb8eb4b45add266"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.29/Kadr-0.9.29-macos-arm64.dmg",
+      "size": 66056658,
+      "sha256": "e70450a370f187b94a090353aa135b4964271d20e7b02fee8c6dc1b8719837b8"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.28/Kadr-0.9.28-windows-x64.zip",
-      "size": 71155909,
-      "sha256": "668a04ee2b945309460fbd2e83c55f6df0ed947e20beab19e4a779e13083faf0"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.29/Kadr-0.9.29-windows-x64.zip",
+      "size": 71162730,
+      "sha256": "5a7df7eb8d94bccea480ad3d8aeb3d8a314f9f7b9bc18ee8a625bccee24e49c3"
     }
   },
-  "notes_ru": "Kadr 0.9.28\n\n- Подключение к Claude Desktop в одну кнопку: «Подключить» в окне MCP записывает Kadr в настройки Claude, перезапускает Claude Desktop (Claude Code не трогается) и ждёт, пока Claude запустит Kadr.\n- Карточка Claude Desktop пишет «работает», только когда Claude действительно запустил Kadr.\n- Если за минуту не вышло, окно показывает строки с ошибкой из журнала Claude и даёт открыть или скопировать их."
+  "notes_ru": "Kadr 0.9.29\n\n- Claude Desktop из Microsoft Store: Kadr теперь видит, что Claude его запустил. Windows хранит отметки этой программы в её собственной папке, поэтому окно MCP писало, что Claude не перезапущен.\n- Kadr также сверяет подключение по журналу Claude для Kadr."
 }
