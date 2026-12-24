@@ -44,6 +44,12 @@ jobs:
     timeout-minutes: 120
     env:
       CARGO_TERM_COLOR: always
+      # Build for macOS 11 and later (as Info.plist says). Without it the
+      # runner's own macOS becomes the minimum, and code guarded by
+      # @available (whisper.cpp's Metal residency sets, FFmpeg's VideoToolbox
+      # calls) links newer classes strongly, so Kadr stops at launch on older
+      # macOS ("Symbol not found: _OBJC_CLASS_$_MTLResidencySetDescriptor").
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
       # Optional: anonymous usage counts in PostHog. Empty = the app sends nothing.
       KADR_POSTHOG_KEY: ${{ secrets.KADR_POSTHOG_KEY }}
       # EU projects: set the variable KADR_POSTHOG_HOST to https://eu.i.posthog.com
@@ -61,12 +67,13 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src
+          key: macos-min-11
       - name: Cached LGPL FFmpeg
         id: ffcache
         uses: actions/cache@v4
         with:
           path: ~/ffmpeg-lgpl
-          key: ffmpeg-lgpl-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/packaging/macos/build-ffmpeg.sh') }}
+          key: ffmpeg-lgpl-v2-min11-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/packaging/macos/build-ffmpeg.sh') }}
       - name: Build LGPL FFmpeg
         if: steps.ffcache.outputs.cache-hit != 'true'
         timeout-minutes: 40
@@ -118,7 +125,20 @@ jobs:
           # Kadr decodes inside the app with these libraries.
           ls /tmp/kadr-dmg/Kadr.app/Contents/Frameworks/libavcodec.*.dylib /tmp/kadr-dmg/Kadr.app/Contents/Frameworks/libswscale.*.dylib
           sudo mv "$BREW-hidden" "$BREW"
+          # Everything built here must start on macOS 11, not only on the runner's macOS.
+          bad=0
+          for f in /tmp/kadr-dmg/Kadr.app/Contents/MacOS/* /tmp/kadr-dmg/Kadr.app/Contents/Frameworks/*.dylib; do
+            file -b "$f" | grep -q Mach-O || continue
+            min="$(vtool -show-build "$f" 2>/dev/null | awk '/minos/{print $2; exit}')"
+            echo "$(basename "$f"): minimum macOS ${min:-?}"
+            case "$(basename "$f")" in
+              kadr|kadr-mcp|ffmpeg|ffprobe|libav*|libsw*)
+                if [ -n "$min" ] && awk -v m="$min" 'BEGIN{split(m,a,"."); exit !(a[1]+0 > 11 || (a[1]+0 == 11 && a[2]+0 > 0))}'; then echo "::error::$(basename "$f") needs macOS $min"; bad=1; fi ;;
+            esac
+          done
+          if nm -m /tmp/kadr-dmg/Kadr.app/Contents/MacOS/kadr | grep -E 'OBJC_CLASS_\$_MTLResidencySet' | grep -vq weak; then echo "::error::kadr links a macOS 15 Metal class strongly"; bad=1; fi
           hdiutil detach /tmp/kadr-dmg
+          exit $bad
       - uses: actions/upload-artifact@v4
         with:
           name: macos-arm64
