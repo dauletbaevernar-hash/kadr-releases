@@ -76,13 +76,12 @@ jobs:
           key: ffmpeg-lgpl-v2-min11-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('src/packaging/macos/build-ffmpeg.sh') }}
       - name: Build LGPL FFmpeg
         if: steps.ffcache.outputs.cache-hit != 'true'
-        timeout-minutes: 40
+        timeout-minutes: 75
         working-directory: src
         run: bash packaging/macos/build-ffmpeg.sh "$HOME/ffmpeg-lgpl"
       - name: Build Kadr
         working-directory: src
         run: |
-          brew install libvpx opus lame dav1d libvorbis svt-av1 >/dev/null
           # FFmpeg's headers, so Kadr can decode inside the app with the bundled libraries.
           export KADR_FFMPEG_DIR="$HOME/ffmpeg-lgpl"
           cargo build --release --workspace --locked
@@ -131,10 +130,7 @@ jobs:
             file -b "$f" | grep -q Mach-O || continue
             min="$(vtool -show-build "$f" 2>/dev/null | awk '/minos/{print $2; exit}')"
             echo "$(basename "$f"): minimum macOS ${min:-?}"
-            case "$(basename "$f")" in
-              kadr|kadr-mcp|ffmpeg|ffprobe|libav*|libsw*)
-                if [ -n "$min" ] && awk -v m="$min" 'BEGIN{split(m,a,"."); exit !(a[1]+0 > 11 || (a[1]+0 == 11 && a[2]+0 > 0))}'; then echo "::error::$(basename "$f") needs macOS $min"; bad=1; fi ;;
-            esac
+            if [ -n "$min" ] && awk -v m="$min" 'BEGIN{split(m,a,"."); exit !(a[1]+0 > 11 || (a[1]+0 == 11 && a[2]+0 > 0))}'; then echo "::error::$(basename "$f") needs macOS $min"; bad=1; fi
           done
           if nm -m /tmp/kadr-dmg/Kadr.app/Contents/MacOS/kadr | grep -E 'OBJC_CLASS_\$_MTLResidencySet' | grep -vq weak; then echo "::error::kadr links a macOS 15 Metal class strongly"; bad=1; fi
           hdiutil detach /tmp/kadr-dmg
