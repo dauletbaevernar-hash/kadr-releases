@@ -1,17 +1,17 @@
 {
-  "version": "0.9.32",
-  "notes": "Kadr 0.9.32\n\nTimeline, as in Premiere Pro\n- Ripple edit keeps every sync-locked track in sync: on the other tracks the same stretch is taken out (or a gap of the same length comes in), and clips lying across the edit are cut, as current Premiere versions do. Nothing stops the drag or slips out of sync.\n- Dragging a ripple edit back and forth leaves no stray cuts.\n- Single-track select (Shift+A) brings a clip's own sound along while linking is on.\n- Double-click a track header to open the track tall, and again to bring it back.",
+  "version": "0.9.33",
+  "notes": "Kadr 0.9.33\n\nTimeline tools, as in Premiere Pro\n- Track select (A, Shift+A) picks on a plain click, not only when you drag. Hovering lights up the clips a click would pick; with Shift, on one track only.\n- Track select shows an arrow the way it picks instead of the not-allowed cursor.\n- Ripple edit (B) marks the edge it will move with a bracket: [ for the start, ] for the end.",
   "assets": {
-    "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.32/Kadr-0.9.32-windows-x64.zip",
-      "size": 71140371,
-      "sha256": "b8a63f0ce3175b01dca134c287aec04647fcf6fa1c1b46fdd2daf0ab3f972476"
-    },
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.32/Kadr-0.9.32-macos-arm64.dmg",
-      "size": 65822199,
-      "sha256": "c65c72787500d3d3f64bb66a937e94f85cb85c73b7df6db9a95a596d3866cc5f"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.33/Kadr-0.9.33-macos-arm64.dmg",
+      "size": 65812191,
+      "sha256": "0a29358cc7af1048a7d489c767bec8e8e531b23a0f71d30612b22a1f0c7f0588"
+    },
+    "windows-x64": {
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.33/Kadr-0.9.33-windows-x64.zip",
+      "size": 71133593,
+      "sha256": "7718830ac0b324ea1f686f4c20d1d39c6665cde44cf58ceca605067e6f777a08"
     }
   },
-  "notes_ru": "Kadr 0.9.32\n\nТаймлайн как в Premiere Pro\n- Сквозная подрезка держит синхрон на всех дорожках с синхронизацией: на других дорожках убирается тот же кусок (или вставляется пустота той же длины), а клипы поперёк правки режутся, как в новых версиях Premiere. Ничего не мешает протяжке и не съезжает.\n- Протяжка подрезки туда и обратно не оставляет лишних разрезов.\n- Выделение одной дорожки (Shift+A) берёт с собой звук клипа, если включена связь дорожек.\n- Двойной клик по заголовку дорожки раскрывает её высокой и возвращает обратно."
+  "notes_ru": "Kadr 0.9.33\n\nИнструменты таймлайна как в Premiere Pro\n- Выделение дорожки (A, Shift+A) срабатывает от обычного клика, а не только при перетаскивании. При наведении подсвечивается, что выберется; с Shift только на одной дорожке.\n- Курсор выделения показывает стрелку в сторону выбора вместо знака запрета.\n- Сквозная подрезка (B) отмечает скобкой край, который будет двигаться: [ у начала, ] у конца."
 }
