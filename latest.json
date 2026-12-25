@@ -1,17 +1,17 @@
 {
-  "version": "0.9.33",
-  "notes": "Kadr 0.9.33\n\nTimeline tools, as in Premiere Pro\n- Track select (A, Shift+A) picks on a plain click, not only when you drag. Hovering lights up the clips a click would pick; with Shift, on one track only.\n- Track select shows an arrow the way it picks instead of the not-allowed cursor.\n- Ripple edit (B) marks the edge it will move with a bracket: [ for the start, ] for the end.",
+  "version": "0.9.34",
+  "notes": "Kadr 0.9.34\n\nTimeline tools, as in Premiere Pro\n- Tool cursors drawn like Premiere's: arrows from a bar for track select (two for every track, one with Shift), a yellow bracket for ripple edit. The system's resize cursors used to show as two-way arrows on Windows.\n- Clips picked with track select stay exactly where you drag them: the main track magnet no longer closes the gap you just opened.\n- The picked clips can be dragged from empty space too, not only from a clip.\n- Dropping them over other clips cuts away what lies underneath, as in Premiere, instead of refusing the whole move.\n\nMCP: move_clips (several clips at once, with optional overwrite).",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.33/Kadr-0.9.33-macos-arm64.dmg",
-      "size": 65812191,
-      "sha256": "0a29358cc7af1048a7d489c767bec8e8e531b23a0f71d30612b22a1f0c7f0588"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.34/Kadr-0.9.34-macos-arm64.dmg",
+      "size": 65839300,
+      "sha256": "c21394ceaf48e80cae18c6a3bab45cb2f56d0d7ab8517f5049d95284296d75e6"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.33/Kadr-0.9.33-windows-x64.zip",
-      "size": 71133593,
-      "sha256": "7718830ac0b324ea1f686f4c20d1d39c6665cde44cf58ceca605067e6f777a08"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.34/Kadr-0.9.34-windows-x64.zip",
+      "size": 71191923,
+      "sha256": "2fa723277628c873c288d1544444a8905c08052a33575eef1363bd78fddd59d4"
     }
   },
-  "notes_ru": "Kadr 0.9.33\n\nИнструменты таймлайна как в Premiere Pro\n- Выделение дорожки (A, Shift+A) срабатывает от обычного клика, а не только при перетаскивании. При наведении подсвечивается, что выберется; с Shift только на одной дорожке.\n- Курсор выделения показывает стрелку в сторону выбора вместо знака запрета.\n- Сквозная подрезка (B) отмечает скобкой край, который будет двигаться: [ у начала, ] у конца."
+  "notes_ru": "Kadr 0.9.34\n\nИнструменты таймлайна как в Premiere Pro\n- Курсоры нарисованы как в Premiere: у выделения дорожки стрелки от черты (две для всех дорожек, одна с Shift), у сквозной подрезки жёлтая скобка. Раньше на Windows стандартные курсоры выглядели как двойная стрелка.\n- Клипы, выбранные выделением дорожки, остаются ровно там, куда вы их перетащили: магнит главной дорожки больше не закрывает только что открытую пустоту.\n- Выделенные клипы можно тащить и с пустого места, не только с клипа.\n- Если перенести их на другие клипы, то, что под ними, обрезается, как в Premiere, а не отменяется весь перенос.\n\nMCP: move_clips (несколько клипов сразу, по желанию с перезаписью)."
 }
