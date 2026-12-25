@@ -1,17 +1,17 @@
 {
-  "version": "0.9.29",
-  "notes": "Kadr 0.9.29\n\n- Claude Desktop from the Microsoft Store: Kadr now sees when Claude starts it. Windows keeps that app's notes in its own package folder, so the MCP window kept saying Claude wasn't restarted.\n- Kadr also checks Claude's own log for Kadr to confirm the connection.",
+  "version": "0.9.30",
+  "notes": "Kadr 0.9.30\n\nFixes\n- Mac: Kadr no longer closes at launch on older macOS (for example 14.5). Kadr and every bundled library now run on macOS 11 and later.\n- Track height works again: drag the bottom edge of a track header, or Alt + wheel over the headers.\n\nTimeline, as in Premiere Pro\n- Track select forward (A) and backward (Shift+A); with Shift, one track only.\n- Ripple edit tool (B). The razor is now on C.\n- Q / W trim to the playhead and close the gap; Alt+Q / Alt+W keep the gap.\n- Track solo, sync lock, lock key Ctrl/Cmd+L, solo Ctrl/Cmd+Shift+L, new track below, delete all empty tracks, track height presets.\n\nColour and transitions\n- My LUTs: loaded .cube files stay in the list, and a clip's colour work can be saved as your own LUT.\n- Speed curves for transitions: 8 presets or your own curve.\n\nPaste attributes\n- Ctrl/Cmd+Alt+V opens a dialog with a box for each value (position, scale, rotation, opacity, crop, volume...) and each effect.\n\nMCP: set_track_flags, set_transition_easing.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.29/Kadr-0.9.29-macos-arm64.dmg",
-      "size": 66056658,
-      "sha256": "e70450a370f187b94a090353aa135b4964271d20e7b02fee8c6dc1b8719837b8"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.30/Kadr-0.9.30-macos-arm64.dmg",
+      "size": 65799945,
+      "sha256": "fd4814a067f409d4729577ad0d16a6464d65eea703e92136420d352f69bd12ae"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.29/Kadr-0.9.29-windows-x64.zip",
-      "size": 71162730,
-      "sha256": "5a7df7eb8d94bccea480ad3d8aeb3d8a314f9f7b9bc18ee8a625bccee24e49c3"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.30/Kadr-0.9.30-windows-x64.zip",
+      "size": 71140290,
+      "sha256": "4ca1f7db2cee49a53bdd40746edbe4f5fa0633bf674da0cbf8536021b1c0fba9"
     }
   },
-  "notes_ru": "Kadr 0.9.29\n\n- Claude Desktop из Microsoft Store: Kadr теперь видит, что Claude его запустил. Windows хранит отметки этой программы в её собственной папке, поэтому окно MCP писало, что Claude не перезапущен.\n- Kadr также сверяет подключение по журналу Claude для Kadr."
+  "notes_ru": "Kadr 0.9.30\n\nИсправления\n- Mac: Kadr больше не закрывается при запуске на старых macOS (например, 14.5). Kadr и все библиотеки работают с macOS 11 и новее.\n- Высота дорожки снова меняется: тяните нижний край заголовка или Alt + колесо над заголовками.\n\nТаймлайн как в Premiere Pro\n- Выделение дорожки вперёд (A) и назад (Shift+A); с Shift только одна дорожка.\n- Инструмент сквозной подрезки (B). Лезвие теперь на C.\n- Q / W обрезают до плейхеда и сдвигают следующие; Alt+Q / Alt+W оставляют пустоту.\n- Соло дорожки, синхронизация при сдвиге, блокировка Ctrl/Cmd+L, соло Ctrl/Cmd+Shift+L, новая дорожка под этой, удаление пустых дорожек, размеры дорожки.\n\nЦвет и переходы\n- Мои LUT: загруженные .cube остаются в списке, цвет клипа можно сохранить как свой LUT.\n- Кривые скорости для переходов: 8 готовых или своя.\n\nВставка атрибутов\n- Ctrl/Cmd+Alt+V открывает окно с галочкой на каждое свойство (положение, масштаб, поворот, непрозрачность, кадрирование, громкость...) и каждый эффект.\n\nMCP: set_track_flags, set_transition_easing."
 }
