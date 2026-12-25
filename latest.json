@@ -1,17 +1,12 @@
 {
-  "version": "0.9.34",
-  "notes": "Kadr 0.9.34\n\nTimeline tools, as in Premiere Pro\n- Tool cursors drawn like Premiere's: arrows from a bar for track select (two for every track, one with Shift), a yellow bracket for ripple edit. The system's resize cursors used to show as two-way arrows on Windows.\n- Clips picked with track select stay exactly where you drag them: the main track magnet no longer closes the gap you just opened.\n- The picked clips can be dragged from empty space too, not only from a clip.\n- Dropping them over other clips cuts away what lies underneath, as in Premiere, instead of refusing the whole move.\n\nMCP: move_clips (several clips at once, with optional overwrite).",
+  "version": "0.9.35",
+  "notes": "Kadr 0.9.35\n\n- The player in a separate window no longer crashes the app and can be moved freely. Play/pause, scrubber, full screen (F or double-click) and close work there.\n- Track context menu redesigned: sections (State, Order, Height), icons, check marks, a track name field with the track type icon, and a height switch (Small / Medium / Large / Auto).\n- All timeline menus fit the window, scroll when long and got icons (markers, ruler, pre-render, sequences, several tracks).",
   "assets": {
-    "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.34/Kadr-0.9.34-macos-arm64.dmg",
-      "size": 65839300,
-      "sha256": "c21394ceaf48e80cae18c6a3bab45cb2f56d0d7ab8517f5049d95284296d75e6"
-    },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.34/Kadr-0.9.34-windows-x64.zip",
-      "size": 71191923,
-      "sha256": "2fa723277628c873c288d1544444a8905c08052a33575eef1363bd78fddd59d4"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.35/Kadr-0.9.35-windows-x64.zip",
+      "size": 71205992,
+      "sha256": "92a39749b6164890cd4209241b5c53e34de5bd3e96726a77f94cab0f43e380bd"
     }
   },
-  "notes_ru": "Kadr 0.9.34\n\nИнструменты таймлайна как в Premiere Pro\n- Курсоры нарисованы как в Premiere: у выделения дорожки стрелки от черты (две для всех дорожек, одна с Shift), у сквозной подрезки жёлтая скобка. Раньше на Windows стандартные курсоры выглядели как двойная стрелка.\n- Клипы, выбранные выделением дорожки, остаются ровно там, куда вы их перетащили: магнит главной дорожки больше не закрывает только что открытую пустоту.\n- Выделенные клипы можно тащить и с пустого места, не только с клипа.\n- Если перенести их на другие клипы, то, что под ними, обрезается, как в Premiere, а не отменяется весь перенос.\n\nMCP: move_clips (несколько клипов сразу, по желанию с перезаписью)."
+  "notes_ru": "Kadr 0.9.35\n\n- Плеер в отдельном окне больше не роняет приложение, и окно можно свободно перемещать. В нём работают пуск и пауза, ползунок времени, весь экран (F или двойной клик) и закрытие.\n- Контекстное меню дорожки переделано: разделы (Состояние, Порядок, Высота), значки, галочки, поле имени со значком типа дорожки и переключатель высоты (Малая / Средняя / Большая / Авто).\n- Все меню таймлайна подстраиваются под размер окна, прокручиваются, если длинные, и получили значки (маркеры, линейка, предпросчёт, последовательности, несколько дорожек)."
 }
