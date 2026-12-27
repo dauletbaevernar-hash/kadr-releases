@@ -1,17 +1,17 @@
 {
-  "version": "0.9.35",
-  "notes": "Kadr 0.9.35\n\n- The player in a separate window no longer crashes the app and can be moved freely. Play/pause, scrubber, full screen (F or double-click) and close work there.\n- Track context menu redesigned: sections (State, Order, Height), icons, check marks, a track name field with the track type icon, and a height switch (Small / Medium / Large / Auto).\n- All timeline menus fit the window, scroll when long and got icons (markers, ruler, pre-render, sequences, several tracks).",
+  "version": "0.9.36",
+  "notes": "Kadr 0.9.36\n\n- Exact motion tracking: the point is found on a smaller picture first and refined on the full one, with its size and turn. Fast moves, spinning, zoom and light changes stay within a fraction of a pixel.\n- A tracked object that gets covered for a moment is found again, and the hidden stretch is filled in along a smooth path.\n- Object tracking follows the exact spot you clicked on the object (not its middle) on every frame.\n- Masks grow and turn with the tracked object: rectangle, ellipse and pen masks. Layers still follow the position only by default (scale and rotation can be turned on over MCP).\n- Fixed: tracking backward put the path one frame behind.",
   "assets": {
-    "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.35/Kadr-0.9.35-windows-x64.zip",
-      "size": 71205992,
-      "sha256": "92a39749b6164890cd4209241b5c53e34de5bd3e96726a77f94cab0f43e380bd"
-    },
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.35/Kadr-0.9.35-macos-arm64.dmg",
-      "size": 65824214,
-      "sha256": "48b7d87d2d8e321454557329dc0242e7f9d67ebc41b47fd6ff9abcc272e0918d"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.36/Kadr-0.9.36-macos-arm64.dmg",
+      "size": 65950090,
+      "sha256": "7f1dafb6403410d90c67043b7dc05844cff38008554c0344ca9972dccb1aee3b"
+    },
+    "windows-x64": {
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.36/Kadr-0.9.36-windows-x64.zip",
+      "size": 71306978,
+      "sha256": "7c4681c13ee1eb3d690a21360428cf7ac05d6c854f50129171f97a9429b5db42"
     }
   },
-  "notes_ru": "Kadr 0.9.35\n\n- Плеер в отдельном окне больше не роняет приложение, и окно можно свободно перемещать. В нём работают пуск и пауза, ползунок времени, весь экран (F или двойной клик) и закрытие.\n- Контекстное меню дорожки переделано: разделы (Состояние, Порядок, Высота), значки, галочки, поле имени со значком типа дорожки и переключатель высоты (Малая / Средняя / Большая / Авто).\n- Все меню таймлайна подстраиваются под размер окна, прокручиваются, если длинные, и получили значки (маркеры, линейка, предпросчёт, последовательности, несколько дорожек)."
+  "notes_ru": "Kadr 0.9.36\n\n- Точный трекинг: точка сначала ищется на уменьшенном кадре, потом уточняется на полном, вместе с размером и поворотом. Быстрое движение, вращение, приближение и смена света дают ошибку меньше пикселя.\n- Объект, который на время закрыли, находится снова, а путь за преградой дорисовывается плавно.\n- Трекинг объекта держит именно то место, куда вы кликнули, а не середину объекта, на каждом кадре.\n- Маски растут и поворачиваются вместе с объектом: рамка, эллипс и маска пером. Слои по умолчанию по-прежнему следуют только за положением (масштаб и поворот можно включить через MCP).\n- Исправлено: при трекинге назад путь отставал на один кадр."
 }
