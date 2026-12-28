@@ -1,17 +1,17 @@
 {
-  "version": "0.9.41",
-  "notes": "Player window: keeps playing when it fully covers the main window or the main window is minimized (Windows), and closes right away.\nPerson masks: clean edge without steps or a see-through rim, the person stays solid in front of text; masks are found again once with the new edge.\nPlayback of clips with a person mask no longer stutters.\nThe computer's fonts load faster: read at start and kept between starts, previews load in the background.",
+  "version": "0.9.42",
+  "notes": "Person masks: the soft edge is back (the hard edge of 0.9.41 showed errors and lagged), without the edge spots or the stutter of 0.9.40.\nWhile masks are being found, a frame not ready yet shows the nearest found mask, so people no longer vanish and a title behind them no longer flashes in front. Masks are found again once.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.41/Kadr-0.9.41-macos-arm64.dmg",
-      "size": 67032201,
-      "sha256": "c15477f7ab237c3cbd183c21bede23f9f7879c42781fb170e3b839b05292748c"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.42/Kadr-0.9.42-macos-arm64.dmg",
+      "size": 67031866,
+      "sha256": "ab4f61788b212541028492f585d1f040578bbc0c8f80f342252259ce06560b24"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.41/Kadr-0.9.41-windows-x64.zip",
-      "size": 72045401,
-      "sha256": "11b986c9f5eacef984907686ab8546f1d9818ddab8c2a0828087e127772a6964"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.42/Kadr-0.9.42-windows-x64.zip",
+      "size": 72043381,
+      "sha256": "54354f0c4b35b100116d5ad84e2d9701a04aa2a62fed23502dcea225599ccebf"
     }
   },
-  "notes_ru": "Окно плеера: играет, даже когда полностью закрывает главное окно или оно свёрнуто (Windows), и сразу закрывается.\nМаска человека: ровный край без ступенек и полупрозрачной каймы, человек перед текстом не просвечивает; маски один раз пересчитаются под новый край.\nКлипы с маской человека больше не подтормаживают при воспроизведении.\nШрифты компьютера загружаются быстрее: список читается при запуске и сохраняется между запусками, превью грузятся в фоне."
+  "notes_ru": "Маска человека: вернулся мягкий край (жёсткий край 0.9.41 показывал ошибки и запаздывал), без пятен на краю и подтормаживания, как было в 0.9.40.\nПока маски считаются, неготовый кадр берёт ближайшую готовую маску: человек не пропадает, текст за ним не мигает. Маски один раз пересчитаются."
 }
