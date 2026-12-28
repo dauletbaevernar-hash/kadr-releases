@@ -1,17 +1,17 @@
 {
-  "version": "0.9.40",
-  "notes": "Kadr 0.9.40\n- Windows: the player window plays even when it covers the whole main window. Windows stops taking the frames of a fully covered window, and Kadr waited up to a second for each main-window frame, which froze the player window too. While the main window is covered, Kadr now leaves it unpainted and playback goes on; it paints again as soon as the main window is touched, focused or the player window closes.",
+  "version": "0.9.41",
+  "notes": "Player window: keeps playing when it fully covers the main window or the main window is minimized (Windows), and closes right away.\nPerson masks: clean edge without steps or a see-through rim, the person stays solid in front of text; masks are found again once with the new edge.\nPlayback of clips with a person mask no longer stutters.\nThe computer's fonts load faster: read at start and kept between starts, previews load in the background.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.40/Kadr-0.9.40-macos-arm64.dmg",
-      "size": 67039069,
-      "sha256": "61c0146f33e4386ee7906713713331ace3f04b89fa2ecd82c3885e8268f2833e"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.41/Kadr-0.9.41-macos-arm64.dmg",
+      "size": 67032201,
+      "sha256": "c15477f7ab237c3cbd183c21bede23f9f7879c42781fb170e3b839b05292748c"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.40/Kadr-0.9.40-windows-x64.zip",
-      "size": 72005471,
-      "sha256": "cb2477b1a6eebb7a339a13311a32bb7b7bf6e8b363ceabba44459b410c55f620"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.41/Kadr-0.9.41-windows-x64.zip",
+      "size": 72045401,
+      "sha256": "11b986c9f5eacef984907686ab8546f1d9818ddab8c2a0828087e127772a6964"
     }
   },
-  "notes_ru": "Kadr 0.9.40\n- Windows: окно плеера играет, даже когда полностью закрывает главное окно. Windows перестаёт принимать кадры полностью закрытого окна, и Kadr ждал до секунды на каждый кадр главного окна, из-за чего стояло и окно плеера. Теперь, пока главное окно закрыто, Kadr его не рисует, а воспроизведение идёт дальше; главное окно снова рисуется, как только его трогают, переключаются на него или закрывают окно плеера."
+  "notes_ru": "Окно плеера: играет, даже когда полностью закрывает главное окно или оно свёрнуто (Windows), и сразу закрывается.\nМаска человека: ровный край без ступенек и полупрозрачной каймы, человек перед текстом не просвечивает; маски один раз пересчитаются под новый край.\nКлипы с маской человека больше не подтормаживают при воспроизведении.\nШрифты компьютера загружаются быстрее: список читается при запуске и сохраняется между запусками, превью грузятся в фоне."
 }
