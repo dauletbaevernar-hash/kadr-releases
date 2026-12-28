@@ -1,17 +1,17 @@
 {
-  "version": "0.9.38",
-  "notes": "Kadr 0.9.38\n- Captions follow your edits: cut words disappear and the rest move up. Captions can also be laid out from a script you paste in.\n- Cut video to the music beats (clip menu and MCP).\n- New clips can fill the frame on insert (Settings, New clips).\n- Fit a title to the frame width.\n- Export 16:9, 9:16 and 1:1 in one run; the other shapes follow the main subject.\n- File > Collect project into a folder copies media and LUTs beside the project.\n- Drone shots: callouts (dot, line, label) that stay on a spot in a 3D-tracked shot, and a camera point of interest for orbiting a building.\n- MCP: preflight, cut_preview, history_get, export_presets, point_project, point_unproject, callout_add.\n- Windows: the player window now plays (it no longer waits for the main window).\n- Telemetry: a clean close is reported, so short runs are told apart from crashes.",
+  "version": "0.9.39",
+  "notes": "Kadr 0.9.39\n- Windows: the player window plays again. Kadr kept the main window asleep while it was covered or minimized, and that window makes the pictures for the player window. It now keeps working while the player window, playback, an export, the export queue, a background job or an update needs it.\n- Closing a minimized Kadr from the taskbar asks about unsaved changes again.\n- A project double-clicked while Kadr is minimized brings the window up.\n- The player window shows the picture at its own size.\n- Telemetry: a clean close is reported.",
   "assets": {
-    "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.38/Kadr-0.9.38-windows-x64.zip",
-      "size": 72006105,
-      "sha256": "313d9cec62f958e12502ed4778c75d20c14d8ec3aebea42345be317435f9364b"
-    },
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.38/Kadr-0.9.38-macos-arm64.dmg",
-      "size": 67039440,
-      "sha256": "bb25216140917f0abd03195b9e144bdc312be9ed4a17627eef7d34ee50a4c99b"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.39/Kadr-0.9.39-macos-arm64.dmg",
+      "size": 67033192,
+      "sha256": "18a7763c17e6fc220ec5371f096b0477e9482e4ac704d415b05b82cfd472bdf6"
+    },
+    "windows-x64": {
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.39/Kadr-0.9.39-windows-x64.zip",
+      "size": 72003114,
+      "sha256": "52e0817a0d6e6288de2328b73c1b7ce1411d18fd2967975f3f9d8e5deb8f1f8a"
     }
   },
-  "notes_ru": "Kadr 0.9.38\n- Субтитры следуют за монтажом: вырезанные слова пропадают, остальные сдвигаются. Субтитры можно расставить по готовому тексту.\n- Нарезка видео по битам музыки (меню клипа и MCP).\n- Новые клипы могут заполнять кадр при вставке (Настройки, «Новые клипы»).\n- Текст по ширине кадра.\n- Экспорт 16:9, 9:16 и 1:1 за один раз, кадр следует за объектом.\n- «Файл» > «Собрать проект в папку»: медиа и LUT копируются рядом с проектом.\n- Съёмка с дрона: выноски (точка, линия, подпись), которые держатся на месте в 3D-трекинге, и точка интереса камеры для облёта здания.\n- MCP: preflight, cut_preview, history_get, export_presets, point_project, point_unproject, callout_add.\n- Windows: плеер в отдельном окне теперь играет.\n- Статистика: нормальное закрытие Kadr теперь отмечается, короткий запуск больше не путается со сбоем."
+  "notes_ru": "Kadr 0.9.39\n- Windows: окно плеера снова играет. Kadr переставал обновлять главное окно, когда оно было закрыто другим окном или свёрнуто, а кадры для окна плеера готовит именно оно. Теперь главное окно работает, пока это нужно окну плеера, воспроизведению, экспорту, очереди экспорта, фоновой задаче или обновлению.\n- Закрытие свёрнутого Kadr с панели задач снова спрашивает о несохранённых изменениях.\n- Проект, открытый двойным щелчком при свёрнутом Kadr, поднимает окно.\n- Окно плеера показывает картинку в своём размере.\n- Статистика: нормальное закрытие Kadr отмечается."
 }
