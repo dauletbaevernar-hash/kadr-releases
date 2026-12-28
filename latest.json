@@ -1,17 +1,17 @@
 {
-  "version": "0.9.39",
-  "notes": "Kadr 0.9.39\n- Windows: the player window plays again. Kadr kept the main window asleep while it was covered or minimized, and that window makes the pictures for the player window. It now keeps working while the player window, playback, an export, the export queue, a background job or an update needs it.\n- Closing a minimized Kadr from the taskbar asks about unsaved changes again.\n- A project double-clicked while Kadr is minimized brings the window up.\n- The player window shows the picture at its own size.\n- Telemetry: a clean close is reported.",
+  "version": "0.9.40",
+  "notes": "Kadr 0.9.40\n- Windows: the player window plays even when it covers the whole main window. Windows stops taking the frames of a fully covered window, and Kadr waited up to a second for each main-window frame, which froze the player window too. While the main window is covered, Kadr now leaves it unpainted and playback goes on; it paints again as soon as the main window is touched, focused or the player window closes.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.39/Kadr-0.9.39-macos-arm64.dmg",
-      "size": 67033192,
-      "sha256": "18a7763c17e6fc220ec5371f096b0477e9482e4ac704d415b05b82cfd472bdf6"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.40/Kadr-0.9.40-macos-arm64.dmg",
+      "size": 67039069,
+      "sha256": "61c0146f33e4386ee7906713713331ace3f04b89fa2ecd82c3885e8268f2833e"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.39/Kadr-0.9.39-windows-x64.zip",
-      "size": 72003114,
-      "sha256": "52e0817a0d6e6288de2328b73c1b7ce1411d18fd2967975f3f9d8e5deb8f1f8a"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.40/Kadr-0.9.40-windows-x64.zip",
+      "size": 72005471,
+      "sha256": "cb2477b1a6eebb7a339a13311a32bb7b7bf6e8b363ceabba44459b410c55f620"
     }
   },
-  "notes_ru": "Kadr 0.9.39\n- Windows: окно плеера снова играет. Kadr переставал обновлять главное окно, когда оно было закрыто другим окном или свёрнуто, а кадры для окна плеера готовит именно оно. Теперь главное окно работает, пока это нужно окну плеера, воспроизведению, экспорту, очереди экспорта, фоновой задаче или обновлению.\n- Закрытие свёрнутого Kadr с панели задач снова спрашивает о несохранённых изменениях.\n- Проект, открытый двойным щелчком при свёрнутом Kadr, поднимает окно.\n- Окно плеера показывает картинку в своём размере.\n- Статистика: нормальное закрытие Kadr отмечается."
+  "notes_ru": "Kadr 0.9.40\n- Windows: окно плеера играет, даже когда полностью закрывает главное окно. Windows перестаёт принимать кадры полностью закрытого окна, и Kadr ждал до секунды на каждый кадр главного окна, из-за чего стояло и окно плеера. Теперь, пока главное окно закрыто, Kadr его не рисует, а воспроизведение идёт дальше; главное окно снова рисуется, как только его трогают, переключаются на него или закрывают окно плеера."
 }
