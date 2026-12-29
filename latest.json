@@ -1,17 +1,17 @@
 {
-  "version": "0.9.42",
-  "notes": "Person masks: the soft edge is back (the hard edge of 0.9.41 showed errors and lagged), without the edge spots or the stutter of 0.9.40.\nWhile masks are being found, a frame not ready yet shows the nearest found mask, so people no longer vanish and a title behind them no longer flashes in front. Masks are found again once.",
+  "version": "0.9.43",
+  "notes": "Person masks follow fast moves: while people move, the fine edge is worked out on every frame instead of being carried over from frames nearby, so waving arms and dancing legs no longer lag.\nPeople are found more reliably: a stronger detector checks every 4th frame and any frame where the quick one sees nobody (a one-time 123 MB download). Masks are found again once.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.42/Kadr-0.9.42-macos-arm64.dmg",
-      "size": 67031866,
-      "sha256": "ab4f61788b212541028492f585d1f040578bbc0c8f80f342252259ce06560b24"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.43/Kadr-0.9.43-macos-arm64.dmg",
+      "size": 67051813,
+      "sha256": "a24a7b2a97fe5a764118a1bd9b18de6e0e79a75a20c8db84a7414112c87ae1ba"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.42/Kadr-0.9.42-windows-x64.zip",
-      "size": 72043381,
-      "sha256": "54354f0c4b35b100116d5ad84e2d9701a04aa2a62fed23502dcea225599ccebf"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.43/Kadr-0.9.43-windows-x64.zip",
+      "size": 72043549,
+      "sha256": "d396b98d818f9b2bb7fb7c08f928fcbc85b0c3a0f1fde4ad9a76649ba00738f3"
     }
   },
-  "notes_ru": "Маска человека: вернулся мягкий край (жёсткий край 0.9.41 показывал ошибки и запаздывал), без пятен на краю и подтормаживания, как было в 0.9.40.\nПока маски считаются, неготовый кадр берёт ближайшую готовую маску: человек не пропадает, текст за ним не мигает. Маски один раз пересчитаются."
+  "notes_ru": "Маска человека успевает за движением: в движении точный край считается на каждом кадре, а не переносится с соседних, поэтому руки и ноги больше не отстают.\nЛюди находятся надёжнее: более сильная модель проверяет каждый 4-й кадр и любой кадр, где быстрый поиск никого не нашёл (один раз скачается 123 МБ). Маски один раз пересчитаются."
 }
