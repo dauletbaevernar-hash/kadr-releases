@@ -1,17 +1,17 @@
 {
-  "version": "0.9.43",
-  "notes": "Person masks follow fast moves: while people move, the fine edge is worked out on every frame instead of being carried over from frames nearby, so waving arms and dancing legs no longer lag.\nPeople are found more reliably: a stronger detector checks every 4th frame and any frame where the quick one sees nobody (a one-time 123 MB download). Masks are found again once.",
+  "version": "0.9.44",
+  "notes": "Person masks: a clip with a person mask whose people aren't found yet (for example after an update that finds people better) gets its search started on its own, the clip under the playhead first. Until the new search reaches a frame, the mask found by the previous version shows, so the person no longer vanishes.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.43/Kadr-0.9.43-macos-arm64.dmg",
-      "size": 67051813,
-      "sha256": "a24a7b2a97fe5a764118a1bd9b18de6e0e79a75a20c8db84a7414112c87ae1ba"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.44/Kadr-0.9.44-macos-arm64.dmg",
+      "size": 67079142,
+      "sha256": "d09c0d9c25112913fcaacbfe96d8233abca943abf4873d09bdf8db969d619af4"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.43/Kadr-0.9.43-windows-x64.zip",
-      "size": 72043549,
-      "sha256": "d396b98d818f9b2bb7fb7c08f928fcbc85b0c3a0f1fde4ad9a76649ba00738f3"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.44/Kadr-0.9.44-windows-x64.zip",
+      "size": 72072062,
+      "sha256": "3ef522582f8dd384673c1464c92a2d08f0b7e0b293bef8282d7b9e8477e61396"
     }
   },
-  "notes_ru": "Маска человека успевает за движением: в движении точный край считается на каждом кадре, а не переносится с соседних, поэтому руки и ноги больше не отстают.\nЛюди находятся надёжнее: более сильная модель проверяет каждый 4-й кадр и любой кадр, где быстрый поиск никого не нашёл (один раз скачается 123 МБ). Маски один раз пересчитаются."
+  "notes_ru": "Маска человека: для клипа с маской, где люди ещё не найдены (например, после обновления, которое ищет людей лучше), поиск запускается сам, начиная с клипа под курсором. Пока новый поиск не дошёл до кадра, показывается маска из прошлой версии, поэтому человек больше не пропадает."
 }
