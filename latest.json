@@ -1,17 +1,17 @@
 {
-  "version": "0.9.47",
-  "notes": "Premiere-style timeline and colour.\n- A video's sound goes on its own audio track below it and stays linked: cut, move, trim and delete them together; Link and Unlink in the clip menu.\n- Selection: a clip is picked on mouse down, the selection frame picks clips while you draw it, dragging on empty track space draws it, the clip under the pointer lights up.\n- A clip dropped on another is inserted on the main track and placed over it elsewhere.\n- Phone videos shot upright no longer look stretched.\n- The player shows the full-size original while scrubbing.\n- Colour like Lumetri: LUT first, Faded Film, negative sharpen and grain, softer negative contrast, wider HSL, a tone curve with points added by clicking.\n- Slow motion like Premiere: slowed sound plays like tape (or keeps its pitch), real slow motion for 120 fps footage, export up to 240 fps.\n- Person mask: finer edges on the graphics card, only the frames on screen are worked out while paused.",
+  "version": "0.9.48",
+  "notes": "Movable panels and workspaces\n- Drag any panel by its header to a side of another panel or of the window; the places it can go are shown while you drag. Right-click the header for the same moves.\n- Workspaces in View > Workspaces: Editing, Vertical video, Color, Audio, Effects, Captions, Big player, and Reset. Horizontal and vertical projects each keep their own arrangement.\n\nNew project window\n- Name, folder (the file is created at once), frame shape, size, frame rate and background colour, plus a workspace, a start template and importing media straight away.\n\nFixes\n- The player shows frames while you drag the playhead, not only on release.\n- The timeline always fills its panel; its toolbar wraps to two rows in a narrow panel; media search and tabs fit a narrow or short panel; colour swatches fit one row.\n- Person mask: tables, floors and arms now reach the frame edge instead of fading out before it; steadier fine edges.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.47/Kadr-0.9.47-macos-arm64.dmg",
-      "size": 67555648,
-      "sha256": "a09c8aa6616723202391453539e3e0aaaeed0b293f89f541649a72c42e74fb3d"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.48/Kadr-0.9.48-macos-arm64.dmg",
+      "size": 67621761,
+      "sha256": "b53706dee241d1e810a05cea9918574766f220d09653239caf00d647cb029951"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.47/Kadr-0.9.47-windows-x64.zip",
-      "size": 87586602,
-      "sha256": "7ec558ec2e53791896c2a4b1e8128f83cfbd3da38292c85c5301ac5ac92bcb00"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.48/Kadr-0.9.48-windows-x64.zip",
+      "size": 87718790,
+      "sha256": "856b4d488704719ae22d35c7938d6a56cc3c74b8e1d66aa48a2d6540b4ebb493"
     }
   },
-  "notes_ru": "Дорожка и цвет как в Premiere.\n- Звук видео ложится на свою дорожку снизу и связан с клипом: режутся, двигаются, обрезаются и удаляются вместе; «Связать» и «Отвязать» в меню клипа.\n- Выделение: клип выделяется при нажатии, рамка выделяет сразу, протяжка по пустому месту дорожки рисует рамку, клип под курсором подсвечивается.\n- Клип, брошенный на другой, вставляется на основной дорожке и перекрывает на остальных.\n- Вертикальные видео с телефона больше не растягиваются.\n- При прокрутке плеер показывает оригинал в полном размере.\n- Цвет как в Lumetri: LUT наверху, Faded Film, резкость и зерно в минус, мягкий контраст в минус, шире HSL, кривая с точками по щелчку.\n- Замедление как в Premiere: звук как плёнка (или с той же высотой), настоящее замедление для 120 к/с, экспорт до 240 к/с.\n- Маска человека: тоньше края на видеокарте, на паузе считаются только кадры на экране."
+  "notes_ru": "Панели переносятся, шаблоны раскладки\n- Любую панель можно перетащить за её заголовок к стороне другой панели или окна; пока тянете, видно, куда её можно поставить. Правая кнопка мыши по заголовку даёт те же варианты.\n- Шаблоны в «Вид → Раскладка окон»: монтаж, вертикальное видео, цвет, звук, эффекты, субтитры, большой плеер и сброс. Горизонтальные и вертикальные проекты помнят каждый свою раскладку.\n\nОкно нового проекта\n- Название, папка (файл появляется сразу), формат кадра, размер, частота кадров и цвет фона, а ещё раскладка окон, стартовый шаблон и добавление медиа сразу.\n\nИсправления\n- Плеер показывает кадры, пока тянете курсор по дорожке, а не только после отпускания.\n- Дорожка всегда на всю ширину панели; кнопки дорожки в узкой панели переходят во второй ряд; поиск и вкладки медиатеки помещаются в узкой и низкой панели; цвета фона в один ряд.\n- Маска человека: стол, пол и руки доходят до края кадра, а не гаснут перед ним; края стабильнее."
 }
