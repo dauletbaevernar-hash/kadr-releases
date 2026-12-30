@@ -205,11 +205,28 @@ jobs:
           export LIBCLANG_PATH="C:/Program Files/LLVM/bin"
           KADR_FFMPEG="$FFDIR\bin\ffmpeg.exe" KADR_FFPROBE="$FFDIR\bin\ffprobe.exe" \
             cargo test --release --workspace --locked --no-fail-fast < /dev/null
+      - name: ONNX Runtime with DirectML
+        shell: bash
+        run: |
+          # The mask models run on the graphics card through these (ONNX
+          # Runtime: MIT; DirectML: Microsoft's licence, which lets apps
+          # ship it on Windows).
+          set -euo pipefail
+          mkdir -p /c/ort && cd /c/ort
+          curl -fsSL --retry 3 -o dml.zip https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.directml/1.22.0/microsoft.ml.onnxruntime.directml.1.22.0.nupkg
+          curl -fsSL --retry 3 -o directml.zip https://api.nuget.org/v3-flatcontainer/microsoft.ai.directml/1.15.4/microsoft.ai.directml.1.15.4.nupkg
+          7z x -y -odml dml.zip >/dev/null
+          7z x -y -odirectml directml.zip >/dev/null
+          cp dml/runtimes/win-x64/native/onnxruntime.dll directml/bin/x64-win/DirectML.dll .
+          cp dml/LICENSE.txt ONNXRuntime-LICENSE.txt 2>/dev/null || cp dml/LICENSE ONNXRuntime-LICENSE.txt
+          cp directml/LICENSE.txt DirectML-LICENSE.txt
+          ls -la /c/ort
       - name: Kadr folder and zip
         working-directory: src
         shell: bash
         run: |
           VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
+          export ORT_DIR=/c/ort
           bash packaging/windows/make-zip.sh target/release /c/ffmpeg-lgpl "$(cygpath -u "$GITHUB_WORKSPACE")/out" "Kadr-$VERSION-windows-x64"
       - name: Check the zip on its own
         shell: pwsh
@@ -217,7 +234,7 @@ jobs:
           $zip = Get-ChildItem out\Kadr-*-windows-x64.zip | Select-Object -First 1
           Expand-Archive $zip.FullName -DestinationPath $env:RUNNER_TEMP\check -Force
           $k = "$env:RUNNER_TEMP\check\Kadr"
-          foreach ($f in 'kadr.exe','kadr-mcp.exe','ffmpeg.exe','ffprobe.exe') { if (-not (Test-Path "$k\$f")) { throw "$f is missing" } }
+          foreach ($f in 'kadr.exe','kadr-mcp.exe','ffmpeg.exe','ffprobe.exe','onnxruntime.dll','DirectML.dll') { if (-not (Test-Path "$k\$f")) { throw "$f is missing" } }
           # Kadr decodes inside the app with these DLLs.
           foreach ($f in 'avcodec-*.dll','avformat-*.dll','avutil-*.dll','swscale-*.dll') { if (-not (Get-ChildItem "$k\$f" -ErrorAction SilentlyContinue)) { throw "$f is missing" } }
           $env:PATH = "C:\Windows\System32;C:\Windows"

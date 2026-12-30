@@ -7,8 +7,8 @@ name: Mirror models
 #   BiRefNet lite (ZhengPeng7/BiRefNet, MIT, ONNX by onnx-community): fine
 #   person edges and hair, fp32 and fp16.
 #   ONNX Runtime 1.22 (Microsoft, MIT) to run models on the graphics card:
-#   DirectML build for Windows (with DirectML.dll, Microsoft's redistributable
-#   runtime), the macOS arm64 build (Core ML inside) and Linux x64.
+#   the macOS arm64 build (Core ML inside) and Linux x64. Windows builds
+#   ship the DirectML build inside Kadr instead (see build.yml).
 on:
   workflow_dispatch:
     inputs:
@@ -50,14 +50,6 @@ jobs:
           fi
           if [ "$only" = all ] || [ "$only" = runtime ]; then
             mkdir -p rt && cd rt
-            curl -fsSL --retry 3 -o dml.zip https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.directml/1.22.0/microsoft.ml.onnxruntime.directml.1.22.0.nupkg
-            curl -fsSL --retry 3 -o directml.zip https://api.nuget.org/v3-flatcontainer/microsoft.ai.directml/1.15.4/microsoft.ai.directml.1.15.4.nupkg
-            unzip -q -o dml.zip -d dml && unzip -q -o directml.zip -d directml
-            cp dml/runtimes/win-x64/native/onnxruntime.dll ../dist/ort-win-x64-onnxruntime.dll
-            cp directml/bin/x64-win/DirectML.dll ../dist/ort-win-x64-DirectML.dll
-            ls dml directml
-            for f in dml/LICENSE*; do cp "$f" ../dist/ONNXRuntime-LICENSE.txt; break; done
-            for f in directml/LICENSE*; do cp "$f" ../dist/DirectML-LICENSE.txt; break; done
             curl -fsSL --retry 3 -o mac.tgz https://github.com/microsoft/onnxruntime/releases/download/v1.22.0/onnxruntime-osx-arm64-1.22.0.tgz
             tar xzf mac.tgz
             cp onnxruntime-osx-arm64-1.22.0/lib/libonnxruntime.1.22.0.dylib ../dist/ort-macos-arm64-libonnxruntime.dylib
