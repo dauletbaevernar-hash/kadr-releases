@@ -1,7 +1,7 @@
 name: Fetch model weights
 
 # Downloads open-licence (Apache-2.0) model checkpoints for conversion to
-# ONNX. Kept as a short-lived run artifact only; nothing is published.
+# ONNX, or for checks of the models Kadr itself downloads. Kept as a short-lived run artifact only; nothing is published.
 on:
   workflow_dispatch:
     inputs:
@@ -25,10 +25,12 @@ jobs:
           mkdir -p w
           for e in $FILES; do
             name="${e%%=*}"; rest="${e#*=}"; url="${rest%=*}"; md5="${rest##*=}"
-            case "$url" in https://repo.roboflow.com/*) ;; *) echo "refused $url"; exit 1;; esac
+            case "$url" in https://repo.roboflow.com/*|https://huggingface.co/Xenova/*|https://huggingface.co/onnx-community/*) ;; *) echo "refused $url"; exit 1;; esac
             case "$name" in */*|..*) echo "bad name"; exit 1;; esac
             curl -fsSL --retry 3 -o "w/$name" "$url"
-            echo "$md5  w/$name" | md5sum -c -
+            # "-": no known checksum yet; the SHA-256 below is printed to pin it.
+            if [ "$md5" != "-" ]; then echo "$md5  w/$name" | md5sum -c -; fi
+            sha256sum "w/$name"
           done
           ls -la w
       - uses: actions/upload-artifact@v4
