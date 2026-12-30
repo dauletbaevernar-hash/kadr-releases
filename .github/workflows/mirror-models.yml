@@ -4,8 +4,14 @@ name: Mirror models
 # onto the "models" release, checked by their SHA-256, so Kadr (and checks of
 # its masks) can fetch them from GitHub.
 #   MODNet (ZHKKKe/MODNet, ONNX by Xenova): the person matte for close-ups.
+#   BiRefNet lite (ZhengPeng7/BiRefNet, MIT, ONNX by onnx-community): fine
+#   person edges and hair, fp32 and fp16.
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "modnet, birefnet or all"
+        default: "all"
 
 permissions:
   contents: write
@@ -14,6 +20,8 @@ env:
   MODNET_URL: https://huggingface.co/Xenova/modnet/resolve/main/onnx/model.onnx
   MODNET_SHA256: 07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9
   MODNET_LICENSE_URL: https://raw.githubusercontent.com/ZHKKKe/MODNet/master/LICENSE
+  BIREFNET_URL: https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx
+  BIREFNET_LICENSE_URL: https://raw.githubusercontent.com/ZhengPeng7/BiRefNet/main/LICENSE
 
 jobs:
   mirror:
@@ -24,13 +32,23 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          curl -fsSL --retry 3 -o dist/modnet.onnx "$MODNET_URL"
-          echo "$MODNET_SHA256  dist/modnet.onnx" | sha256sum -c -
-          curl -fsSL --retry 3 -o dist/MODNet-LICENSE.txt "$MODNET_LICENSE_URL"
-          grep -q "Apache License" dist/MODNet-LICENSE.txt
+          only="${{ inputs.only || 'all' }}"
+          if [ "$only" = all ] || [ "$only" = modnet ]; then
+            curl -fsSL --retry 3 -o dist/modnet.onnx "$MODNET_URL"
+            echo "$MODNET_SHA256  dist/modnet.onnx" | sha256sum -c -
+            curl -fsSL --retry 3 -o dist/MODNet-LICENSE.txt "$MODNET_LICENSE_URL"
+            grep -q "Apache License" dist/MODNet-LICENSE.txt
+          fi
+          if [ "$only" = all ] || [ "$only" = birefnet ]; then
+            curl -fsSL --retry 3 -o dist/birefnet-lite.onnx "$BIREFNET_URL/model.onnx"
+            curl -fsSL --retry 3 -o dist/birefnet-lite-fp16.onnx "$BIREFNET_URL/model_fp16.onnx"
+            curl -fsSL --retry 3 -o dist/BiRefNet-LICENSE.txt "$BIREFNET_LICENSE_URL"
+            grep -q "MIT License" dist/BiRefNet-LICENSE.txt
+          fi
+          (cd dist && sha256sum *.onnx)
           ls -la dist
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release upload models dist/modnet.onnx dist/MODNet-LICENSE.txt --clobber
+        run: gh release upload models dist/* --clobber
