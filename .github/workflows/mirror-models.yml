@@ -6,11 +6,14 @@ name: Mirror models
 #   MODNet (ZHKKKe/MODNet, ONNX by Xenova): the person matte for close-ups.
 #   BiRefNet lite (ZhengPeng7/BiRefNet, MIT, ONNX by onnx-community): fine
 #   person edges and hair, fp32 and fp16.
+#   ONNX Runtime 1.22 (Microsoft, MIT) to run models on the graphics card:
+#   DirectML build for Windows (with DirectML.dll, Microsoft's redistributable
+#   runtime), the macOS arm64 build (Core ML inside) and Linux x64.
 on:
   workflow_dispatch:
     inputs:
       only:
-        description: "modnet, birefnet or all"
+        description: "modnet, birefnet, runtime or all"
         default: "all"
 
 permissions:
@@ -45,7 +48,24 @@ jobs:
             curl -fsSL --retry 3 -o dist/BiRefNet-LICENSE.txt "$BIREFNET_LICENSE_URL"
             grep -q "MIT License" dist/BiRefNet-LICENSE.txt
           fi
-          (cd dist && sha256sum *.onnx)
+          if [ "$only" = all ] || [ "$only" = runtime ]; then
+            mkdir -p rt && cd rt
+            curl -fsSL --retry 3 -o dml.zip https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.directml/1.22.0/microsoft.ml.onnxruntime.directml.1.22.0.nupkg
+            curl -fsSL --retry 3 -o directml.zip https://api.nuget.org/v3-flatcontainer/microsoft.ai.directml/1.15.4/microsoft.ai.directml.1.15.4.nupkg
+            unzip -q -o dml.zip -d dml && unzip -q -o directml.zip -d directml
+            cp dml/runtimes/win-x64/native/onnxruntime.dll ../dist/ort-win-x64-onnxruntime.dll
+            cp directml/bin/x64-win/DirectML.dll ../dist/ort-win-x64-DirectML.dll
+            cp dml/LICENSE* ../dist/ONNXRuntime-LICENSE.txt 2>/dev/null || cp dml/LICENSE.txt ../dist/ONNXRuntime-LICENSE.txt
+            cp directml/LICENSE* ../dist/DirectML-LICENSE.txt
+            curl -fsSL --retry 3 -o mac.tgz https://github.com/microsoft/onnxruntime/releases/download/v1.22.0/onnxruntime-osx-arm64-1.22.0.tgz
+            tar xzf mac.tgz
+            cp onnxruntime-osx-arm64-1.22.0/lib/libonnxruntime.1.22.0.dylib ../dist/ort-macos-arm64-libonnxruntime.dylib
+            curl -fsSL --retry 3 -o lin.tgz https://github.com/microsoft/onnxruntime/releases/download/v1.22.0/onnxruntime-linux-x64-1.22.0.tgz
+            tar xzf lin.tgz
+            cp onnxruntime-linux-x64-1.22.0/lib/libonnxruntime.so.1.22.0 ../dist/ort-linux-x64-libonnxruntime.so
+            cd ..
+          fi
+          (cd dist && sha256sum *.onnx *.dll *.dylib *.so 2>/dev/null || true)
           ls -la dist
       - name: Publish
         env:
