@@ -1,17 +1,12 @@
 {
-  "version": "0.9.44",
-  "notes": "Person masks: a clip with a person mask whose people aren't found yet (for example after an update that finds people better) gets its search started on its own, the clip under the playhead first. Until the new search reaches a frame, the mask found by the previous version shows, so the person no longer vanishes.",
+  "version": "0.9.45",
+  "notes": "Kadr 0.9.45: a new interface and much stronger tracking.\n\n- Object mask by a click: choose Object in a clip's masks and click any thing on the player; Kadr follows it through the whole clip and keeps only it. A click on part of a thing takes all of it.\n- Planar tracking: click the four corners of a screen, sign or wall and pin a picture, video or shape onto it in perspective.\n- 3D tracking finds the floor on its own: titles and shapes can stand upright on it. Tracking again keeps placed layers in place, and old projects are tracked again on their own.\n- Person mask: steadier edges, no lag, no flecks; the rim by the feet no longer flickers.\n- Command palette (Ctrl/Cmd+K), named inspector tabs, a task centre for everything running in the background, search in the inspector.\n- Premiere-style editing: In/Out marks (I, O, X), Lift and Extract, track targeting, export of the marked range.\n- Upright layout for 9:16 videos, a first-start screen with an example project, a time you can type under the player.\n- AI over MCP can now mask objects and pin layers to surfaces.",
   "assets": {
-    "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.44/Kadr-0.9.44-macos-arm64.dmg",
-      "size": 67079142,
-      "sha256": "d09c0d9c25112913fcaacbfe96d8233abca943abf4873d09bdf8db969d619af4"
-    },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.44/Kadr-0.9.44-windows-x64.zip",
-      "size": 72072062,
-      "sha256": "3ef522582f8dd384673c1464c92a2d08f0b7e0b293bef8282d7b9e8477e61396"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.45/Kadr-0.9.45-windows-x64.zip",
+      "size": 72304163,
+      "sha256": "be07bede0d8233fae7bd7c170e0362f9904eaa404080d7bb55fe53034fa36d52"
     }
   },
-  "notes_ru": "Маска человека: для клипа с маской, где люди ещё не найдены (например, после обновления, которое ищет людей лучше), поиск запускается сам, начиная с клипа под курсором. Пока новый поиск не дошёл до кадра, показывается маска из прошлой версии, поэтому человек больше не пропадает."
+  "notes_ru": "Kadr 0.9.45: новый интерфейс и намного сильнее трекинг.\n\n- Маска объекта по щелчку: выберите «Объект» в масках клипа и щёлкните по предмету на плеере. Kadr ведёт его по всему клипу и оставляет только его. Щелчок по части предмета берёт его целиком.\n- Планарный трекинг: щёлкните 4 угла экрана, вывески или стены, и картинка, видео или фигура ляжет на неё с перспективой.\n- 3D-трекинг сам находит пол: текст и фигуры можно поставить на него стоя. Пересчёт не сдвигает поставленные слои, старые проекты пересчитываются сами.\n- Маска человека: ровнее края, без опозданий и пятен, кайма у ног больше не моргает.\n- Палитра команд (Ctrl/Cmd+K), вкладки инспектора с названиями, центр фоновых задач, поиск в инспекторе.\n- Монтаж как в Premiere: метки In/Out (I, O, X), Lift и Extract, назначение дорожек, экспорт отмеченного куска.\n- Вертикальная раскладка для роликов 9:16, стартовый экран с примером проекта, время под плеером можно ввести вручную.\n- ИИ через MCP теперь умеет маску объекта и приколку к плоскости."
 }
