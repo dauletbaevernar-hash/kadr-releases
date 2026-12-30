@@ -1,17 +1,17 @@
 {
-  "version": "0.9.46",
-  "notes": "Keyboard shortcuts window and command palette now list every key Kadr really handles: multicam 1-9, F9 easing, mask and canvas keys, mouse on tracks, and a new App group. The palette adds New project, Open, Find setting, Copy effects, Paste attributes and Background tasks. Ctrl/Cmd+F opens the inspector search. Save As is now Ctrl/Cmd+Alt+S, so Cmd+Shift+S detaches audio on a Mac too.",
+  "version": "0.9.47",
+  "notes": "Premiere-style timeline and colour.\n- A video's sound goes on its own audio track below it and stays linked: cut, move, trim and delete them together; Link and Unlink in the clip menu.\n- Selection: a clip is picked on mouse down, the selection frame picks clips while you draw it, dragging on empty track space draws it, the clip under the pointer lights up.\n- A clip dropped on another is inserted on the main track and placed over it elsewhere.\n- Phone videos shot upright no longer look stretched.\n- The player shows the full-size original while scrubbing.\n- Colour like Lumetri: LUT first, Faded Film, negative sharpen and grain, softer negative contrast, wider HSL, a tone curve with points added by clicking.\n- Slow motion like Premiere: slowed sound plays like tape (or keeps its pitch), real slow motion for 120 fps footage, export up to 240 fps.\n- Person mask: finer edges on the graphics card, only the frames on screen are worked out while paused.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.46/Kadr-0.9.46-macos-arm64.dmg",
-      "size": 67350830,
-      "sha256": "91f5f48487591c16b524a6d259a15a17389300817b7262a2a335705884a755e0"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.47/Kadr-0.9.47-macos-arm64.dmg",
+      "size": 67555648,
+      "sha256": "a09c8aa6616723202391453539e3e0aaaeed0b293f89f541649a72c42e74fb3d"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.46/Kadr-0.9.46-windows-x64.zip",
-      "size": 72306468,
-      "sha256": "0bd2ca5efb7306d258ef41cd9c781ea1c41dc4cf91855d989a798e67b6670569"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.47/Kadr-0.9.47-windows-x64.zip",
+      "size": 87586602,
+      "sha256": "7ec558ec2e53791896c2a4b1e8128f83cfbd3da38292c85c5301ac5ac92bcb00"
     }
   },
-  "notes_ru": "Окно горячих клавиш и палитра команд теперь показывают все клавиши, которые реально работают в Kadr: ракурсы мультикамеры 1-9, плавность F9, клавиши масок и холста, мышь на дорожках и новый раздел «Программа». В палитре появились «Новый проект», «Открыть проект», «Найти свойство», «Скопировать эффекты», «Вставить свойства» и «Фоновые задачи». Ctrl/Cmd+F открывает поиск свойств в инспекторе. «Сохранить как» теперь Ctrl/Cmd+Alt+S, поэтому Cmd+Shift+S отделяет звук и на Mac."
+  "notes_ru": "Дорожка и цвет как в Premiere.\n- Звук видео ложится на свою дорожку снизу и связан с клипом: режутся, двигаются, обрезаются и удаляются вместе; «Связать» и «Отвязать» в меню клипа.\n- Выделение: клип выделяется при нажатии, рамка выделяет сразу, протяжка по пустому месту дорожки рисует рамку, клип под курсором подсвечивается.\n- Клип, брошенный на другой, вставляется на основной дорожке и перекрывает на остальных.\n- Вертикальные видео с телефона больше не растягиваются.\n- При прокрутке плеер показывает оригинал в полном размере.\n- Цвет как в Lumetri: LUT наверху, Faded Film, резкость и зерно в минус, мягкий контраст в минус, шире HSL, кривая с точками по щелчку.\n- Замедление как в Premiere: звук как плёнка (или с той же высотой), настоящее замедление для 120 к/с, экспорт до 240 к/с.\n- Маска человека: тоньше края на видеокарте, на паузе считаются только кадры на экране."
 }
