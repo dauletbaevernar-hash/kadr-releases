@@ -55,8 +55,9 @@ jobs:
             unzip -q -o dml.zip -d dml && unzip -q -o directml.zip -d directml
             cp dml/runtimes/win-x64/native/onnxruntime.dll ../dist/ort-win-x64-onnxruntime.dll
             cp directml/bin/x64-win/DirectML.dll ../dist/ort-win-x64-DirectML.dll
-            cp dml/LICENSE* ../dist/ONNXRuntime-LICENSE.txt 2>/dev/null || cp dml/LICENSE.txt ../dist/ONNXRuntime-LICENSE.txt
-            cp directml/LICENSE* ../dist/DirectML-LICENSE.txt
+            ls dml directml
+            for f in dml/LICENSE*; do cp "$f" ../dist/ONNXRuntime-LICENSE.txt; break; done
+            for f in directml/LICENSE*; do cp "$f" ../dist/DirectML-LICENSE.txt; break; done
             curl -fsSL --retry 3 -o mac.tgz https://github.com/microsoft/onnxruntime/releases/download/v1.22.0/onnxruntime-osx-arm64-1.22.0.tgz
             tar xzf mac.tgz
             cp onnxruntime-osx-arm64-1.22.0/lib/libonnxruntime.1.22.0.dylib ../dist/ort-macos-arm64-libonnxruntime.dylib
