@@ -1,17 +1,17 @@
 {
-  "version": "0.9.48",
-  "notes": "Movable panels and workspaces\n- Drag any panel by its header to a side of another panel or of the window; the places it can go are shown while you drag. Right-click the header for the same moves.\n- Workspaces in View > Workspaces: Editing, Vertical video, Color, Audio, Effects, Captions, Big player, and Reset. Horizontal and vertical projects each keep their own arrangement.\n\nNew project window\n- Name, folder (the file is created at once), frame shape, size, frame rate and background colour, plus a workspace, a start template and importing media straight away.\n\nFixes\n- The player shows frames while you drag the playhead, not only on release.\n- The timeline always fills its panel; its toolbar wraps to two rows in a narrow panel; media search and tabs fit a narrow or short panel; colour swatches fit one row.\n- Person mask: tables, floors and arms now reach the frame edge instead of fading out before it; steadier fine edges.",
+  "version": "0.9.49",
+  "notes": "Urgent fix for 0.9.48.\n\n- Fixed: Kadr could close on play in a project with a person mask (text behind a person). The fine-edge mask model is lighter again, and a graphics card error no longer closes Kadr: the preview keeps going on the processor.\n- Dragging the playhead now pauses playback, so holding it still no longer restarts the video with a stutter.\n- New workspace button in the top bar, between Shortcuts and Export, with a small picture of each layout.\n- A divider between panels now pushes the next one when a panel is at its smallest, so the player can always be widened.\n- Panels move only by their grip, not the whole header.\n- New project: the window opens from the tab + menu and the File menu too; custom frame rate; labels no longer overlap the fields.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.48/Kadr-0.9.48-macos-arm64.dmg",
-      "size": 67621761,
-      "sha256": "b53706dee241d1e810a05cea9918574766f220d09653239caf00d647cb029951"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.49/Kadr-0.9.49-macos-arm64.dmg",
+      "size": 67600205,
+      "sha256": "2a1eb9fac8b36e85659fd0e688580f6752f75db5ec90a8d81ae3a5818f2cf8e8"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.48/Kadr-0.9.48-windows-x64.zip",
-      "size": 87718790,
-      "sha256": "856b4d488704719ae22d35c7938d6a56cc3c74b8e1d66aa48a2d6540b4ebb493"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.49/Kadr-0.9.49-windows-x64.zip",
+      "size": 87707735,
+      "sha256": "213be30a93614d259f24d1e1e4d1a2e2ecc2bb61f985edb6ed64d1276b168a70"
     }
   },
-  "notes_ru": "Панели переносятся, шаблоны раскладки\n- Любую панель можно перетащить за её заголовок к стороне другой панели или окна; пока тянете, видно, куда её можно поставить. Правая кнопка мыши по заголовку даёт те же варианты.\n- Шаблоны в «Вид → Раскладка окон»: монтаж, вертикальное видео, цвет, звук, эффекты, субтитры, большой плеер и сброс. Горизонтальные и вертикальные проекты помнят каждый свою раскладку.\n\nОкно нового проекта\n- Название, папка (файл появляется сразу), формат кадра, размер, частота кадров и цвет фона, а ещё раскладка окон, стартовый шаблон и добавление медиа сразу.\n\nИсправления\n- Плеер показывает кадры, пока тянете курсор по дорожке, а не только после отпускания.\n- Дорожка всегда на всю ширину панели; кнопки дорожки в узкой панели переходят во второй ряд; поиск и вкладки медиатеки помещаются в узкой и низкой панели; цвета фона в один ряд.\n- Маска человека: стол, пол и руки доходят до края кадра, а не гаснут перед ним; края стабильнее."
+  "notes_ru": "Срочное исправление 0.9.48.\n\n- Исправлено: Kadr мог закрыться при воспроизведении проекта с маской человека («текст за человеком»). Модель тонких краёв маски снова лёгкая, а ошибка видеокарты больше не закрывает Kadr: просмотр продолжается на процессоре.\n- Перетаскивание курсора воспроизведения ставит видео на паузу, и оно больше не заикается.\n- Новая кнопка раскладки окон в верхней панели, между горячими клавишами и экспортом, с маленькой схемой каждого шаблона.\n- Линия между панелями сдвигает и следующую, если панель уже на минимуме, так что плеер всегда можно расширить.\n- Панель переносится только за значок из точек, а не за весь заголовок.\n- Новый проект: окно открывается и из «+» у вкладок, и из меню «Файл»; своя частота кадров; подписи больше не наезжают на поля."
 }
