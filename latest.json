@@ -1,17 +1,17 @@
 {
-  "version": "0.9.52",
-  "notes": "Kadr 0.9.52\n- Scrubbing: every frame shows when you drag the playhead backwards, and turning the drag round no longer freezes the picture. Frames you have seen and their neighbours appear at once. Picture quality is unchanged.\n- Import buttons in Media and Audio add files to the library only; importing from the timeline puts them on the tracks.\n- Media panel: choose tiles, large tiles or a list.\n- Show in folder after export opens the right folder on Windows with the file selected.\n- Effect and filter tiles show the selected clip's own frame.\n- Captions panel: language and the button first, finer settings folded.\n- Search in the Audio, Text and Library panels; the left panel is titled by the open tab.\n- Learning window: topics as a list, steps with Show me buttons.\n- The fader is heard while recording automation.\n- A failed update on Windows puts the previous version back.",
+  "version": "0.9.53",
+  "notes": "Kadr 0.9.53\n\n- One LUT per clip: picking a new LUT replaces the old one, Remove takes every LUT off, and the colour reset also removes LUTs.\n- Person mask: a chair or a ball behind the person no longer flickers in front of the text.\n- Text behind the person: new \"Object in front of text\" button in Masks. Click a thing in the frame (a microphone, a cup in a hand) and it covers the text through the whole clip.\n- Smooth scrubbing: Kadr makes a copy of each video where every frame is a key frame and reads it while you drag the playhead. Switch it off in Settings > Playback; unused copies are removed after 30 days.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.52/Kadr-0.9.52-macos-arm64.dmg",
-      "size": 68045365,
-      "sha256": "abbfa1cf233dd7d609c7f62f82e1252302c1a839b7a844bbce0baa0844841d9a"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.53/Kadr-0.9.53-macos-arm64.dmg",
+      "size": 67983297,
+      "sha256": "05b8127eaf6340eccc107884e6e2af782845245c0246c1576a235bbb69d235b4"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.52/Kadr-0.9.52-windows-x64.zip",
-      "size": 88097149,
-      "sha256": "9a5531b0ab6550c875e1a39535d0ac52e705e436fb0d1ab3b387f57260bc74c1"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.53/Kadr-0.9.53-windows-x64.zip",
+      "size": 88143956,
+      "sha256": "4fb4ee4b1ba453354e3325c606ba56e263ba706dab8d4f36fb201044773eb9b9"
     }
   },
-  "notes_ru": "Kadr 0.9.52\n- Перемотка курсором: назад показывается каждый кадр, разворот больше не замирает. Уже показанные кадры и соседние с ними появляются сразу. Качество картинки то же.\n- Импорт в «Медиа» и «Аудио» кладёт файлы только в медиатеку, импорт с таймлайна ставит их на дорожку.\n- Вид медиа: плитки, крупные плитки или список.\n- «Показать в папке» после экспорта на Windows открывает нужную папку с выделенным файлом.\n- Плитки эффектов и фильтров показывают кадр выбранного клипа.\n- Панель субтитров: язык и кнопка сверху, остальное в «Дополнительно».\n- Поиск в панелях «Аудио», «Текст» и «Библиотека»; заголовок левой панели по открытой вкладке.\n- «Обучение»: темы списком, шаги с кнопкой «Показать в Kadr».\n- Во время записи автоматизации слышно движение фейдера.\n- Неудачное обновление на Windows возвращает прежнюю версию."
+  "notes_ru": "Kadr 0.9.53\n\n- Один LUT на клип: новый LUT заменяет старый, «Убрать» снимает все, сброс цвета убирает и LUT.\n- Маска человека: кресло или мяч за человеком больше не мигают перед текстом.\n- Текст за человеком: новая кнопка «Предмет перед текстом» в масках. Нажмите на предмет в кадре (микрофон, чашку в руке), и он закрывает надпись по всему клипу.\n- Плавная перемотка: Kadr делает копию каждого видео, где каждый кадр ключевой, и читает её, пока вы ведёте курсор. Выключается в Настройках > Воспроизведение, неиспользуемые копии удаляются через 30 дней."
 }
