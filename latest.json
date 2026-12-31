@@ -1,17 +1,12 @@
 {
-  "version": "0.9.54",
-  "notes": "Kadr 0.9.54\n\n- Faster video preparation: light copies of 4K and 60 fps video are made only when light preview is on (they used to hold back the scrubbing copy).\n- The scrubbing copy is made on the graphics card (NVIDIA, Intel, AMD) at the same quality, with a checked fallback to the previous way.\n- The video under the playhead is prepared first, at low priority, so the player and timeline stay responsive.\n- The \"Preparing the video\" note no longer covers the play buttons.",
+  "version": "0.9.55",
+  "notes": "Kadr 0.9.55\n\n- Finding people no longer sits at 0%: a second search of the same video (from the masks and from the pre-render) waits for the first and shows its progress instead of doing the same frames twice.\n- The progress moves with every finished frame, and the pre-render shows how its search for people is going.\n- Deleting the pre-rendered frames and starting again now runs to the end; a stopped pre-render continues where it stopped.\n- The pre-render menu on the ruler is no longer stretched across the window.",
   "assets": {
-    "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.54/Kadr-0.9.54-macos-arm64.dmg",
-      "size": 68112186,
-      "sha256": "9bec25c6dff74aafed0ccfd6c9aaa66a2bc919d36a2808851e035bda794298ff"
-    },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.54/Kadr-0.9.54-windows-x64.zip",
-      "size": 88145207,
-      "sha256": "b5371e92eb1a8386421d5a76c0e140432d431e04713cd691802603b410563f80"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.55/Kadr-0.9.55-windows-x64.zip",
+      "size": 88173137,
+      "sha256": "a5d56bbbbf2e6c2177407fbdd47b9120ffbba7bd1fc70726a72b14ad3c375b05"
     }
   },
-  "notes_ru": "Kadr 0.9.54\n\n- Подготовка видео быстрее: облегчённые копии 4K и 60 к/с видео делаются, только когда включён лёгкий просмотр (раньше копия для перемотки ждала за ними).\n- Копию для перемотки делает видеокарта (NVIDIA, Intel, AMD), качество то же; если видеокарта не справится, Kadr вернётся к прежнему способу.\n- Первым готовится видео под курсором, с пониженным приоритетом, поэтому плеер и дорожка не тормозят.\n- Надпись «Готовлю видео» больше не налезает на кнопки плеера."
+  "notes_ru": "Kadr 0.9.55\n\n- Поиск людей больше не стоит на 0%: второй поиск по тому же видео (из масок и из пререндера) ждёт первый и показывает его проценты, а не делает те же кадры заново.\n- Проценты растут с каждым готовым кадром, а пререндер показывает, как идёт поиск людей.\n- Удаление готовых кадров и новый просчёт теперь доходят до конца; остановленный пререндер продолжает с того же места.\n- Меню пререндера на линейке больше не растянуто на пол-окна."
 }
