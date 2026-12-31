@@ -1,17 +1,17 @@
 {
-  "version": "0.9.51",
-  "notes": "Kadr 0.9.51\n\n- The highlight of a choice (resolution, frame rate, duration and other switches) no longer sticks between two options.\n- Dissolves of an odd number of frames and fades from black keep their place when a timeline goes through EDL, FCP 7 XML, FCPXML or OTIO and back.",
+  "version": "0.9.52",
+  "notes": "Kadr 0.9.52\n- Scrubbing: every frame shows when you drag the playhead backwards, and turning the drag round no longer freezes the picture. Frames you have seen and their neighbours appear at once. Picture quality is unchanged.\n- Import buttons in Media and Audio add files to the library only; importing from the timeline puts them on the tracks.\n- Media panel: choose tiles, large tiles or a list.\n- Show in folder after export opens the right folder on Windows with the file selected.\n- Effect and filter tiles show the selected clip's own frame.\n- Captions panel: language and the button first, finer settings folded.\n- Search in the Audio, Text and Library panels; the left panel is titled by the open tab.\n- Learning window: topics as a list, steps with Show me buttons.\n- The fader is heard while recording automation.\n- A failed update on Windows puts the previous version back.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.51/Kadr-0.9.51-macos-arm64.dmg",
-      "size": 67995880,
-      "sha256": "874357f2f68da34279f3f2921cf1b2e8ad39f1e21a9377848981860b107fd897"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.52/Kadr-0.9.52-macos-arm64.dmg",
+      "size": 68045365,
+      "sha256": "abbfa1cf233dd7d609c7f62f82e1252302c1a839b7a844bbce0baa0844841d9a"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.51/Kadr-0.9.51-windows-x64.zip",
-      "size": 88047025,
-      "sha256": "84fac976e4617b5f97fe2f8ee496981bc5757bb62c592a149e09a17bc5f8b2ab"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.52/Kadr-0.9.52-windows-x64.zip",
+      "size": 88097149,
+      "sha256": "9a5531b0ab6550c875e1a39535d0ac52e705e436fb0d1ab3b387f57260bc74c1"
     }
   },
-  "notes_ru": "Kadr 0.9.51\n\n- Подсветка выбора (разрешение, частота кадров, длительность и другие переключатели) больше не застревает между вариантами.\n- Переходы с нечётным числом кадров и переходы из чёрного не сдвигаются и не пропадают при обмене через EDL, FCP 7 XML, FCPXML и OTIO."
+  "notes_ru": "Kadr 0.9.52\n- Перемотка курсором: назад показывается каждый кадр, разворот больше не замирает. Уже показанные кадры и соседние с ними появляются сразу. Качество картинки то же.\n- Импорт в «Медиа» и «Аудио» кладёт файлы только в медиатеку, импорт с таймлайна ставит их на дорожку.\n- Вид медиа: плитки, крупные плитки или список.\n- «Показать в папке» после экспорта на Windows открывает нужную папку с выделенным файлом.\n- Плитки эффектов и фильтров показывают кадр выбранного клипа.\n- Панель субтитров: язык и кнопка сверху, остальное в «Дополнительно».\n- Поиск в панелях «Аудио», «Текст» и «Библиотека»; заголовок левой панели по открытой вкладке.\n- «Обучение»: темы списком, шаги с кнопкой «Показать в Kadr».\n- Во время записи автоматизации слышно движение фейдера.\n- Неудачное обновление на Windows возвращает прежнюю версию."
 }
