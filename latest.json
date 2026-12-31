@@ -1,17 +1,17 @@
 {
-  "version": "0.9.53",
-  "notes": "Kadr 0.9.53\n\n- One LUT per clip: picking a new LUT replaces the old one, Remove takes every LUT off, and the colour reset also removes LUTs.\n- Person mask: a chair or a ball behind the person no longer flickers in front of the text.\n- Text behind the person: new \"Object in front of text\" button in Masks. Click a thing in the frame (a microphone, a cup in a hand) and it covers the text through the whole clip.\n- Smooth scrubbing: Kadr makes a copy of each video where every frame is a key frame and reads it while you drag the playhead. Switch it off in Settings > Playback; unused copies are removed after 30 days.",
+  "version": "0.9.54",
+  "notes": "Kadr 0.9.54\n\n- Faster video preparation: light copies of 4K and 60 fps video are made only when light preview is on (they used to hold back the scrubbing copy).\n- The scrubbing copy is made on the graphics card (NVIDIA, Intel, AMD) at the same quality, with a checked fallback to the previous way.\n- The video under the playhead is prepared first, at low priority, so the player and timeline stay responsive.\n- The \"Preparing the video\" note no longer covers the play buttons.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.53/Kadr-0.9.53-macos-arm64.dmg",
-      "size": 67983297,
-      "sha256": "05b8127eaf6340eccc107884e6e2af782845245c0246c1576a235bbb69d235b4"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.54/Kadr-0.9.54-macos-arm64.dmg",
+      "size": 68112186,
+      "sha256": "9bec25c6dff74aafed0ccfd6c9aaa66a2bc919d36a2808851e035bda794298ff"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.53/Kadr-0.9.53-windows-x64.zip",
-      "size": 88143956,
-      "sha256": "4fb4ee4b1ba453354e3325c606ba56e263ba706dab8d4f36fb201044773eb9b9"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.54/Kadr-0.9.54-windows-x64.zip",
+      "size": 88145207,
+      "sha256": "b5371e92eb1a8386421d5a76c0e140432d431e04713cd691802603b410563f80"
     }
   },
-  "notes_ru": "Kadr 0.9.53\n\n- Один LUT на клип: новый LUT заменяет старый, «Убрать» снимает все, сброс цвета убирает и LUT.\n- Маска человека: кресло или мяч за человеком больше не мигают перед текстом.\n- Текст за человеком: новая кнопка «Предмет перед текстом» в масках. Нажмите на предмет в кадре (микрофон, чашку в руке), и он закрывает надпись по всему клипу.\n- Плавная перемотка: Kadr делает копию каждого видео, где каждый кадр ключевой, и читает её, пока вы ведёте курсор. Выключается в Настройках > Воспроизведение, неиспользуемые копии удаляются через 30 дней."
+  "notes_ru": "Kadr 0.9.54\n\n- Подготовка видео быстрее: облегчённые копии 4K и 60 к/с видео делаются, только когда включён лёгкий просмотр (раньше копия для перемотки ждала за ними).\n- Копию для перемотки делает видеокарта (NVIDIA, Intel, AMD), качество то же; если видеокарта не справится, Kadr вернётся к прежнему способу.\n- Первым готовится видео под курсором, с пониженным приоритетом, поэтому плеер и дорожка не тормозят.\n- Надпись «Готовлю видео» больше не налезает на кнопки плеера."
 }
