@@ -1,17 +1,17 @@
 {
-  "version": "0.9.55",
-  "notes": "Kadr 0.9.55\n\n- Finding people no longer sits at 0%: a second search of the same video (from the masks and from the pre-render) waits for the first and shows its progress instead of doing the same frames twice.\n- The progress moves with every finished frame, and the pre-render shows how its search for people is going.\n- Deleting the pre-rendered frames and starting again now runs to the end; a stopped pre-render continues where it stopped.\n- The pre-render menu on the ruler is no longer stretched across the window.",
+  "version": "0.9.56",
+  "notes": "Kadr 0.9.56\n\n- Faster scrubbing when the playhead moves quickly: the player jumps straight to the frame instead of decoding every frame in between.\n- Each jump reuses the open decoder (computers without GPU decoding reopened the file every time).\n- The scrubbing copy is read frame by frame, so a fast drag forwards or backwards keeps up with the cursor far better. Normal scrubbing is as fast as before, and the picture is the same.",
   "assets": {
-    "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.55/Kadr-0.9.55-windows-x64.zip",
-      "size": 88173137,
-      "sha256": "a5d56bbbbf2e6c2177407fbdd47b9120ffbba7bd1fc70726a72b14ad3c375b05"
-    },
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.55/Kadr-0.9.55-macos-arm64.dmg",
-      "size": 68105045,
-      "sha256": "c245aac3541594763d3c994560ec9b626427f6be29afd32c28e292a01f80f82b"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.56/Kadr-0.9.56-macos-arm64.dmg",
+      "size": 68103579,
+      "sha256": "c2e21440a2c0668125422ae87439a05d30bcd65a5ada0d0be4ea01b82e97c5af"
+    },
+    "windows-x64": {
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.56/Kadr-0.9.56-windows-x64.zip",
+      "size": 88167285,
+      "sha256": "bb6aad8471362f18fac5f449731b18d2566bf702685b2ef1cc1e28e48b957bfe"
     }
   },
-  "notes_ru": "Kadr 0.9.55\n\n- Поиск людей больше не стоит на 0%: второй поиск по тому же видео (из масок и из пререндера) ждёт первый и показывает его проценты, а не делает те же кадры заново.\n- Проценты растут с каждым готовым кадром, а пререндер показывает, как идёт поиск людей.\n- Удаление готовых кадров и новый просчёт теперь доходят до конца; остановленный пререндер продолжает с того же места.\n- Меню пререндера на линейке больше не растянуто на пол-окна."
+  "notes_ru": "Kadr 0.9.56\n\n- Быстрая перемотка курсором быстрее: плеер прыгает сразу к нужному кадру, а не декодирует все кадры подряд.\n- Каждый прыжок использует уже открытый декодер (на компьютерах без декодирования на видеокарте файл открывался заново).\n- Копия для перемотки читается по одному кадру, поэтому при быстром движении вперёд и назад плеер намного лучше успевает за курсором. Обычная перемотка такая же быстрая, качество кадров то же."
 }
