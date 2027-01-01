@@ -1,17 +1,17 @@
 {
-  "version": "0.9.56",
-  "notes": "Kadr 0.9.56\n\n- Faster scrubbing when the playhead moves quickly: the player jumps straight to the frame instead of decoding every frame in between.\n- Each jump reuses the open decoder (computers without GPU decoding reopened the file every time).\n- The scrubbing copy is read frame by frame, so a fast drag forwards or backwards keeps up with the cursor far better. Normal scrubbing is as fast as before, and the picture is the same.",
+  "version": "0.9.57",
+  "notes": "Kadr 0.9.57\n- Steadier person masks: a hand in motion no longer drops out for a frame (about 40% less flicker on a talking-head clip)\n- Tracks can be renamed again, and the header shows the track's own name beside V2\n- A double click on a media, text, shape or effect tile adds it once, not twice\n- Colour tab fits its panel: colour wheels and number boxes no longer run past the edge\n- Edit menu greys out what can't run now; exports for other editors in one submenu\n- Icons on every clip menu row, export presets and frame formats; the same words in menus and tooltips\n- The window draws nothing while idle, which saves battery\n- Smooth scrubbing and background render settings moved to Performance",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.56/Kadr-0.9.56-macos-arm64.dmg",
-      "size": 68103579,
-      "sha256": "c2e21440a2c0668125422ae87439a05d30bcd65a5ada0d0be4ea01b82e97c5af"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.57/Kadr-0.9.57-macos-arm64.dmg",
+      "size": 68119132,
+      "sha256": "5bbb47b6316e2d7a51eab305a7a4908ed2264efe47505f9be34539cdab59bbc3"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.56/Kadr-0.9.56-windows-x64.zip",
-      "size": 88167285,
-      "sha256": "bb6aad8471362f18fac5f449731b18d2566bf702685b2ef1cc1e28e48b957bfe"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.57/Kadr-0.9.57-windows-x64.zip",
+      "size": 88158360,
+      "sha256": "68d16e694502b60096a38905b5a29a63ea685a451435d91d655aceb800ec4d76"
     }
   },
-  "notes_ru": "Kadr 0.9.56\n\n- Быстрая перемотка курсором быстрее: плеер прыгает сразу к нужному кадру, а не декодирует все кадры подряд.\n- Каждый прыжок использует уже открытый декодер (на компьютерах без декодирования на видеокарте файл открывался заново).\n- Копия для перемотки читается по одному кадру, поэтому при быстром движении вперёд и назад плеер намного лучше успевает за курсором. Обычная перемотка такая же быстрая, качество кадров то же."
+  "notes_ru": "Kadr 0.9.57\n- Маски человека стабильнее: рука в движении больше не пропадает на кадр (мерцание примерно на 40% меньше)\n- Дорожки снова можно переименовать, своё имя видно в заголовке рядом с V2\n- Двойной щелчок по плитке медиа, текста, фигуры или эффекта добавляет её один раз\n- Вкладка «Цвет» помещается в панель: цветовые круги и поля чисел больше не уходят за край\n- Недоступные пункты «Правки» гаснут, экспорт для других программ собран в подменю\n- Иконки у всех пунктов меню клипа, у вариантов экспорта и форматов кадра; одни и те же слова в меню и подсказках\n- Окно ничего не перерисовывает без дела, это бережёт батарею\n- Настройки плавной перемотки и фонового рендера перенесены в «Производительность»"
 }
