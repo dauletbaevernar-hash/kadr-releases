@@ -1,17 +1,17 @@
 {
-  "version": "0.9.58",
-  "notes": "New text window: four tabs, shadows with angle/distance/blur, glow, second outline, layers with eye switches, a font/bold/size/colour for a picked part of the text, justified alignment, a plate per line or per block with its own opacity, a looping animation slot.\nColour tab in the new layout: Looks and LUT, white balance, tone, creative touches as layers, curves, single colours, wheels, match; dots on sections with something set and counts on tabs.\nCaptions: no Apply button (place and word highlight reach every line at once), a line can take the track's look back, Recognize again asks first and keeps the look, the captions track holds caption lines only; the caption list shows start and end, flags lines read too fast, Enter cuts a line, Backspace joins it, find and replace, add line; edit titles right on the frame (double click, Tab for the next line); a fixed line fixes the transcript and transcript words can be corrected.\nSmaller: new loading bars, own icon for view quality, clip names clear of transition badges, clearer errors for AI edits.",
+  "version": "0.9.59",
+  "notes": "Type titles right on the player: a double click puts the cursor in the title where it stands, in its own font; letters change on the frame as you type, Esc brings the old text back, Tab goes to the next caption line.\nShape size, fades, intro and outro length, the loop, a picked word's size and counter timing now show on the player while you drag them.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.58/Kadr-0.9.58-macos-arm64.dmg",
-      "size": 68437165,
-      "sha256": "c199f7d52362bf5499098afdafdd7f1cbc3545359db50c53c200afd1539aaf6a"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.59/Kadr-0.9.59-macos-arm64.dmg",
+      "size": 68408128,
+      "sha256": "9ecfb0daa5b34c925d6f0bb4befb578bcfd2133d3ecfa267d51ad32aa0182f0a"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.58/Kadr-0.9.58-windows-x64.zip",
-      "size": 88475875,
-      "sha256": "dfb3e363330e03223c09aa2ee6dbacafd5b4069c4d28b3bdba1412eeb762c738"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.59/Kadr-0.9.59-windows-x64.zip",
+      "size": 88501477,
+      "sha256": "75dca38349b8da0b978dfdc2bc0fe1e205ed0a4da06e8d194616a92657d5779b"
     }
   },
-  "notes_ru": "Новое окно текста: 4 вкладки, тени с углом, расстоянием и размытием, свечение, второй контур, слои с глазком, шрифт, жирность, размер и цвет для выделенного куска, выравнивание по ширине, плашка на блок или на каждую строку со своей прозрачностью, слот «Цикл» в анимации.\nВкладка «Цвет» в новом виде: Looks и LUT, баланс белого, тон, творческие настройки слоями, кривые, отдельные цвета, круги, подбор; точки у включённых разделов и числа на вкладках.\nСубтитры: без кнопки «Применить» (место и подсветка сразу на всех строках), строке можно вернуть вид дорожки, «Распознать заново» спрашивает и сохраняет вид, на дорожке субтитров только строки субтитров; в списке видно начало и конец строки, быстрые строки помечены, Enter разрезает строку, Backspace склеивает, поиск и замена, новая строка; правка текста прямо на кадре (двойной щелчок, Tab к следующей строке); исправленная строка исправляет расшифровку, слова в расшифровке можно поправить.\nМелочи: новые полосы загрузки, своя иконка у качества просмотра, имя клипа не под значком перехода, понятные ошибки для правок от ИИ."
+  "notes_ru": "Текст правится прямо в плеере: двойной щелчок ставит курсор в текст там, где он стоит, в его шрифте; буквы меняются на кадре сразу, Esc возвращает прежний текст, Tab переходит к следующей строке субтитров.\nРазмер фигуры, затухания, длительность появления и исчезания, цикл, размер выделенного слова и счётчик видны на плеере, пока вы тянете ползунок."
 }
