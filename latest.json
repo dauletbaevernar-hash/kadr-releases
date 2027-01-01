@@ -1,17 +1,17 @@
 {
-  "version": "0.9.57",
-  "notes": "Kadr 0.9.57\n- Steadier person masks: a hand in motion no longer drops out for a frame (about 40% less flicker on a talking-head clip)\n- Tracks can be renamed again, and the header shows the track's own name beside V2\n- A double click on a media, text, shape or effect tile adds it once, not twice\n- Colour tab fits its panel: colour wheels and number boxes no longer run past the edge\n- Edit menu greys out what can't run now; exports for other editors in one submenu\n- Icons on every clip menu row, export presets and frame formats; the same words in menus and tooltips\n- The window draws nothing while idle, which saves battery\n- Smooth scrubbing and background render settings moved to Performance",
+  "version": "0.9.58",
+  "notes": "New text window: four tabs, shadows with angle/distance/blur, glow, second outline, layers with eye switches, a font/bold/size/colour for a picked part of the text, justified alignment, a plate per line or per block with its own opacity, a looping animation slot.\nColour tab in the new layout: Looks and LUT, white balance, tone, creative touches as layers, curves, single colours, wheels, match; dots on sections with something set and counts on tabs.\nCaptions: no Apply button (place and word highlight reach every line at once), a line can take the track's look back, Recognize again asks first and keeps the look, the captions track holds caption lines only; the caption list shows start and end, flags lines read too fast, Enter cuts a line, Backspace joins it, find and replace, add line; edit titles right on the frame (double click, Tab for the next line); a fixed line fixes the transcript and transcript words can be corrected.\nSmaller: new loading bars, own icon for view quality, clip names clear of transition badges, clearer errors for AI edits.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.57/Kadr-0.9.57-macos-arm64.dmg",
-      "size": 68119132,
-      "sha256": "5bbb47b6316e2d7a51eab305a7a4908ed2264efe47505f9be34539cdab59bbc3"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.58/Kadr-0.9.58-macos-arm64.dmg",
+      "size": 68437165,
+      "sha256": "c199f7d52362bf5499098afdafdd7f1cbc3545359db50c53c200afd1539aaf6a"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.57/Kadr-0.9.57-windows-x64.zip",
-      "size": 88158360,
-      "sha256": "68d16e694502b60096a38905b5a29a63ea685a451435d91d655aceb800ec4d76"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.58/Kadr-0.9.58-windows-x64.zip",
+      "size": 88475875,
+      "sha256": "dfb3e363330e03223c09aa2ee6dbacafd5b4069c4d28b3bdba1412eeb762c738"
     }
   },
-  "notes_ru": "Kadr 0.9.57\n- Маски человека стабильнее: рука в движении больше не пропадает на кадр (мерцание примерно на 40% меньше)\n- Дорожки снова можно переименовать, своё имя видно в заголовке рядом с V2\n- Двойной щелчок по плитке медиа, текста, фигуры или эффекта добавляет её один раз\n- Вкладка «Цвет» помещается в панель: цветовые круги и поля чисел больше не уходят за край\n- Недоступные пункты «Правки» гаснут, экспорт для других программ собран в подменю\n- Иконки у всех пунктов меню клипа, у вариантов экспорта и форматов кадра; одни и те же слова в меню и подсказках\n- Окно ничего не перерисовывает без дела, это бережёт батарею\n- Настройки плавной перемотки и фонового рендера перенесены в «Производительность»"
+  "notes_ru": "Новое окно текста: 4 вкладки, тени с углом, расстоянием и размытием, свечение, второй контур, слои с глазком, шрифт, жирность, размер и цвет для выделенного куска, выравнивание по ширине, плашка на блок или на каждую строку со своей прозрачностью, слот «Цикл» в анимации.\nВкладка «Цвет» в новом виде: Looks и LUT, баланс белого, тон, творческие настройки слоями, кривые, отдельные цвета, круги, подбор; точки у включённых разделов и числа на вкладках.\nСубтитры: без кнопки «Применить» (место и подсветка сразу на всех строках), строке можно вернуть вид дорожки, «Распознать заново» спрашивает и сохраняет вид, на дорожке субтитров только строки субтитров; в списке видно начало и конец строки, быстрые строки помечены, Enter разрезает строку, Backspace склеивает, поиск и замена, новая строка; правка текста прямо на кадре (двойной щелчок, Tab к следующей строке); исправленная строка исправляет расшифровку, слова в расшифровке можно поправить.\nМелочи: новые полосы загрузки, своя иконка у качества просмотра, имя клипа не под значком перехода, понятные ошибки для правок от ИИ."
 }
