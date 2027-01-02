@@ -1,17 +1,17 @@
 {
-  "version": "0.9.60",
-  "notes": "Kadr 0.9.60: new design across the app. Home screen with a New project menu of formats, a drop strip and a menu on each project (duplicate, show in folder). New project window in two columns with a live frame. Export in sections: video, sound (bitrate, -14 LUFS level), captions (burn in or not, SRT beside), one file per marker, queue on the right. Settings with search in 8 sections, cache size and cleanup. AI over MCP window with a status banner, recipes as tiles with topics and favourites. Timeline toolbar in labelled groups, clip menu in groups with delete at the bottom. Top bar: Commands Ctrl+K, layout, AI, Export. Player: View and Quality menus. File and View menus in groups. Left panels in one pattern: search, All / Favourites / Recent, a star on tiles, one tile size, media filter Not on a timeline, audio parts, caption lines first. Scopes as pills with the measured clip. Shortcuts window with sections, search, schemes (Kadr, Premiere Pro, CapCut) and a replace prompt for a taken key. Command palette with groups, go to a clip or a setting. Learning window with search. Mixer as equal channel columns with M / S / R.",
+  "version": "0.9.61",
+  "notes": "Kadr 0.9.61: layout fixes when the window or panels are resized. Settings and AI windows stay centred. The player keeps full screen and its View and Quality menus in a narrow panel (as icons), keeps at least 250 px height, and the canvas label no longer overlaps the zoom buttons. Media filters fold onto two or three rows. Home screen project tiles fit three a row in a small window. The Commands button shrinks to an icon in a narrow window. The learning window closes on Esc.",
   "assets": {
     "macos-arm64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.60/Kadr-0.9.60-macos-arm64.dmg",
-      "size": 68532241,
-      "sha256": "3dfceea02bdd607a7225f946194161eb0cf3473f1ba91d1ada4235223d8e6224"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.61/Kadr-0.9.61-macos-arm64.dmg",
+      "size": 68475933,
+      "sha256": "fa5b3a284314c992090a1ad00fbbb6ca8e3f759050388dea68c39688fa16b5f6"
     },
     "windows-x64": {
-      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.60/Kadr-0.9.60-windows-x64.zip",
-      "size": 88600696,
-      "sha256": "ea8299cf8d1fa288497fea4c7d57d5ec8f51a925265d7c82b1a401315a0ef304"
+      "url": "https://github.com/dauletbaevernar-hash/kadr-releases/releases/download/v0.9.61/Kadr-0.9.61-windows-x64.zip",
+      "size": 88610688,
+      "sha256": "eab71c6bb1ffffa7609fb368f37cfa95fb005ae998ce58005fc4e2ad82e60ab2"
     }
   },
-  "notes_ru": "Kadr 0.9.60: новый дизайн по всему приложению. Главный экран с меню «Новый проект» и форматами, полосой для перетаскивания и меню у каждого проекта (дублировать, показать в папке). Окно нового проекта в две колонки с живой рамкой. Экспорт по разделам: видео, звук (битрейт, выравнивание до −14 LUFS), субтитры (вшить или нет, SRT рядом), каждый маркер отдельным файлом, очередь справа. Настройки с поиском, 8 разделов, размер кэша и очистка. Окно ИИ через MCP с плашкой состояния, рецепты плитками с темами и избранным. Панель таймлайна группами с подписями, меню клипа группами, удаление внизу. Верхняя панель: «Команды Ctrl+K», раскладка, «ИИ», «Экспорт». Плеер: меню «Вид» и «Качество». Меню «Файл» и «Вид» по группам. Левые панели по одной схеме: поиск, Все / Избранное / Недавние, звёздочка на плитке, один размер плиток, фильтр «Не на таймлайне» в медиа, разделы в аудио, строки субтитров сверху. Скоупы пилюлями и с подписью, что измеряется. Окно горячих клавиш с разделами, поиском, схемами (Kadr, Premiere Pro, CapCut) и вопросом перед заменой занятой клавиши. Палитра команд группами, переход к клипу и к настройке. Окно обучения с поиском. Микшер одинаковыми колонками каналов с M / S / R."
+  "notes_ru": "Kadr 0.9.61: исправления вида при растягивании и сужении окна и панелей. Окна настроек и ИИ держатся по центру. В узком плеере остаются кнопка полного экрана и меню «Вид» и «Качество» (значками), плеер не ниже 250 px, надпись «Холст» не наезжает на кнопки масштаба. Фильтры медиа складываются в два или три ряда. Плитки проектов на главном экране по три в ряд в маленьком окне. Кнопка «Команды» ужимается до значка в узком окне. Окно обучения закрывается по Esc."
 }
